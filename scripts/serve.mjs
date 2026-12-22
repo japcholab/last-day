@@ -1,0 +1,3 @@
+import { createServer } from 'node:http'; import { readFileSync } from 'node:fs'; import { extname, join, normalize } from 'node:path';
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
+createServer((q, s) => { let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (/[\\/]$/.test(p)) p += 'index.html'; try { const b = readFileSync(join(process.env.OUT_DIR || 'dist', p)); s.writeHead(200, { 'content-type': T[extname(p)] || 'application/octet-stream' }); s.end(b); } catch { s.writeHead(404); s.end('없는 쪽이에요'); } }).listen(Number(process.env.PORT || 4173), '127.0.0.1');

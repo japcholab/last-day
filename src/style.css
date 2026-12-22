@@ -1,0 +1,96 @@
+:root{--wall:#e9b52e;--wall-2:#d9a31c;--paper:#fdfdfb;--edge:#cfcdc4;--ink:#17150f;--soft:#57503d;--red:#c4161c;--blue:#17469e;--line:#17150f;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:3px}button,select,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+main,header,footer{max-width:480px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-size:15px}
+header a{text-decoration:none;font-weight:700}
+h1,h2{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.045em;line-height:1.28;text-wrap:balance}
+h1{font-size:31px;margin-top:22px}h2{font-size:25px}
+.one{margin-top:8px;color:#3b3420}
+/* 문장으로 고르기 */
+.say{margin-top:22px;font-size:21px;font-weight:700;line-height:1.75;letter-spacing:-.03em}
+.pick{position:relative;display:inline-block;border-bottom:2px solid var(--ink);cursor:pointer}
+.pick::after{content:"";display:inline-block;width:7px;height:7px;margin:0 5px 4px 8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pick input,.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.pick:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.start{font-size:14px;color:#3b3420;margin-top:4px}
+/* AI가 말했는지 */
+.gap{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:18px;padding-top:14px;border-top:2px solid var(--ink);font-size:15px;line-height:1.6}
+.gap .six{display:grid;grid-template-columns:repeat(3,15px);margin-top:3px}.gap small{font-size:13px;color:#3b3420;white-space:nowrap}
+/* 일력 */
+.wall{margin:26px 0 0;position:relative;padding-top:10px}
+.nail{position:absolute;left:50%;top:-2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);z-index:4}
+.bind{height:26px;background:var(--ink);position:relative;z-index:3}
+.bind::before,.bind::after{content:"";position:absolute;top:9px;width:26px;height:7px;background:#b9b6ab}
+.bind::before{left:22%}.bind::after{right:22%}
+#pad{position:relative}
+.sheet{background:var(--paper);border-top:2px dashed var(--edge);padding:16px 22px 18px;text-align:center;color:var(--c)}
+.sheet.ink{--c:var(--ink)}.sheet.red{--c:var(--red)}.sheet.sat{--c:var(--blue)}
+.sheet-top{display:flex;justify-content:space-between;font:900 22px/1 "Noto Serif KR",serif;letter-spacing:-.03em}
+.sheet-day{font:400 min(58vw,250px)/.92 "Abril Fatface","Noto Serif KR",serif;letter-spacing:-.05em;margin:12px 0 10px;font-variant-numeric:lining-nums}
+.sheet-week{font:900 25px/1.2 "Noto Serif KR",serif;letter-spacing:.12em;text-indent:.12em}
+.sheet-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);color:var(--ink);font-size:15px;font-weight:500;line-height:1.5}
+.torn{position:absolute;inset:0;z-index:2;transform-origin:12% 0;animation:tear 460ms cubic-bezier(.4,0,.8,.4) forwards}
+@keyframes tear{18%{transform:rotate(-2.4deg) translateY(6px)}82%{opacity:1}100%{transform:rotate(17deg) translate(46%,125%);opacity:0}}
+/* 하루 한 장 */
+.day{text-align:left;padding:14px 20px 12px}.day-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--c);padding-bottom:10px}
+.day .sheet-day{font-size:min(35vw,150px);margin:4px 0 2px;line-height:.86}.day-side{display:grid;text-align:right;font:900 19px/1.45 "Noto Serif KR",serif;letter-spacing:-.03em}.day-side b{font-size:25px;letter-spacing:.02em}
+.tonight{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font:900 21px/1.35 "Noto Serif KR",serif;letter-spacing:-.04em;color:var(--red)}.rest{color:var(--ink);padding:6px 0 18px}
+.tonight small{font:400 12.5px/1.4 "IBM Plex Sans KR",sans-serif;letter-spacing:0;color:var(--soft);white-space:nowrap}
+.ends{list-style:none;padding:0;color:var(--ink)}.ends a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;font-weight:700;line-height:1.4;border-bottom:1px solid var(--edge)}.ends small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.ends li:last-child a{border-bottom:0}.ends .six{gap:3px;flex:none}.ends .six i{width:11px;height:15px}
+.day details{color:var(--ink);border-top:1px solid var(--edge)}.day summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;list-style:none}.day details[open] summary{display:none}
+.who{list-style:none;padding:0;margin:14px 0 4px;border-top:2px solid var(--ink)}.who li{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--edge);font-size:15px;line-height:1.55}.who b{font-weight:500}.who .on b{font-weight:700}.who .none{color:var(--soft)}.who q{quotes:none}.weeks{font-size:15px;margin-top:10px}
+.stale{margin-top:12px;padding:10px 12px;border:1.5px solid var(--ink);font-size:14px;line-height:1.55}
+.except{font-size:14.5px;line-height:1.55;margin-top:14px}
+.flips{display:flex;gap:22px;flex-wrap:wrap}.legend{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:13.5px;line-height:1.6;color:#3b3420;margin-top:10px}.legend[hidden]{display:none}.legend .six{margin-top:3px}.legend .six i{width:9px;height:13px}.legend .six{gap:2px}
+.finder{margin-top:34px;padding-top:26px;border-top:2px solid var(--ink)}.finder .btn{width:100%;margin-top:16px}.finder .say{margin-top:10px}
+[hidden]{display:none!important}
+#stack{background:repeating-linear-gradient(var(--paper) 0 2px,#b7b4a8 2px 3px);margin:0 3px;transition:none}
+.left{margin-top:16px;font:900 29px/1.3 "Noto Serif KR",serif;letter-spacing:-.045em}
+.left b{font-weight:900}.past .left b{color:#8f0f14}
+.unit{font-size:14px;color:#3b3420}
+.advice{margin-top:6px;font-size:17px}
+.acts{display:grid;gap:10px;margin-top:18px}
+.btn{min-height:54px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:17px;padding:0 16px;cursor:pointer;transition:transform 100ms ease-out}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}
+/* 종이 위 내용 */
+.paper{background:var(--paper);margin-top:40px;padding:34px 0 8px}
+.block{max-width:480px;margin:0 auto;padding:0 24px 40px}
+.ask{margin-top:14px;font-size:17px;font-weight:700;line-height:1.55}
+.said{margin-top:12px;display:grid;gap:8px;font-size:17px}
+.six{display:inline-flex;gap:4px}.six i{width:15px;height:19px;border:1.5px solid var(--ink);background:transparent}.six i.on{background:var(--ink)}
+.src{margin-top:8px;font-size:14px;color:var(--soft)}
+blockquote{margin-top:14px;font:600 17px/1.75 "Noto Serif KR",serif;letter-spacing:-.02em}
+.trap{margin-top:14px;font-weight:700}
+.steps{list-style:none;padding:0;margin-top:10px;counter-reset:s}
+.steps label{display:flex;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid var(--edge);cursor:pointer}
+.steps input{appearance:none;flex:none;width:24px;height:30px;border:2px solid var(--ink);background:var(--paper);cursor:pointer}
+.steps input:checked{background:linear-gradient(to bottom right,transparent 47%,var(--ink) 47% 53%,transparent 53%),var(--paper)}
+.steps input:checked+span{color:var(--soft);text-decoration:line-through}
+.tel{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;border:2px solid var(--ink);text-decoration:none;font-weight:500;gap:7px}
+.monthly{margin-top:20px;padding-top:14px;border-top:2px solid var(--ink);font-size:15px}
+.monthly ul{list-style:none;padding:0;margin-top:6px}.monthly li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums}
+.monthly li span:last-child{font-weight:700}
+.lead{margin-top:10px}
+.group{margin-top:26px}.group-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:7px;font-weight:500}
+.group-head b{font:900 20px/1.2 "Noto Serif KR",serif;letter-spacing:-.04em;white-space:nowrap}
+.count{list-style:none;padding:0}.count li{display:grid;grid-template-columns:1fr 42px auto;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--edge);font-size:15px}
+.count .period{color:var(--soft);font-size:14px;text-align:right}
+.foot-note{margin-top:16px;font-size:14px;color:var(--soft)}
+textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14px;border:2px solid var(--ink);background:#fff;border-radius:0;resize:vertical}
+#paste-out{margin-top:16px}.line{margin-top:10px;background:none;border:0;border-bottom:2px solid var(--ink);padding:4px 0;font-weight:700;cursor:pointer;min-height:44px}
+.others{list-style:none;padding:0;margin-top:10px}.others li{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--edge)}.others span{color:var(--soft);font-size:14px}
+#mine{margin-top:22px;border-top:2px solid var(--ink)}#mine ul{list-style:none;padding:0}
+#mine button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;min-height:64px;background:none;border:0;border-bottom:1px solid rgb(23 21 15/.35);text-align:left;font-size:14px;line-height:1.45;cursor:pointer;padding:0}
+#mine b{display:block;font-size:16px}.mini{background:var(--paper);border-top:6px solid var(--ink);text-align:center;font:400 23px/36px "Abril Fatface",serif}.done{white-space:nowrap}
+footer{padding-top:28px;padding-bottom:56px;font-size:14px;color:#2f2915}footer p+p{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:22px;z-index:9;width:min(432px,calc(100% - 32px));transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:14px 18px;font-size:15px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){.top{display:grid;grid-template-columns:1fr 400px;gap:0 64px;max-width:1000px;align-items:start;grid-template-rows:auto 1fr}.top .right{grid-column:2;grid-row:1/span 2}.day .sheet-day{font-size:150px}h1{font-size:44px}.block{max-width:640px}.sheet-day{font-size:250px}header{max-width:1000px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body,.paper{background:#fff}header,.acts,.no-print,#toast,.nail,footer .no-print{display:none!important}.sheet-day{font-size:120px}.paper{margin-top:12px;padding:0}.block{padding-bottom:16px;break-inside:avoid}}

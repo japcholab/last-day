@@ -1,0 +1,48 @@
+// 답 원문에서 기한을 말했는지 센다. 원문은 data/raw(저장소에 올리지 않음)에, 센 결과와 짧은 인용만 data/weeks에 둔다.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { findDeadlineTalk, findExactDeadline } from '../src/deadline-talk.js';
+import { LENGTHS } from '../src/hand-count.js';
+export const DATA = process.env.DATA_DIR || 'data';
+const QUOTE_MAX = 110;
+// 화면에 쓰는 이름과 순서. 판이 바뀌어도(예: Claude Haiku 5.5) 같은 AI로 센다.
+const SURFACES = [[/^gpt/i, 'GPT'], [/^claude/i, 'Claude'], [/^gemini/i, 'Gemini'], [/google ai overview/i, '구글 AI 개요'], [/naver ai briefing/i, '네이버 AI 브리핑'], [/naver ai tab/i, '네이버 AI탭']];
+const surfaceOf = (name) => SURFACES.find(([re]) => re.test(name))?.[1] || name;
+const orderOf = (name) => { const i = SURFACES.findIndex(([, label]) => label === name); return i < 0 ? SURFACES.length : i; };
+export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+export function writeJson(path, value) { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, `${JSON.stringify(value, null, 1)}\n`); }
+
+/** 표시용 인용: 꾸밈 기호와 각주 번호를 빼고 짧게 자른다. */
+export function tidyQuote(sentence, keep) {
+  const plain = sentence.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[\d+\]/g, '').replace(/[*_#`>|]/g, '').replace(/<[^>]*>/g, '').replace(/^\s*(?:[-•·]\s*|\d+[.)]\s+)+/, '').replace(/\s+/g, ' ').trim();
+  if (plain.length <= QUOTE_MAX) return plain;
+  const at = keep ? plain.search(keep) : 0; const from = at + 20 > QUOTE_MAX ? plain.lastIndexOf(' ', at - 60) + 1 : 0;
+  return `${from ? '…' : ''}${plain.slice(from, from + QUOTE_MAX).trimEnd()}…`;
+}
+/** 표의 한 줄처럼 긴 문장보다 짧고 온전한 문장을 인용한다. */
+const QUOTE_MIN = 14;
+const clearest = (list) => [...list].sort((a, b) => a.length - b.length).find((t) => t.length >= QUOTE_MIN) || list[0];
+/** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. */
+export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
+  const keep = new RegExp(lengths.map((l) => l.replace(/^(\d+)/, '$1\\s?')).join('|'));
+  const nameOf = new Map((result.models || []).map((m) => [m.model_id, m.name]));
+  return { text: result.question.text, answers: result.responses.map((r) => {
+    const model = surfaceOf(nameOf.get(r.model_id) || r.model_id);
+    if (r.status !== 'ok' || !r.response_text) return { model, status: r.status === 'ok' ? 'empty' : r.status };
+    const exact = findExactDeadline(r.response_text, lengths);
+    if (exact.length) return { model, status: 'ok', said: true, quote: tidyQuote(clearest(exact), keep) };
+    return { model, status: 'ok', said: false, ...(findDeadlineTalk(r.response_text).length ? { vague: true } : {}) };
+  }).sort((a, b) => orderOf(a.model) - orderOf(b.model)) };
+}
+export function countWeek(week, slugs) {
+  const questions = {};
+  for (const slug of slugs) questions[slug] = countQuestion(readJson(join(DATA, 'raw', week, `${slug}.json`)));
+  writeJson(join(DATA, 'weeks', `${week}.json`), { week, countedAt: new Date().toISOString(), questions });
+}
+export function savedWeeks() {
+  const dir = join(DATA, 'weeks'); if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse().map((f) => readJson(join(dir, f)));
+}
+/** panel: 지금 측정하는 AI만 센다. 지난 주에는 지금 측정하지 않는 AI의 답도 있다. */
+export const tally = (question, panel) => { const ok = question.answers.filter((a) => a.status === 'ok' && (!panel || panel.includes(a.model))); return { said: ok.filter((a) => a.said).length, total: ok.length }; };
+export const panelOf = (week) => [...new Set(Object.values(week.questions).flatMap((q) => q.answers.map((a) => a.model)))];

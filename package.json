@@ -1,0 +1,19 @@
+{
+  "name": "last-day",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "serve": "node scripts/serve.mjs",
+    "key": "node scripts/set-key.mjs",
+    "fetch": "node --env-file-if-exists=.env scripts/fetch-week.mjs",
+    "recount": "node scripts/recount.mjs",
+    "compare": "node scripts/compare.mjs",
+    "connect": "node --env-file-if-exists=.env scripts/fetch-week.mjs && node scripts/compare.mjs && node scripts/build.mjs && node --test",
+    "connect:4weeks": "node --env-file-if-exists=.env scripts/fetch-week.mjs --weeks=4 && node scripts/compare.mjs && node scripts/build.mjs && node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
