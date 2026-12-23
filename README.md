@@ -1,6 +1,6 @@
 # 마지막 날
 
-**오늘 밤 12시에 끝나는 법정 기한을 하루 한 장씩 보여 주는 일력입니다. AI가 변호사를 추천하면서 묻지 않은 '언제'를 내 사진첩에서 찾아 줍니다.**
+**오늘 밤 12시에 끝나는 법정 기한을 하루 한 장씩 보여 주는 일력입니다. AI가 변호사를 추천하면서 거의 묻지 않은 '언제'를 내 사진첩에서 찾아 줍니다.**
 
 **써 보기: https://japcholab.github.io/last-day/**
 
@@ -10,10 +10,10 @@
 
 - **쓰는 사람과 때**: AI에게 변호사를 추천받은 직후의 사람. 누구에게 맡길지는 들었지만 언제까지인지는 못 들었을 때 엽니다.
 - **첫 화면**: 오늘 밤 끝나는 기한과 남은 시간이 넣은 것 없이 바로 보입니다. 예를 들어 꼭 3년 전 오늘 못 받은 월급입니다. 한 장 뜯으면 내일 끝나는 기한이 나오고, 밤 12시가 지나면 장이 저절로 뜯깁니다.
-- **사진첩에서 끝나는 날 찾기**: 언제였는지 모르면 사진을 여러 장 고르세요. 찍은 날을 읽어 3년 기한이 가까운 순서로 벽에 겁니다. 시험용 사진 300장을 3.3초에 읽었고(노트북 크롬), 사진은 기기 밖으로 나가지 않습니다(`src/album.js`).
-- **다음 행동**: 달력 알림(90일·30일·7일 전), 할 일 체크, 전화, 상담용 인쇄로 이어집니다.
+- **사진첩에서 끝나는 날 찾기**: 언제였는지 모르면 사진을 여러 장 고르세요. 찍은 날을 읽어 3년 기한이 가까운 순서로 벽에 겁니다. 3MB 사진 300장의 날짜를 노트북 크롬에서 0.5초에 읽었고([잰 값](docs/album.md)), 사진은 기기 밖으로 나가지 않습니다(`src/album.js`).
+- **전화하면 날짜부터**: AI가 댄 변호사·로펌 이름(GenRank.com)과 내 날짜를 이어, 전화해서 읽을 말을 적어 줍니다. "제가 센 마지막 날은 2027년 1월 10일이에요. 그 전에 맡아 주실 수 있을까요?" 달력 알림(90일·30일·7일 전), 할 일 체크, 상담용 인쇄로 이어집니다.
 - **다시 오는 때**: 장이 매일 바뀝니다. "내 일에 걸어 두기"를 하면 지난번보다 몇 장 줄었는지 보입니다.
-- **이 일력의 마지막 날**: AI가 언제인지 먼저 묻는 날, 이 일력은 필요 없어집니다. 그날이 오는지 매주 GenRank.com의 새 답으로 다시 셉니다.
+- **이 일력이 끝나는 날**: AI가 언제 있었던 일인지 먼저 묻기 시작하면 이 일력은 필요 없어집니다. 그날이 왔는지 매주 GenRank.com의 새 답으로 셉니다.
 
 ## 실행
 
@@ -22,13 +22,13 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve   # http://localhost:4173
-npm test                         # 98개
+npm test                         # 107개
 npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 ```
 
 ## 찾은 것: '어디'는 228편, '언제'는 19편
 
-법정 기한이 2년 이상인 변호사 질문 11개의 8주 답(2026년 11월 1일~12월 20일 주) 526편을 셌습니다.
+법정 기한이 2년 이상인 변호사 질문 11개에 AI 6곳이 8주 동안(2026년 11월 1일~12월 20일 주) 한 답 526편을 셌습니다.
 
 | 526편 가운데 | 답의 수 |
 |---|---|
@@ -42,32 +42,31 @@ npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 | 어느 지역인지 물은 답 | 0 | 0 | 3 | 1 | 2 | **11** | **11** | **11** |
 | 언제 있었던 일인지 물은 답 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-- 어디인지는 이렇게 묻습니다: "사건이 발생한 지역이 어디신가요?" ([네이버 AI탭, 12월 20일 주](https://www.genrank.com/ko-kr/q/legal-personal-injury-best-traffic-accident-3))
-- 교통사고·의료사고 답 190편 가운데 언제인지 물은 말은 이 하나입니다: "사고 발생 시점과 주요 결과(사망·중증 장애·수술 후유증 등)" ([구글 AI 개요, 12월 20일 주](https://www.genrank.com/ko-kr/q/legal-personal-injury-best-liability-compensation-5))
-- 같은 190편은 이름을 678번 댔지만, 3년을 말한 답은 **4편**입니다.
-- 90일·3개월처럼 급한 기한은 191편 중 142편이 말했습니다. 급한 기한은 말하고 몇 년 남은 기한은 빠뜨립니다.
-- **네이버 AI는 GenRank.com을 읽고 답합니다.** 네이버 AI 브리핑과 AI탭의 같은 질문 답에서 GenRank.com을 출처로 적은 답은 11월 1일 주 21편 중 0편, 12월 20일 주 22편 중 15편입니다. 네이버 블로그(15편)와 함께 가장 많이 적힌 출처입니다.
-- 되물었다고 센 문장 247개는 모두 읽어 확인했습니다. 센 것은 이 서비스이며 GenRank.com의 발표가 아닙니다. 규칙과 예외는 [docs/details.md](docs/details.md)에 있습니다.
+- 교통사고·의료사고 답 190편은 이름을 678번 댔지만 3년을 말한 답은 **4편**이고, 언제인지 물은 말은 하나입니다: "사고 발생 시점과 주요 결과(사망·중증 장애·수술 후유증 등)" ([구글 AI 개요, 12월 20일 주](https://www.genrank.com/ko-kr/q/legal-personal-injury-best-liability-compensation-5))
+- 90일·3개월처럼 급한 기한은 191편 중 142편이 말했습니다. 주로 몇 년 남은 기한이 빠집니다. 예외로 5년인 세금 경정청구는 48편 중 45편이 말했습니다.
+- **네이버 AI가 GenRank.com을 출처로 적기 시작했습니다.** 네이버 AI 두 곳의 같은 질문 답에서 11월 1일 주 21편 중 0편, 12월 20일 주 22편 중 15편입니다. 네이버 블로그(15편)와 함께 가장 많은 출처이고, 그중 로펌마다 있는 쪽이 17번으로 가장 많았습니다.
+- 되물었다고 센 문장 247개는 `node scripts/review.mjs asks`로 뽑아 모두 읽었습니다. 센 것은 이 서비스이며 GenRank.com의 발표가 아닙니다. 규칙과 예외는 [docs/details.md](docs/details.md)에 있습니다.
 
 ## GenRank.com API를 쓰는 곳
 
-주소는 `https://www.genrank.com/api/v2`, 키는 환경 변수 `GENRANK_API_KEY`로만 읽습니다.
+주소는 `https://www.genrank.com/api/v2`, 키는 환경 변수 `GENRANK_API_KEY`로만 읽습니다. `GET /runs`로 측정이 끝난 주를 확인하고, `GET /questions/results`로 최근 주의 질문 16개 답을, `GET /questions/{slug}/results?week=`로 지난 주의 답을 받습니다.
 
-| 경로 | 쓰는 곳 |
+| 화면에 나오는 것 | API의 값 |
 |---|---|
-| `GET /runs` | 측정이 끝난 주인지 확인 |
-| `GET /questions/results` | 가장 최근 주의 질문 16개 답 받기 |
-| `GET /questions/{slug}/results?week=` | 지난 주의 답 받기 |
+| 첫 장에 적는 일의 순서와 "48편 중 1편" | `response_text`에서 기한을 말한 답 |
+| 어디 228편, 언제 19편, AI가 한 말 그대로 | `response_text`에서 되물은 말 |
+| "변호사와 로펌 20곳의 이름을 댔어요" | `entities` |
+| GenRank.com과 이 일력을 출처로 적은 답 | `citations` |
 
-- **화면의 수, 순서, 인용은 모두 API 답을 센 `data/weeks/`에서 옵니다.** `response_text`에서 되물은 말과 기한을, `entities`에서 이름을, `citations`에서 출처를 셉니다. 코드에 적어 둔 답이나 수는 없고(`tests/pages.test.js`가 확인), 코드에는 법 조문의 기한 길이만 있습니다.
-- **첫 장의 순서와 숫자를 API 답으로 정합니다.** 오늘 밤 끝나는 일마다 기한을 말한 답의 수를 적고, AI가 자주 빠뜨린 일부터 놓습니다(`src/view.js`의 `endings`, `daySheet`). 결과 장에도 고른 일의 수가 측정 주와 함께 나옵니다.
-- **숫자나 바로 옆 링크를 누르면 그 GenRank.com 질문이 열립니다.** 첫 쪽에만 42개이고, 228·19·55편 바로 아래에는 센 질문 11개가 모두 링크로 있습니다. 첫 장의 한 줄을 줄여 적으면 이렇습니다.
+- **첫 장의 순서와 숫자를 API 답으로 정합니다.** 오늘 밤 끝나는 일마다 기한을 말한 답의 수를 적고, AI가 자주 빠뜨린 일부터 놓습니다(`src/view.js`의 `endings`, `daySheet`).
+- **API 답이 바뀌면 화면이 바뀝니다.** `tests/from-answers.test.js`가 월급 질문의 답을 모두 '기한을 말함'으로 바꿔 쪽을 다시 만들고, 월급이 첫 장의 맨 뒤로 가며 수와 인용이 따라 바뀌는지 봅니다. 코드에는 법 조문의 기한 길이만 있습니다.
+- **링크**: 수 옆이나 바로 아래에서 그 GenRank.com 질문이 열립니다. 첫 쪽에만 52개이고, 228·19·55편 아래에는 센 질문 11개가 모두 있습니다. 첫 장의 한 줄을 줄여 적으면 이렇습니다.
 
 ```html
 <li><a href="https://www.genrank.com/ko-kr/q/lawyers-car-accident-compensation-claims-ko">일어난 교통사고의 배상 <span>48편 중 <b>2편</b></span></a></li>
 ```
 
-- **새 주 갱신**: `scripts/fetch-week.mjs`가 `/runs`의 끝난 주와 `data/weeks/`를 견줘 없는 주만 받아 저장합니다. `.github/workflows/daily.yml`이 매일 0시 5분에 실행하고, 확인한 시각을 [data/status.json](https://japcholab.github.io/last-day/data/status.json)에 남깁니다.
+- **새 주 갱신**: `scripts/fetch-week.mjs`가 `/runs`의 끝난 주와 `data/weeks/`를 견줘 없는 주만 받아 저장합니다. `.github/workflows/daily.yml`이 매일 0시 5분에 실행합니다.
 
 ```js
 for (const week of await completedWeeks(client, count)) {
@@ -78,11 +77,14 @@ for (const week of await completedWeeks(client, count)) {
 
 ## 빈 결과, 느린 응답, 오류
 
+키를 숨기려고 브라우저는 API를 부르지 않습니다. 새벽 작업이 API의 성공이나 오류를 [data/status.json](https://japcholab.github.io/last-day/data/status.json)에 남기면 화면이 읽어 이유를 적습니다.
+
 | 때 | 화면에 적는 말 |
 |---|---|
-| 1.5초 넘게 답이 없을 때 | 새 측정이 있는지 확인하고 있어요. 지금 화면은 그대로 쓸 수 있어요. |
-| API 오류, 끊김, 8초 초과 | 새 측정이 있는지 확인하지 못했어요. 화면의 답은 12월 20일 주 측정 값이에요. |
-| 하루 한도를 다 썼을 때 | 오늘 읽을 수 있는 횟수를 다 써서 새 답을 못 받았어요. |
+| API가 오류를 내거나 답하지 않은 날 | GenRank.com이 제때 답하지 않아 새 답을 못 받았어요. 화면의 답은 12월 20일 주 측정 값이고, 내일 새벽에 다시 확인해요. |
+| API 하루 한도를 다 쓴 날 | 오늘 읽을 수 있는 횟수를 다 써서 새 답을 못 받았어요. (뒤는 같음) |
+| 기록을 읽는 데 1.5초가 넘을 때 | 새 측정이 있는지 확인하고 있어요. 지금 화면은 그대로 쓸 수 있어요. |
+| 기록을 못 읽을 때(끊김, 8초 초과) | 새 측정이 있는지 확인하지 못했어요. 화면의 답은 12월 20일 주 측정 값이에요. |
 | AI 답이 비었을 때 | 이번 주 답이 비어 있었어요 |
 | 끝나는 기한이 없는 날 | 쉬는 날이라 끝나는 기한이 없어요 |
 | 사진에 날짜가 없을 때 | 이 사진에는 찍은 날이 남아 있지 않아요. 날짜를 눌러 직접 골라 주세요. |
@@ -91,16 +93,16 @@ for (const week of await completedWeeks(client, count)) {
 
 ## 따로 열리는 주소
 
-`scripts/build.mjs`가 완성된 HTML로 만들고, 제목·설명(meta description)·공유 그림(og:image)이 쪽마다 다릅니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 72개가 있습니다(`tests/pages.test.js`가 확인).
+`scripts/build.mjs`가 완성된 HTML로 만들고, 쪽마다 그 내용에 맞는 제목, 설명(meta description), 공유 그림(og:image)을 답니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 72개가 있고 날짜 쪽이 매일 늘어납니다(`tests/pages.test.js`가 확인).
 
-| 주소 | 쪽마다 다른 제목의 예 |
+| 주소 | 제목의 예 |
 |---|---|
 | [/q/{질문}/](https://japcholab.github.io/last-day/q/legal-personal-injury-best-traffic-accident/) 16개 | 교통사고 로펌 3년 기한, AI 답 48편 중 한 편도 말하지 않았어요 |
-| [/ai/{AI}/](https://japcholab.github.io/last-day/ai/claude/) 6개 | Claude에게 변호사를 물으면 기한도 알려 줄까요? 96편 중 30편 |
+| [/ai/{AI}/](https://japcholab.github.io/last-day/ai/claude/) 6개 | Claude에게 변호사를 물으면 기한도 알려 줄까요? 88편 중 22편 |
 | [/{일}/](https://japcholab.github.io/last-day/wage/) 9개 | 못 받은 월급, 마지막 날은 언제일까요? |
 | [/d/{날짜}/](https://japcholab.github.io/last-day/d/2026-12-28/) 날짜마다 | 2026년 12월 28일 밤 12시에 끝나는 법정 기한 |
 
-AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 둡니다. 이 일력을 출처로 적은 답은 아직 0편이고, 매주 새 답의 `citations`에서 다시 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
+AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 둡니다. 12월 22일에 공개했으니 12월 27일 주부터, 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
 
 ## 휴대폰 화면
 
@@ -119,5 +121,6 @@ main{max-width:480px;padding:0 24px}
 
 ## 그 밖에
 
+- 사진은 찍은 날만 알려 줍니다. 급여 명세서나 계약서 사진이면 원래 월급날, 계약이 끝난 날로 고쳐 넣게 안내합니다.
 - 날짜는 민법 제157조·제160조로 세고, 조문은 국가법령정보센터 원문을 확인했습니다. 법률 자문이 아니며 132로 안내합니다.
 - 잡초랩이 기획하고 Claude Code로 코드와 문구를 썼습니다. 글꼴은 Google Fonts를 씁니다.

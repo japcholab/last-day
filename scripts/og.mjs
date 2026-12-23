@@ -19,10 +19,10 @@ const card = (file, small, big, line, word, foot, color = 'ink') => {
 <div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:${small.length > 9 ? 62 : 76}px;margin:22px 0 26px">${small}</h1><div style="font-size:31px;line-height:1.5">${line}</div><p style="font-size:20px;margin-top:40px">GenRank.com, ${allWeeks}</p></div>
 <div><div class="bind"></div><div class="sheet ${color}" style="padding:26px 24px"><p class="sheet-day" style="font-size:${big.length > 2 ? 118 : 190}px;font-family:'Abril Fatface','Noto Serif KR',serif;font-weight:900;white-space:nowrap;line-height:1.35">${big}</p><p class="sheet-week" style="font-size:30px;letter-spacing:0;text-indent:0">${word}</p></div><div id="stack" style="height:32px"></div></div></div>`);
 };
-const { law, ais, span } = MEASURED;
+const { law, ais } = MEASURED;
 for (const c of COUNTED) { const { all } = MEASURED.questions[c.slug]; card(`q-${c.slug}`, c.name, c.period, `AI 답 ${all.total}편 중<br><b>기한을 말한 답은 ${all.said}편</b>`, '안에 움직이세요', ''); }
-for (const a of AIS) { const x = ais.find((y) => y.model === a.model); if (x) card(`ai-${a.id}`, `${a.model} 답에 기한이 있었을까요?`, String(x.long.said), `2년 이상인 기한을 물은 답<br><b>${x.long.total}편을 ${span.weeks}주 동안 셌어요</b>`, `${x.long.total}편 중`, ''); }
-for (let d = 1; d <= 31; d += 1) card(`day-${d}`, `${d}일 밤 12시에 끝나는 기한`, String(d), `AI 답 ${law.total}편 중<br><b>기한을 말한 답은 ${law.said}편</b>`, '밤 12시까지', '');
+for (const a of AIS) { const x = ais.find((y) => y.model === a.model); if (x) card(`ai-${a.id}`, `${a.model} 답에 기한이 있었을까요?`, String(x.law.said), `변호사를 추천한 답 ${x.law.total}편 중<br><b>2년 이상인 기한을 말한 답은 ${x.law.said}편</b>`, `${x.law.total}편 중`, ''); }
+for (let d = 1; d <= 31; d += 1) card(`day-${d}`, `${d}일 밤 12시에 끝나는 기한`, String(d), `변호사를 추천한 AI 답 ${law.total}편 중<br><b>‘언제’를 물은 답은 ${law.when}편</b>`, '밤 12시까지', '');
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('http://localhost:4173/', { waitUntil: 'load' });
   for (let job = jobs.shift(); job; job = jobs.shift()) { await p.evaluate((h) => { document.body.innerHTML = h; }, job.html); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `assets/og/${job.file}.png` }); }
