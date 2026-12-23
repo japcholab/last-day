@@ -49,6 +49,7 @@ h2{font-size:25px}
 .sheet-week{font:900 25px/1.2 "Noto Serif KR",serif;letter-spacing:.12em;text-indent:.12em}
 .sheet-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);color:var(--ink);font-size:15px;font-weight:500;line-height:1.5}
 .heard{display:block;padding:11px 0;color:var(--ink);font-size:15px;font-weight:700;line-height:22px}
+.heard small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .torn{position:absolute;inset:0;z-index:2;transform-origin:12% 0;animation:tear 460ms cubic-bezier(.4,0,.8,.4) forwards}
 @keyframes tear{18%{transform:rotate(-2.4deg) translateY(6px)}82%{opacity:1}100%{transform:rotate(17deg) translate(46%,125%);opacity:0}}
 /* 하루 한 장: 날짜 숫자가 가장 크고, 그다음 '오늘 밤 12시', 그다음 끝나는 일. */
@@ -64,8 +65,8 @@ h2{font-size:25px}
 .ends a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;font-weight:700;line-height:1.4;border-bottom:1px solid var(--edge)}
 .ends small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .ends li:last-child a{border-bottom:0}
-.ends .six{gap:3px;flex:none}
-.ends .six i{width:11px;height:15px}
+.ends .told{flex:none;font-size:14px;font-weight:400;white-space:nowrap}
+.ends .told b{font:900 19px/1.2 "Noto Serif KR",serif}
 .day details{color:var(--ink);border-top:1px solid var(--edge)}
 .day summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;list-style:none}
 .day details[open] summary{display:none}
@@ -79,11 +80,8 @@ h2{font-size:25px}
 .stale{margin-top:12px;padding:10px 12px;border:1.5px solid var(--ink);font-size:14px;line-height:1.55}
 .except{font-size:14.5px;line-height:1.55;margin-top:14px}
 .flips{display:flex;gap:4px 22px;flex-wrap:wrap}
-.legend{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:13.5px;line-height:1.6;color:#3b3420;margin-top:10px}
+.legend{font-size:13.5px;line-height:1.6;color:#3b3420;margin-top:10px}
 .legend[hidden]{display:none}
-.legend .six{margin-top:3px}
-.legend .six i{width:9px;height:13px}
-.legend .six{gap:2px}
 .finder{margin-top:34px;padding-top:26px;border-top:2px solid var(--ink)}
 .finder .btn{width:100%;margin-top:16px}
 .finder .say{margin-top:10px}
