@@ -138,7 +138,7 @@ export function countedBlock(root) {
   const quick = COUNTED.slice(0, SHORT_COUNT); const quickSum = add(quick); const tax = COUNTED.at(-1); const { law, accident, longWeeks: wide, shortWeeks: near } = MEASURED;
   const bar = (label, n) => `<li><span>${label}</span><i style="width:${Math.max(1, (n / law.total) * 100).toFixed(1)}%"></i><b>${comma(n)}편</b></li>`;
   const asked = LONG.filter((c) => c.slug.startsWith('legal-') || c.slug.startsWith('law')); // 세금 질문은 변호사 질문이 아니라 뺀다.
-  const read = `<p class="src">${spanLabel} 측정한 답이에요. 질문마다 GenRank.com에서 읽을 수 있어요.</p><p class="read">${asked.map((c) => `<a href="${genrank(c.slug)}" aria-label="${c.name} 질문의 답을 GenRank.com에서 보기">${c.name}</a>`).join('')}</p>`;
+  const read = `<p class="src">${spanLabel} 측정한 답이에요. 질문마다 GenRank.com에서 읽을 수 있어요.</p><p class="ask-links">${asked.map((c) => `<a href="${genrank(c.slug)}" aria-label="${c.name} 질문의 답을 GenRank.com에서 보기">${c.name}</a>`).join('')}</p>`;
   const found = law ? `<p class="found">AI는 변호사를 추천하면서 어느 지역인지는 <b>${comma(law.where)}번</b>, 언제 있었던 일인지는 <b>${law.when}번</b> 물었어요.</p>
 <ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}
 <p class="lead">기한이 2년 이상인 변호사 질문 11개의 답 ${comma(law.total)}편을 셌어요. 언제인지에는 ‘체불 기간’처럼 넓은 말도 넣었어요. 교통사고와 의료사고 답 ${comma(accident.total)}편에서는 ${accident.when}편뿐이에요.</p>

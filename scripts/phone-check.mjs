@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'; import { mkdirSync, writeFileSync }
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 const SIZES = [[320, 568], [360, 740], [375, 667], [390, 844], [412, 915], [430, 932]];
 const PAGES = [['첫 화면', ''], ['일: 못 받은 월급', 'wage/'], ['질문: 교통사고', 'q/legal-personal-injury-best-traffic-accident/'], ['AI: Claude', 'ai/claude/'], ['날짜: 12월 28일', 'd/2026-12-28/']];
-const LIMIT = { tap: 44, font: 13, contrast: 4.5 };
+const LIMIT = { tap: 44, font: 13, contrast: 4.5, skew: 1 };
 /** 화면 안에서 실행한다. 문장 속 링크는 누르는 자리 크기를 재지 않는다(WCAG 2.5.8의 예외). */
 function measure() {
   document.querySelectorAll('details').forEach((d) => { d.open = true; });
@@ -15,7 +15,8 @@ function measure() {
   const taps = [...document.querySelectorAll('button, a, summary, label, textarea, .pick')].filter((e) => shown(e) && !(e.tagName === 'A' && getComputedStyle(e).display === 'inline'));
   const small = taps.map((e) => ({ h: Math.round(e.getBoundingClientRect().height), t: e.textContent.trim().slice(0, 14) })).sort((a, b) => a.h - b.h);
   const low = texts.map((e) => ({ r: ratio(e), t: e.textContent.trim().slice(0, 14) })).sort((a, b) => a.r - b.r)[0];
-  return { over: document.documentElement.scrollWidth - innerWidth, font: Math.min(...texts.map((e) => parseFloat(getComputedStyle(e).fontSize))), tap: small[0], contrast: low, first: [...document.querySelectorAll('.sheet-day, .tonight, .ends li, .go, .left')].filter((e) => e.getBoundingClientRect().bottom <= innerHeight).length };
+  const edge = document.querySelector('h1').getBoundingClientRect().left; const skew = Math.max(...[...document.querySelectorAll('header > a:first-child, h2')].filter(shown).map((e) => Math.abs(e.getBoundingClientRect().left - edge))); // 머리글과 제목의 왼쪽 끝이 한 줄로 맞는지
+  return { skew: Math.round(skew), over: document.documentElement.scrollWidth - innerWidth, font: Math.min(...texts.map((e) => parseFloat(getComputedStyle(e).fontSize))), tap: small[0], contrast: low, first: [...document.querySelectorAll('.sheet-day, .tonight, .ends li, .go, .left')].filter((e) => e.getBoundingClientRect().bottom <= innerHeight).length };
 }
 /** 첫 화면에 위에서부터 무엇이 어떤 크기로 놓이는지. 그림을 열지 않아도 배치를 알 수 있게 글로 남긴다. */
 const PARTS = [['제목', 'h1'], ['한 줄 설명', '.one'], ['일력을 묶은 검은 띠', '.bind'], ['오늘 날짜', '.day .sheet-day'], ['요일', '.day-side b'], ['오늘 밤 12시에 끝나요', '.tonight span'], ['남은 시간', '#clock'], ['끝나는 일 첫 줄', '.ends li'], ['기한을 말한 AI 답의 수', '.ends .told'], ['남은 장의 두께', '#stack'], ['사진첩 버튼', '#album-open']];
@@ -30,11 +31,11 @@ await Promise.all(SIZES.map(async ([width, height]) => {
   }
 }));
 await b.close(); rows.sort((x, y) => PAGES.findIndex(([n]) => n === x.name) - PAGES.findIndex(([n]) => n === y.name) || x.width - y.width);
-const ok = (r) => r.over <= 0 && r.font >= LIMIT.font && r.tap.h >= LIMIT.tap && r.contrast.r >= LIMIT.contrast; const bad = rows.filter((r) => !ok(r));
+const ok = (r) => r.over <= 0 && r.font >= LIMIT.font && r.tap.h >= LIMIT.tap && r.contrast.r >= LIMIT.contrast && r.skew <= LIMIT.skew; const bad = rows.filter((r) => !ok(r));
 mkdirSync('docs', { recursive: true });
 writeFileSync('docs/phone.md', `# 휴대폰에서 잰 값
 
-\`scripts/phone-check.mjs\`가 쪽 ${PAGES.length}가지를 휴대폰 폭 ${SIZES.length}가지로 열어 잰 값입니다. 접어 둔 표도 모두 펼치고 쟀습니다. 문장 속 링크는 WCAG 2.5.8의 예외라 누르는 자리에서 뺐습니다. 기준은 옆으로 넘침 0px, 글자 ${LIMIT.font}px 이상, 누르는 자리 높이 ${LIMIT.tap}px 이상, 글자 대비 ${LIMIT.contrast}:1 이상입니다. ${rows.length}칸 중 **${rows.length - bad.length}칸이 통과**했습니다.
+\`scripts/phone-check.mjs\`가 쪽 ${PAGES.length}가지를 휴대폰 폭 ${SIZES.length}가지로 열어 잰 값입니다. 접어 둔 표도 모두 펼치고 쟀습니다. 문장 속 링크는 WCAG 2.5.8의 예외라 누르는 자리에서 뺐습니다. 기준은 옆으로 넘침 0px, 글자 ${LIMIT.font}px 이상, 누르는 자리 높이 ${LIMIT.tap}px 이상, 글자 대비 ${LIMIT.contrast}:1 이상, 머리글과 제목의 왼쪽 끝 차이 ${LIMIT.skew}px 이하입니다. ${rows.length}칸 중 **${rows.length - bad.length}칸이 통과**했습니다.
 
 ![왼쪽부터 첫 화면, 사진첩 벽, 내 마지막 날, 질문 쪽](phone.png)
 
@@ -48,8 +49,8 @@ ${parts.map((x) => `| ${x.name} | ${x.top}px | ${x.width}×${x.height}px | ${x.t
 
 ## 여섯 폭에서 잰 값
 
-| 쪽 | 화면 | 옆으로 넘침 | 가장 작은 글자 | 가장 낮은 누르는 자리 | 가장 낮은 대비 |
-|---|---|---|---|---|---|
-${rows.map((r) => `| ${r.name} | ${r.width}×${r.height} | ${Math.max(0, r.over)}px | ${r.font}px | ${r.tap.h}px | ${r.contrast.r.toFixed(1)}:1 |`).join('\n')}
+| 쪽 | 화면 | 옆으로 넘침 | 가장 작은 글자 | 가장 낮은 누르는 자리 | 가장 낮은 대비 | 왼쪽 끝 차이 |
+|---|---|---|---|---|---|---|
+${rows.map((r) => `| ${r.name} | ${r.width}×${r.height} | ${Math.max(0, r.over)}px | ${r.font}px | ${r.tap.h}px | ${r.contrast.r.toFixed(1)}:1 | ${r.skew}px |`).join('\n')}
 `);
-console.log(parts.map((x) => `${x.name} ${x.top}~${x.top + x.height}`).join(', ')); console.log(`${rows.length}칸 중 ${rows.length - bad.length}칸 통과`); for (const r of bad.slice(0, 12)) console.log(r.name, r.width, JSON.stringify({ over: r.over, font: r.font, tap: r.tap, contrast: r.contrast })); if (bad.length) process.exitCode = 1;
+console.log(parts.map((x) => `${x.name} ${x.top}~${x.top + x.height}`).join(', ')); console.log(`${rows.length}칸 중 ${rows.length - bad.length}칸 통과`); for (const r of bad.slice(0, 12)) console.log(r.name, r.width, JSON.stringify({ skew: r.skew, over: r.over, font: r.font, tap: r.tap, contrast: r.contrast })); if (bad.length) process.exitCode = 1;

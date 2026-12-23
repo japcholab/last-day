@@ -165,8 +165,8 @@ textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14
 .asks{list-style:none;padding:0;margin-top:18px;display:grid;gap:14px}
 .asks li{display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px 12px;font-size:15px}
 .asks b{font:900 19px/1.2 "Noto Serif KR",serif}
-.read{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:6px}
-.read a{padding:11px 0;font-size:15px;line-height:22px}
+.ask-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:6px}
+.ask-links a{padding:11px 0;font-size:15px;line-height:22px}
 .asks i{grid-column:1/-1;grid-row:2;height:12px;background:var(--ink)}
 /* 질문마다, AI마다 여는 쪽 */
 .word .sheet-day{font-size:min(38vw,170px);line-height:1.05;letter-spacing:-.07em;font-family:"Abril Fatface","Noto Serif KR",serif;font-weight:900;white-space:nowrap}
