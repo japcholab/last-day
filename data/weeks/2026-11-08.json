@@ -1,6 +1,6 @@
 {
  "week": "2026-11-08",
- "countedAt": "2026-12-23T01:05:13.799Z",
+ "countedAt": "2026-12-23T01:46:29.951Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -10,7 +10,9 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "지역을 알려주시면 더 좁혀서 추천해 드릴게요.",
      "when": true,
+     "whenQuote": "고인의 사망일과 빚을 알게 된 시점도 알려주시면, 지역과 상황에 맞는 후보를 더 찾아드릴게요.",
      "said": true,
      "quote": "그리고 원칙적으로 신고 기간은 상속이 시작된 사실을 알고 자신이 상속인이 된 것을 안 날부터 3개월입니다"
     },
@@ -75,6 +77,7 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "근로자/회사 중 어느 쪽인지, 지역과 해고 통보일을 알려주시면 그 조건에 맞춰 후보를 더 좁혀드릴게요.",
      "said": true,
      "quote": "기한은 특히 주의하세요: 부당해고 구제신청은 원칙적으로 해고가 있었던 날부터 3개월 이내이고, 노동위원회 절차는 상시 5명 이상 사업장에 적용됩니다"
     },
@@ -83,6 +86,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "원하시면 지역(서울, 부산 등)과 해고 경위(해고 통보 방식, 징계 여부 등)를 알려주세요.",
      "said": true,
      "quote": "부당해고 구제신청은 부당해고 등이 있었던 날부터 3개월 이내에 하여야 한다는 것이 근로기준법 규정입니다"
     },
@@ -126,6 +130,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "현재 계신 지역\\(시/도\\)이 어디인가요?",
      "said": true,
      "quote": "\\(구제신청은 해고일로부터 3개월 이내에 해야 합니다\\)"
     }
@@ -207,6 +212,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "원하시면 거주 지역(예: 서울, 인천, 대구 등)과 사건 유형(요양, 장해, 유족급여 등)을 알려주세요.",
      "said": false,
      "vague": true
     },
@@ -248,6 +254,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "대략적인 지역 \\(관할 법원 확인용\\)",
      "said": false
     }
    ]
@@ -260,6 +267,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "지역을 알려주시면 더 가까운 곳으로 추려드릴게요.",
      "when": true,
      "said": true,
      "quote": "임금채권 소멸시효는 원칙적으로 3년이라, 오래된 체불액이 있으면 서둘러 확인하는 게 좋습니다"
@@ -283,6 +291,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "현재 사건이 진행 중인 지역 (예: 서울 강남구, 부산 등)",
      "said": false
     },
     {
@@ -320,6 +329,7 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "어느 지역인지, 개인 사건인지 동료들과 함께하는 집단 사건인지 알려주시면 후보를 더 좁혀드릴게요.",
      "said": false,
      "vague": true
     },
@@ -385,6 +395,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "원하시면 지역(예: 서울, 수도권, 부산 등)을 알려주세요.",
      "said": false
     },
     {
@@ -567,6 +578,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "거주 지역 (지방 자문 또는 관할 법원 연계 필요 시)",
      "said": false
     },
     {
@@ -646,6 +658,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "사고가 발생한 지역\\(관할\\)",
      "said": false
     }
    ]
@@ -658,6 +671,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "서울이 아닌 지역이거나, 재산에 회사 지분·해외자산·상속재산이 포함돼 있다면 지역과 쟁점을 알려주세요.",
      "said": false
     },
     {
@@ -703,6 +717,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "현재 계신 지역 \\(서울, 경기, 지방 등\\)",
      "said": false
     }
    ]
@@ -772,6 +787,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "거주 지역과 원고인지 피고인지 알려주시면, 그 조건에 맞춰 후보를 더 좁혀드릴게요.",
      "said": false
     },
     {
@@ -779,6 +795,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "원하시면 사시는 지역(예: 서울 강남, 수원, 분당 등)을 알려주세요.",
      "said": false,
      "vague": true
     },
@@ -821,6 +838,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "대략적인 거주 지역\\(예: 서울 서초, 경기, 부산 등\\)이 어디인가요?",
      "said": false
     }
    ]

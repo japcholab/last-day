@@ -1,6 +1,6 @@
 {
  "week": "2026-12-13",
- "countedAt": "2026-12-23T01:05:14.072Z",
+ "countedAt": "2026-12-23T01:46:30.167Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -19,6 +19,7 @@
      "status": "ok",
      "named": 5,
      "when": true,
+     "whenQuote": "원하시면 상황(상속인 범위, 대략적인 재산과 빚 규모, 기한까지 남은 기간)을 알려주세요.",
      "said": true,
      "quote": "상속포기와 한정승인은 상속이 시작된 걸 안 날부터 3개월 안에 가정법원에 신고해야 합니다(민법 제1019조)"
     },
@@ -34,7 +35,9 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "거주 지역 또는 관할 법원 지역",
      "when": true,
+     "whenQuote": "사망 시점(3개월 경과 여부) 및 상속인 구성(배우자, 자녀, 미성년자 여부)",
      "said": true,
      "quote": "신청 기한(상속 개시를 안 날로부터 3개월 이내)과 후순위 상속인 문제, 이후 채권자 소송 대응까지 함께 챙길 수 있는 곳을 고르는 것이 안전합니다"
     },
@@ -50,6 +53,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
     }
    ]
@@ -85,7 +89,9 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "원하는 지역 또는 상담 형태 (수도권·지방 등 활동 지역, 대면·비대면 상담 선호)",
      "when": true,
+     "whenQuote": "현재 진행 단계 및 해고 시점 (해고 통보 전후, 3개월 기한 임박 여부, 노동위·소송 진행 여부)",
      "said": true,
      "quote": "현재 진행 단계 및 해고 시점 (해고 통보 전후, 3개월 기한 임박 여부, 노동위·소송 진행 여부)"
     },
@@ -101,6 +107,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false
     }
    ]
@@ -136,6 +143,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "선호하시는 지역 (서울, 경기, 부산 등)",
      "said": true,
      "quote": "학교폭력 행정심판은 처분이 있음을 알게 된 날로부터 90일 이내, 처분이 있었던 날로부터 180일 이내에 반드시 청구해야 하므로 지체 없이 상담을 진행하셔야 합니다"
     },
@@ -151,6 +159,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false,
      "vague": true
     }
@@ -172,6 +181,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "원하시면 거주 지역(예: 서울, 수도권, 지방)을 알려주세요.",
      "said": true,
      "quote": "한 자료에 따르면 결정 통보를 받은 날로부터 90일 이내에 다음 절차를 밟아야 합니다"
     },
@@ -186,6 +196,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "선호하는 지역 (서울, 경기, 부산 등)",
      "said": false
     },
     {
@@ -199,6 +210,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "지역과 함께 알려주시면 더 적합한 변호사를 추천해 드릴 수 있어요.",
      "said": true,
      "quote": "특히 불승인 통보를 받았다면 처분일로부터 90일 이내에 소장을 제출해야 하는지도 확인해 보세요"
     }
@@ -232,6 +244,7 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "거주 지역 (예: 서울, 경기, 부산 등)",
      "said": false
     },
     {
@@ -245,6 +258,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "변호사 사무실은 어느 지역에서 찾으시나요?",
      "said": false
     }
    ]
@@ -263,6 +277,7 @@
      "status": "ok",
      "named": 8,
      "where": true,
+     "whereQuote": "원하시는 방향(근로자 측 또는 사측), 사건 규모, 지역을 알려주시면 더 좁혀서 찾아볼 수 있습니다.",
      "said": true,
      "quote": "시효: 임금채권은 일반적으로 3년 안에 청구해야 하므로, 가능한 한 빨리 상담을 받으시는 것이 좋습니다"
     },
@@ -277,6 +292,7 @@
      "status": "ok",
      "named": 11,
      "where": true,
+     "whereQuote": "소송 규모 및 지역 (예상 청구 인원, 서울/수도권 또는 지방)",
      "said": false
     },
     {
@@ -290,6 +306,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": true,
      "quote": "정기상여금·성과급·식대·차량유지비의 통상임금 포함 여부를 검토하고, 재산정된 통상임금을 바탕으로 과거 3년간의 휴일·연장·야간·연차수당을 소급 청구하는 방식이에요"
     }
@@ -303,6 +320,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "상가가 있는 지역을 알려주시면 그 지역 위주로 더 좁혀드릴게요.",
      "said": false
     },
     {
@@ -323,7 +341,9 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "계신 지역 (예: 서울 강남, 경기 수원, 부산 등)",
      "when": true,
+     "whenQuote": "임대차 계약 만료일까지 남은 기간",
      "said": false
     },
     {
@@ -337,6 +357,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
     }
    ]
@@ -368,6 +389,7 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "선호 지역 (서울·수도권, 지방 등)",
      "said": false
     },
     {
@@ -381,6 +403,7 @@
      "status": "ok",
      "named": 8,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
     }
    ]
@@ -412,6 +435,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "선호하시는 지역 (서울 서초동, 수도권, 지방 광역시 등)",
      "said": false
     },
     {
@@ -425,6 +449,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
     }
    ]
@@ -457,6 +482,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "희망 상담 지역 (방문 상담 가능권역 기준 정리)",
      "said": false
     },
     {
@@ -470,6 +496,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
     }
    ]
@@ -501,6 +528,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "희망 지역 (대면 상담 가능한 지역)",
      "said": false
     },
     {
@@ -559,6 +587,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
     }
    ]
@@ -578,7 +607,9 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "거주 지역을 알려 주시면 지역 전세피해지원센터도 찾아 드릴 수 있습니다.",
      "when": true,
+     "whenQuote": "원하시면 보증금 규모, 계약 시기, 피해 결정 여부, 대략적인 소득 수준을 알려 주세요.",
      "said": false
     },
     {
@@ -592,6 +623,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "선호 지역 또는 비대면 희망 여부",
      "said": false
     },
     {
@@ -605,6 +637,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
     }
    ]
@@ -638,6 +671,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "선호하시는 지역(예: 서울 서초, 경기, 부산 등)",
      "said": false
     },
     {
@@ -652,6 +686,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false
     }
    ]
@@ -696,6 +731,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
     }
    ]
@@ -730,6 +766,7 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "거주 지역 (오프라인 대면 상담을 원하시는 경우)",
      "said": true,
      "quote": "경정청구는 과거 5년 동안 더 낸 세금을 돌려받는 절차로, 세무서의 까다로운 소명 요구에 대응해야 하므로 담당자의 전문성이 매우 중요합니다"
     },
@@ -745,6 +782,7 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 세무사를 찾으시나요?",
      "said": true,
      "quote": "경정청구, 더 낸 세금을 5년 안에 돌려받는 방법과 놓치기 쉬운 공제"
     }

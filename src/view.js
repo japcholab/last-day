@@ -139,9 +139,11 @@ export function countedBlock(root) {
   const bar = (label, n) => `<li><span>${label}</span><i style="width:${Math.max(1, (n / law.total) * 100).toFixed(1)}%"></i><b>${comma(n)}편</b></li>`;
   const asked = LONG.filter((c) => c.slug.startsWith('legal-') || c.slug.startsWith('law')); // 세금 질문은 변호사 질문이 아니라 뺀다.
   const read = `<p class="src">${spanLabel} 측정한 답이에요. 질문마다 GenRank.com에서 읽을 수 있어요.</p><p class="ask-links">${asked.map((c) => `<a href="${genrank(c.slug)}" aria-label="${c.name} 질문의 답을 GenRank.com에서 보기">${c.name}</a>`).join('')}</p>`;
+  const line = (h, tail) => (h ? `<p class="lead"><q>${escapeHtml(h.quote)}</q> ${tail} <a href="${genrank(h.slug)}">${h.model}의 ${md(h.week)} 주 답</a></p>` : '');
+  const heard = MEASURED.heard ? `${line(MEASURED.heard.where, '어디인지는 이렇게 물어요.')}${accident.when ? line(MEASURED.heard.when, accident.when === 1 ? `교통사고와 의료사고 답 ${comma(accident.total)}편 가운데 언제인지 물은 말은 이 하나예요.` : '언제인지는 이렇게 물어요.') : ''}` : '';
   const found = law ? `<p class="found">AI는 변호사를 추천하면서 어느 지역인지는 <b>${comma(law.where)}번</b>, 언제 있었던 일인지는 <b>${law.when}번</b> 물었어요.</p>
-<ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}
-<p class="lead">기한이 2년 이상인 변호사 질문 11개의 답 ${comma(law.total)}편을 셌어요. 언제인지에는 ‘체불 기간’처럼 넓은 말도 넣었어요. 교통사고와 의료사고 답 ${comma(accident.total)}편에서는 ${accident.when}편뿐이에요.</p>
+<ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}${heard}
+<p class="lead">기한이 2년 이상인 변호사 질문 11개의 답 ${comma(law.total)}편을 셌어요. 언제인지에는 ‘체불 기간’처럼 넓은 말도 넣었어요.</p>
 <p class="lead">같은 답들이 변호사·로펌 이름은 <b>${comma(law.named)}번</b> 댔어요. 몇 년 안에 움직여야 하는지 말한 답은 <b>${law.said}편</b>이에요.</p>
 <p class="lead">교통사고와 의료사고 답 ${comma(accident.total)}편은 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답은 ${accident.said}편이에요. 90일이나 3개월처럼 급한 기한은 ${comma(near.total)}편 중 ${comma(near.said)}편이 말했어요.</p>` : `<p class="lead">변호사나 세무사를 추천해 달라는 질문 ${COUNTED.length}개의 답 ${quickSum.total + long.total}편을 읽고, 기한이 며칠, 몇 년인지까지 말한 답을 셌어요.</p>`;
   const notes = [tax.said >= tax.total / 2 ? `세금 경정청구는 5년인데도 이번 주 ${tax.said}편이 말했어요. 길다고 늘 빠지는 건 아니에요.` : '', wide ? `세금까지 더하면 2년 이상인 기한은 ${comma(wide.total)}편 중 ${comma(wide.said)}편이 말했어요.` : '', law?.top?.said ? `변호사 질문에서 기한을 말한 ${law.said}편 중 ${law.top.said}편이 ${law.top.model}의 답이에요.` : '', '이름은 변호사와 로펌만 세고 협회나 기관은 뺐어요. 답에 없었다는 뜻이고, AI가 모른다는 뜻은 아니에요. 기한을 말했는지는 저희가 센 것이고 GenRank.com의 발표가 아니에요.'].filter(Boolean).join(' ');

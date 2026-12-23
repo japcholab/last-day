@@ -17,6 +17,9 @@ describe('AI가 되물은 것 세기', () => {
   });
   it('센 수가 답의 수를 넘지 않고 AI별 합이 전체와 같다', () => { const add = (k) => MEASURED.ais.reduce((n, a) => n + a.law[k], 0); expect(add('where')).toBe(MEASURED.law.where); expect(add('when')).toBe(MEASURED.law.when); expect(MEASURED.law.where <= MEASURED.law.total).toBe(true); });
 });
+describe('되물은 말 인용', () => {
+  it('화면에 옮긴 문장은 센 규칙에도 걸리고 어느 AI의 어느 주 답인지 링크로 이어진다', () => { const { where, when } = MEASURED.heard; expect(Boolean(findAskBack(where.quote).where)).toBe(true); expect(MEASURED.ais.some((a) => a.model === when.model)).toBe(true); const html = countedBlock(''); for (const h of [where, when]) { expect(html.includes(h.quote)).toBe(true); expect(html.includes(`<a href="${genrank(h.slug)}">${h.model}의`)).toBe(true); } });
+});
 describe('첫 장의 순서', () => {
   it('AI가 기한을 자주 빠뜨린 일부터 적는다', () => { const rate = endings('2026-12-22').map(({ item }) => { const { all } = MEASURED.questions[item.slug]; return all.said / all.total; }); expect(rate).toEqual([...rate].sort((a, b) => a - b)); expect(rate.length > 3).toBe(true); });
 });

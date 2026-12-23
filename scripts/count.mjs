@@ -27,6 +27,7 @@ const clearest = (list) => [...list].sort((a, b) => a.length - b.length).find((t
 const LAW_FIRM = /법무법인|법률사무소|법률그룹|법무그룹|로펌|변호사|김앤장/; const TAX_FIRM = /세무|회계법인/;
 const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원/;
 export const isFirm = (name, slug) => (slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM).test(name) && !NOT_FIRM.test(name);
+const ASK_QUOTE_MAX = 60;
 /** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. where, when: 어느 지역인지, 언제 있었던 일인지 사람에게 되물음. */
 export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
   const keep = new RegExp(lengths.map((l) => l.replace(/^(\d+)/, '$1\\s?')).join('|'));
@@ -35,7 +36,8 @@ export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
     const model = surfaceOf(nameOf.get(r.model_id) || r.model_id);
     if (r.status !== 'ok' || !r.response_text) return { model, status: r.status === 'ok' ? 'empty' : r.status };
     const exact = findExactDeadline(r.response_text, lengths); const named = (r.entities || []).filter((e) => e.role === 'answer' && isFirm(e.name, result.question.slug)).length;
-    const back = findAskBack(r.response_text); const asks = { ...(back.where ? { where: true } : {}), ...(back.when ? { when: true } : {}) };
+    const back = findAskBack(r.response_text); const short = (k, line) => (line && line.length <= ASK_QUOTE_MAX ? { [`${k}Quote`]: line.replace(/^([-*•·]|\d+[.)])\s*/, '') } : {}); // 짧은 문장만 인용으로 남긴다.
+    const asks = { ...(back.where ? { where: true, ...short('where', back.where) } : {}), ...(back.when ? { when: true, ...short('when', back.when) } : {}) };
     if (exact.length) return { model, status: 'ok', named, ...asks, said: true, quote: tidyQuote(clearest(exact), keep) };
     return { model, status: 'ok', named, ...asks, said: false, ...(findDeadlineTalk(r.response_text).length ? { vague: true } : {}) };
   }).sort((a, b) => orderOf(a.model) - orderOf(b.model)) };

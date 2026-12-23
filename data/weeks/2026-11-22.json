@@ -1,6 +1,6 @@
 {
  "week": "2026-11-22",
- "countedAt": "2026-12-23T01:05:13.913Z",
+ "countedAt": "2026-12-23T01:46:30.051Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -49,6 +49,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "창원, 대전, 부산 중 어느 지역인가요?",
      "said": true,
      "quote": "기한 관리 상속개시를 안 날부터 3개월 이내 접수 가능 여부 즉시 접수 가능 여부"
     },
@@ -63,7 +64,9 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "변호사를 통해 전체 대행을 맡기고 싶으신지, 혹은 지역\\(서울/경기 등\\)이 어디인지",
      "when": true,
+     "whenQuote": "고인이 돌아가신 지 얼마나 지났는지 \\(3개월 이내인지 초과했는지\\)",
      "said": true,
      "quote": "고인이 돌아가신 지 얼마나 지났는지 \\(3개월 이내인지 초과했는지\\)"
     }
@@ -100,7 +103,9 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "사건을 진행할 지역(예: 서울, 경기, 부산 등)",
      "when": true,
+     "whenQuote": "해고 통보 시점과 해고 사유(징계·권고사직·정리해고·구두해고 등)",
      "said": false,
      "vague": true
     },
@@ -129,7 +134,9 @@
      "status": "ok",
      "named": 1,
      "where": true,
+     "whereQuote": "현재 계신 지역\\(서울, 경기 등\\)이 어디인가요?",
      "when": true,
+     "whenQuote": "해고통지서를 받은 지 얼마나 지났나요?",
      "said": true,
      "quote": "\\(3개월 기한 확인용\\)"
     }
@@ -167,6 +174,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "통보받은 조치 처분(몇 호 처분) 내용과 거주 지역",
      "said": true,
      "quote": "최소 2~3곳 방문 상담: 행정심판은 처분 통지서를 받은 날로부터 90일 이내에 청구해야 하며, 집행정지는 처분 직후 신속히 진행해야 합니다"
     },
@@ -182,6 +190,7 @@
      "status": "ok",
      "named": 8,
      "where": true,
+     "whereQuote": "서울, 대구, 부산, 천안 중 어느 지역의 변호사를 찾으시나요?",
      "said": true,
      "quote": "부산 학교폭력 행정심판 행정사 추천 전에 알아야 할 것, 청구기간 90일과 업무 범위"
     },
@@ -216,6 +225,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "원하시면 지역(예: 서울, 경기 등), 사고인지 질병인지, 불승인 사유와 기한 등을 알려주세요.",
      "said": true,
      "quote": "불승인 통지를 받으면 심사청구, 재심사청구, 행정소송 어느 단계이든 결정 통보를 받은 날로부터 90일 이내에 다음 절차를 밟아야 합니다"
     },
@@ -230,6 +240,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "거주 지역 (서울/수도권 또는 지방 광역시 등 방문 가능한 지역)",
      "said": true,
      "quote": "근로복지공단의 불승인 처분(또는 심사·재심사 기각 결정)을 통지받은 날로부터 90일 이내에 행정소송을 제기해야 하므로 기한을 놓치지 않도록 주의하셔야 합니다"
     },
@@ -257,6 +268,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "거주하시는 지역\\(도시\\)이 어디인가요?",
      "said": false
     }
    ]
@@ -269,6 +281,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "지역을 알려주시면 더 가까운 곳으로 추려드릴게요.",
      "said": false
     },
     {
@@ -289,6 +302,7 @@
      "status": "ok",
      "named": 0,
      "when": true,
+     "whenQuote": "대략적인 체불 금액 및 체불 기간",
      "said": false
     },
     {
@@ -332,6 +346,7 @@
      "status": "ok",
      "named": 5,
      "where": true,
+     "whereQuote": "어느 쪽 입장(근로자/회사)인지, 지역이 어디인지 알려주시면 더 구체적으로 찾아드리겠습니다.",
      "said": true,
      "quote": "소멸시효: 퇴직자라면 3년 소멸시효 문제를 먼저 확인해야 합니다"
     },
@@ -346,6 +361,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "사업장 규모 및 지역",
      "said": false
     },
     {
@@ -404,7 +420,9 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "현재 위치하신 지역 (예: 서울, 경기, 부산 등)",
      "when": true,
+     "whenQuote": "계약 만료까지 남은 기간",
      "said": false
     },
     {
@@ -418,6 +436,7 @@
      "status": "ok",
      "named": 9,
      "where": true,
+     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
     },
     {
@@ -440,6 +459,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "환자 측인지 병원 측인지, 그리고 어느 지역인지 알려주시면 후보를 더 좁혀드릴게요.",
      "said": false
     },
     {
@@ -496,6 +516,7 @@
      "status": "ok",
      "named": 2,
      "where": true,
+     "whereQuote": "지역과 사고 유형(피해자 보상 / 음주·뺑소니 등 형사 대응)을 알려주시면 그 기준으로 더 좁혀드릴게요.",
      "said": false
     },
     {
@@ -503,6 +524,7 @@
      "status": "ok",
      "named": 8,
      "where": true,
+     "whereQuote": "사고 유형(형사/민사, 중상해 여부)과 거주 지역을 알려주시면 더 구체적으로 좁혀 드릴 수 있습니다.",
      "said": false
     },
     {
@@ -571,6 +593,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "원하는 지역 과 민사 합의금/소송 중심인지 형사 합의·수사 대응 중심인지",
      "said": false
     },
     {
@@ -614,6 +637,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "원하시면 사고 유형(가해자 과실 비율, 보험 종류, 사고 지역 등)을 알려주세요.",
      "said": false
     },
     {
@@ -651,6 +675,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "사고가 발생한 지역\\(관할\\)이 어디인가요?",
      "said": false
     }
    ]
@@ -683,6 +708,7 @@
      "status": "ok",
      "named": 6,
      "where": true,
+     "whereQuote": "선호 지역 (서울 서초·강남권 또는 거주 중인 지역)",
      "said": false
     },
     {
@@ -738,6 +764,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "피해 지역 (예: 서울, 경기 안산·부천 등)",
      "said": false
     },
     {
@@ -763,6 +790,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "부동산이 위치한 지역\\(예: 서울, 수도권 등\\)이 어디인가요?",
      "said": false
     }
    ]
@@ -795,6 +823,7 @@
      "status": "ok",
      "named": 0,
      "where": true,
+     "whereQuote": "소송 진행 지역 (서울 서초/강남, 경기, 부산 등)",
      "said": false
     },
     {
@@ -854,6 +883,7 @@
      "status": "ok",
      "named": 4,
      "where": true,
+     "whereQuote": "청구 금액 규모 및 거주 지역",
      "said": false
     },
     {
@@ -914,6 +944,7 @@
      "status": "ok",
      "named": 3,
      "where": true,
+     "whereQuote": "사업장 지역 (방문 상담을 원하시는 경우)",
      "said": true,
      "quote": "기존에 이용하던 기장 세무사를 변경(수임 동의)하지 않고도 과거 5년간의 종합소득세 및 법인세 환급 가능액을 무료로 진단받고 진행할 수 있는 것이 장점입니다"
     },

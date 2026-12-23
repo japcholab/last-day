@@ -19,8 +19,11 @@ function measuredData() {
   const sum = (slugs, list = panel) => weeks.flatMap((w) => slugs.map((s) => tally(w.questions[s], list))).reduce((a, t) => Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + t[k]])), { said: 0, total: 0, named: 0, where: 0, when: 0 });
   const LAWYER_SLUGS = LONG_SLUGS.filter((s) => s !== TAX_SLUG); // 변호사 질문만
   const ais = panel.map((model) => ({ model, short: sum(SHORT_SLUGS, [model]), long: sum(LONG_SLUGS, [model]), law: sum(LAWYER_SLUGS, [model]), questions: Object.fromEntries(SLUGS.map((s) => [s, sum([s], [model])])) }));
+  /** 되물은 말을 그대로 보여 줄 한 문장. 가장 최근 주에서, 짧은 것을 고른다. */
+  const example = (key, slugs, fits = () => true) => weeks.flatMap((w) => slugs.flatMap((slug) => w.questions[slug].answers.filter((a) => a[key] && fits(a[key])).map((a) => ({ quote: a[key], model: a.model, slug, week: w.week })))).sort((a, b) => b.week.localeCompare(a.week) || a.quote.length - b.quote.length)[0];
+  const heard = { where: example('whereQuote', LAWYER_SLUGS, (q) => q.endsWith('?')), when: example('whenQuote', ACCIDENT_SLUGS) };
   const [top] = [...ais].sort((a, b) => b.law.said - a.law.said);
-  return { source: 'api', week: now.week, span: { from: weeks.at(-1).week, to: now.week, weeks: weeks.length }, law: { ...sum(LAWYER_SLUGS), top: { model: top.model, said: top.law.said } }, accident: sum(ACCIDENT_SLUGS), shortWeeks: sum(SHORT_SLUGS), longWeeks: { weeks: weeks.length, ...sum(LONG_SLUGS) }, ais,
+  return { source: 'api', week: now.week, span: { from: weeks.at(-1).week, to: now.week, weeks: weeks.length }, law: { ...sum(LAWYER_SLUGS), top: { model: top.model, said: top.law.said } }, accident: sum(ACCIDENT_SLUGS), heard, shortWeeks: sum(SHORT_SLUGS), longWeeks: { weeks: weeks.length, ...sum(LONG_SLUGS) }, ais,
     questions: Object.fromEntries(SLUGS.map((s) => [s, { ...tally(now.questions[s]), asked: now.questions[s].text, all: sum([s]), answers: now.questions[s].answers, weeks: weeks.map((w) => ({ week: w.week, ...tally(w.questions[s], panel) })) }])) };
 }
 const measured = measuredData(); writeFileSync(`${JS}/measured.js`, `export const MEASURED = ${JSON.stringify(measured)};\n`);
