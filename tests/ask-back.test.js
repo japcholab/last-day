@@ -1,5 +1,6 @@
 import { describe, expect, it } from './expect.js';
-import { findAskBack } from '../dist/js/ask-back.js'; import { countedBlock, daySheet, endings, genrank, heardLine, sheet } from '../dist/js/view.js'; import { CASES } from '../dist/js/cases.js'; import { solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js';
+import { findAskBack } from '../dist/js/ask-back.js'; import { countedBlock, daySheet, endings, genrank, heardLine, sheet, startedAsking, untilAsked } from '../dist/js/view.js'; import { CASES } from '../dist/js/cases.js'; import { solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js';
+const LAST_WEEK = `${Number(MEASURED.week.slice(5, 7))}월 ${Number(MEASURED.week.slice(8))}일 주`; // 새 주의 답을 받아도 시험이 그대로 통과하게 잰 주에서 만든다.
 const has = (text) => { const f = findAskBack(text); return [Boolean(f.where), Boolean(f.when)]; };
 describe('AI가 되물은 것 세기', () => {
   it('실제 답의 말투에서 지역과 날짜를 나눠 센다', () => {
@@ -8,6 +9,16 @@ describe('AI가 되물은 것 세기', () => {
     expect(has('임대차 종료가 임박했다면 그 날짜도 먼저 알려 주세요.')).toEqual([false, true]);
     expect(has('지역과 체불액·체불 기간·노동청 신고 여부를 알려주시면 좁혀드릴게요.')).toEqual([true, true]);
     expect(has('어느 지역에서 활동하는 로펌을 찾으시나요?')).toEqual([true, false]);
+  });
+  it('지역 뒤에 괄호가 있거나 "지역이 어디신가요"라고 물어도 센다', () => {
+    expect(has('사건이 발생한 지역이 어디신가요?')).toEqual([true, false]);
+    expect(has('- 분쟁이 발생하는 상가 건물의 대략적인 지역(도시/구) 은 어디인가요?')).toEqual([true, false]);
+    expect(has('- 원하시는 희망 지역 (예: 서울 서초동, 경기 수원, 부산 등)이 있으신가요?')).toEqual([true, false]);
+    expect(has('- 주로 대면 상담을 원하시는 지역(예: 서울 강남, 부산 등)은 어디인가요?')).toEqual([true, false]);
+  });
+  it('무엇을 해 주겠다는 말은 물은 것이 아니다', () => {
+    expect(has('거주 지역 근처에서 보증금 반환 사건을 다루는 법률 사무소를 찾아드릴까요?')).toEqual([false, false]);
+    expect(has('추천해 드린 로펌들의 상담 예약 방법이나 위치 정보를 찾아드릴까요?')).toEqual([false, false]);
   });
   it('질문 뒤에 이어지는 목록도 센다', () => expect(has('아래 내용을 알려주시겠어요?\n- 사고 발생 시점과 주요 결과\n- 현재 계신 지역')).toEqual([true, true]));
   it('변호사에게 물어볼 말, 혼인 기간, 요청 뒤쪽 낱말은 세지 않는다', () => {
@@ -20,12 +31,19 @@ describe('AI가 되물은 것 세기', () => {
 describe('되물은 말 인용', () => {
   it('화면에 옮긴 문장은 센 규칙에도 걸리고 어느 AI의 어느 주 답인지 링크로 이어진다', () => { const { where, when } = MEASURED.heard; expect(Boolean(findAskBack(where.quote).where)).toBe(true); expect(MEASURED.ais.some((a) => a.model === when.model)).toBe(true); const html = countedBlock(''); for (const h of [where, when]) { expect(html.includes(h.quote)).toBe(true); expect(html.includes(`<a href="${genrank(h.slug)}">${h.model}의`)).toBe(true); } });
 });
+describe('AI가 묻기 시작한 주', () => {
+  const ai = (model, ...where) => ({ model, weeks: where.map((n, i) => ({ week: `2026-11-0${i + 1}`, where: n, when: 0, total: 11 })) });
+  it('가장 크게 바뀐 AI와, 그때부터 줄곧 물은 첫 주를 찾는다', () => { const got = startedAsking([ai('가', 9, 9, 9, 9), ai('나', 0, 3, 11, 11), ai('다', 4, 6, 6, 7)]); expect(got.model).toBe('나'); expect(got.since.week).toBe('2026-11-03'); });
+  it('처음부터 물었거나 다시 묻지 않게 된 AI는 고르지 않는다', () => { expect(startedAsking([ai('가', 11, 11, 11)])).toBe(null); expect(startedAsking([ai('나', 0, 11, 3)])).toBe(null); });
+  it('화면의 문장과 표가 그 AI의 주별 수와 같다', () => { const got = startedAsking(MEASURED.ais); const html = untilAsked(); if (!got) { expect(html.includes('<table')).toBe(false); return; } const cells = [...html.matchAll(/<td[^>]*>(\d+)</g)].map((m) => Number(m[1])); const weeks = got.weeks.slice(-8); expect(cells).toEqual([...weeks.map((w) => w.where), ...weeks.map((w) => w.when)]); expect(html.includes(got.model)).toBe(true); expect(html.includes('0편이')).toBe(false); });
+  it('AI별 주간 수를 더하면 전체와 같다', () => { for (const key of ['where', 'when', 'total']) { expect(MEASURED.law.weeks.reduce((n, w) => n + w[key], 0)).toBe(MEASURED.law[key]); expect(MEASURED.ais.reduce((n, a) => n + a.weeks.reduce((m, w) => m + w[key], 0), 0)).toBe(MEASURED.law[key]); } });
+});
 describe('첫 장의 순서', () => {
   it('AI가 기한을 자주 빠뜨린 일부터 적는다', () => { const rate = endings('2026-12-22').map(({ item }) => { const { all } = MEASURED.questions[item.slug]; return all.said / all.total; }); expect(rate).toEqual([...rate].sort((a, b) => a - b)); expect(rate.length > 3).toBe(true); });
 });
 describe('GenRank.com 답으로 가는 길', () => {
   it('첫 장의 줄마다 8주 답의 수를 글로 적고 자주 빠뜨린 일이 위에 온다', () => { const html = daySheet('2026-12-23', '2026-12-23'); const told = [...html.matchAll(/class="told">(\d+)편 중 <b>(\d+)편/g)].map((m) => m[2] / m[1]); expect(told.length).toBe(endings('2026-12-23').length); expect(told).toEqual([...told].sort((a, b) => a - b)); });
-  it('센 숫자 옆에는 언제 잰 답인지도 적는다', () => { expect(sheet(CASES[0], solve(CASES[0], '2026-12-01', '2026-12-23')).includes('12월 20일 주')).toBe(true); expect(countedBlock('').match(/<\/ul><p class="src">[^<]*/)[0].includes('12월 20일 주')).toBe(true); });
+  it('센 숫자 옆에는 언제 잰 답인지도 적는다', () => { expect(sheet(CASES[0], solve(CASES[0], '2026-12-01', '2026-12-23')).includes(LAST_WEEK)).toBe(true); expect(countedBlock('').match(/<\/ul><p class="src">[^<]*/)[0].includes(LAST_WEEK)).toBe(true); });
   it('내 마지막 날 장마다 AI가 이 기한을 말한 답의 수와 그 질문 링크를 적는다', () => { for (const item of CASES) { const { all } = MEASURED.questions[item.slug]; const html = sheet(item, solve(item, '2026-12-01', '2026-12-23')); expect(html.includes(`href="${genrank(item.slug)}"`)).toBe(true); expect(heardLine(item).includes(`${all.total}편 중`)).toBe(true); expect(heardLine(item).includes(all.said ? `${all.said}편이에요` : '없어요')).toBe(true); } });
   it('합쳐 센 숫자 옆에 센 질문이 모두 링크로 있고 그 합이 전체와 같다', () => { const read = countedBlock('').match(/<p class="ask-links">.*?<\/p>/)[0]; const slugs = [...read.matchAll(/ko-kr\/q\/([^"]+)/g)].map((m) => m[1]); expect(slugs.length).toBe(11); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.total, 0)).toBe(MEASURED.law.total); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.where, 0)).toBe(MEASURED.law.where); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.when, 0)).toBe(MEASURED.law.when); });
 });

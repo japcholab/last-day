@@ -1,0 +1,22 @@
+{
+ "note": "답 96편을 읽고 기한의 길이까지 말한 답을 사람이 센 값. 자동으로 센 값이 맞는지 시험할 때만 쓰고 화면에는 쓰지 않는다.",
+ "week": "2026-12-20",
+ "counts": {
+  "legal-estate-best-renunciation": 5,
+  "labor-lawyers-unfair-dismissal-cases-ko": 5,
+  "legal-school-violence-best-general-4": 5,
+  "legal-labor-best-industrial-accident": 2,
+  "legal-labor-best-unpaid-wages": 0,
+  "legal-labor-best-unpaid-wages-2": 0,
+  "legal-realestate-best-general-4": 1,
+  "legal-personal-injury-best-liability-compensation-5": 0,
+  "legal-personal-injury-best-traffic-accident": 0,
+  "lawyers-car-accident-compensation-claims-ko": 1,
+  "legal-personal-injury-best-traffic-accident-3": 1,
+  "legal-divorce-best-property-division-3": 1,
+  "legal-realestate-best-general": 0,
+  "legal-divorce-best-adultery-lawsuit": 1,
+  "legal-personal-injury-best-liability-compensation-4": 1,
+  "professional-accounting-best-tax-refund-2": 5
+ }
+}

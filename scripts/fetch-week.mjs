@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'; import { join } from 'node:path';
 import { completedWeeks, createClient } from './genrank.mjs';
 import { countWeek, DATA, writeJson } from './count.mjs';
-import { SLUGS } from '../src/hand-count.js';
+import { SLUGS } from '../src/questions.js';
 const count = Number(process.argv.find((a) => a.startsWith('--weeks='))?.slice(8) || 1);
 const status = (extra) => writeJson(join(DATA, 'status.json'), { checkedAt: new Date().toISOString(), ...extra });
 const rawPath = (week, slug) => join(DATA, 'raw', week, `${slug}.json`);

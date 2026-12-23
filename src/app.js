@@ -1,13 +1,12 @@
 import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
 import { CASES } from './cases.js';
-import { LENGTHS } from './hand-count.js';
+import { LENGTHS } from './questions.js';
 import { findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
-import { MEASURED } from './measured.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { adviceText, answerBlock, dayLine, daySheet, gapLine, lawBlock, leftText, monthly, sheet, sourceText, staleText, stepsBlock, thickness, tornText } from './view.js';
+import { adviceText, answerBlock, dayLine, daySheet, gapLine, lawBlock, leftText, monthly, sheet, sourceText, staleText, startText, stepsBlock, thickness, tornText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -28,7 +27,8 @@ const store = {
 const mineOf = () => store.read().find((x) => x.id === item.id && x.base === base);
 
 let toastTimer;
-function say(text) { const t = $('#toast'); t.textContent = text; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
+const toast = Object.assign(document.createElement('div'), { id: 'toast', role: 'status' }); document.body.append(toast);
+function say(text) { const t = toast; t.textContent = text; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
 
 function draw(tear) {
   const r = solve(item, base, today); const mine = mode === 'mine';
@@ -48,8 +48,8 @@ function draw(tear) {
   $('#advice').innerHTML = adviceText(r);
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
-  $('#start').textContent = isExample ? `예시 날짜예요. ${item.start}` : item.start;
-  $('#monthly').innerHTML = monthly(item, base, today);
+  $('#start').textContent = isExample ? startText(item) : item.start;
+  const months = monthly(item, base, today); $('#monthly').innerHTML = months; $('#monthly').hidden = !months;
   $('#answer').innerHTML = answerBlock(item);
   $('#law').innerHTML = lawBlock(item);
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
@@ -65,7 +65,7 @@ function drawMine() {
     const c = CASES.find((k) => k.id === x.id); const r = solve(c, x.base, today); const torn = x.seen - r.left;
     return `<li><button type="button" data-open="${i}"><span class="mini">${Number(r.last.slice(8))}</span><span><b>${c.name}</b>${r.left < 0 ? '마지막 날이 지났어요' : `${r.left}장 남았어요`}${torn > 0 ? ` · 지난번보다 ${torn}장 줄었어요` : ''}</span><span class="done">${c.steps.length}단계 중 ${(x.done || []).length}</span></button></li>`;
   }).join('');
-  $('#mine-count').textContent = list.length ? `내 일 ${list.length}` : '';
+  $('#mine-count').textContent = `내 일 ${list.length}`; $('#mine-count').hidden = !list.length;
 }
 function touchSeen() { const l = store.read(); if (l.length) store.write(l.map((x) => ({ ...x, seen: solve(CASES.find((c) => c.id === x.id), x.base, today).left }))); }
 
@@ -162,5 +162,5 @@ $('#date').max = today; $('#date').value = base; $('#case').value = item.id;
 /** 안내 칸에 적는다. 빈 글이면 칸을 숨긴다. */
 const showSource = (text) => { $('#stale').textContent = text; $('#stale').hidden = !text; };
 const readStatus = () => fetch(`${root}data/status.json`, { cache: 'no-store', signal: AbortSignal.timeout(GIVE_UP_MS) });
-if (MEASURED.source === 'api') watchSource({ read: readStatus, show: showSource, text: sourceText, stale: staleText(today) });
+watchSource({ read: readStatus, show: showSource, text: sourceText, stale: staleText(today) });
 draw(false); drawMine(); if (saved.length) touchSeen();

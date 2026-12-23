@@ -1,6 +1,6 @@
 {
  "week": "2026-11-08",
- "countedAt": "2026-12-23T01:46:29.951Z",
+ "countedAt": "2026-12-23T02:56:35.274Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -298,6 +298,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 0,
+     "genrank": true,
      "said": false
     },
     {
@@ -409,6 +410,8 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 4,
+     "where": true,
+     "whereQuote": "분쟁이 발생하는 상가 건물의 대략적인 지역(도시/구) 은 어디인가요?",
      "said": false
     },
     {
@@ -529,6 +532,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": false
     },
     {
@@ -692,6 +696,8 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 11,
+     "where": true,
+     "whereQuote": "원하시는 희망 지역 (예: 서울 서초동, 경기 수원, 부산 등)이 있으신가요?",
      "said": false
     },
     {
@@ -757,6 +763,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "said": false
     },
     {
@@ -809,6 +816,8 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
+     "whereQuote": "주로 대면 상담을 원하시는 지역(예: 서울 강남, 부산 등)은 어디인가요?",
      "said": false,
      "vague": true
     },

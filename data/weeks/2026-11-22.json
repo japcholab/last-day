@@ -1,6 +1,6 @@
 {
  "week": "2026-11-22",
- "countedAt": "2026-12-23T01:46:30.051Z",
+ "countedAt": "2026-12-23T02:56:35.348Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -41,6 +41,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 2,
+     "genrank": true,
      "said": true,
      "quote": "상속포기와 한정승인은 상속개시를 안 날로부터 3개월 이내에 가정법원에 신고해야 하며, 이 기간을 넘기면 단순승인으로 간주될 수 있습니다"
     },
@@ -309,6 +310,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 1,
+     "genrank": true,
      "said": false
     },
     {
@@ -543,6 +545,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": false
     },
     {
@@ -715,6 +718,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "said": false
     },
     {
@@ -771,6 +775,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 8,
+     "genrank": true,
      "said": false
     },
     {
@@ -952,6 +957,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 2,
+     "genrank": true,
      "said": true,
      "quote": "경정청구는 법정 신고 기한 다음 날부터 5년 이내에 신청할 수 있으며, 홈택스 전자 신청이나 관할 세무서 서면 제출로 진행할 수 있습니다"
     },

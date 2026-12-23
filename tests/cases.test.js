@@ -1,6 +1,8 @@
 import { describe, expect, it } from './expect.js';
 import { CASES, COUNTED } from '../dist/js/cases.js';
-import { HAND, LONG_SLUGS, SHORT_SLUGS, SLUGS } from '../src/hand-count.js';
+import { readFileSync } from 'node:fs';
+import { LONG_SLUGS, SHORT_SLUGS, SLUGS } from '../src/questions.js';
+import { savedWeeks, tally } from '../scripts/count.mjs';
 import { endingOn, findDeadlineTalk, findExactDeadline, solve } from '../dist/js/core.js';
 const of = (id) => CASES.find((c) => c.id === id);
 describe('사건별 마지막 날', () => {
@@ -23,9 +25,10 @@ describe('기한의 길이까지 말했는지', () => {
   it('다른 기한과 변호사 경력은 세지 않는다', () => { no('퇴직 시점부터 14일 이내에 지급해야 한다', '3년'); no('조정은 60일 이내에 처리한다', '3년'); no('경력 3년 이상, 3년 내 30건 이상의 사건 경험', '3년'); no('10년 이상 경력의 변호사', '3년', '10년'); no('소멸시효를 확인하세요', '3년'); no('13년 이내', '3년'); no('최근 3년 내 승소 사례를 직접 보여줄 수 있는가', '3년'); no('최근 5년 이내에 직원을 고용했거나 청년 창업에 해당하는 법인', '5년'); });
 });
 describe('센 결과', () => {
-  const sum = (slugs) => slugs.reduce((a, s) => a + HAND.counts[s], 0);
-  it('원문을 읽어 정한 기준값은 짧은 기한 24편 중 17편, 긴 기한 72편 중 11편', () => { expect(SLUGS.length).toBe(16); expect(sum(SHORT_SLUGS)).toBe(17); expect(sum(LONG_SLUGS)).toBe(11); });
-  it('표의 순서와 기준값 순서가 같다', () => expect(COUNTED.map((c) => c.slug)).toEqual(SLUGS));
+  const hand = JSON.parse(readFileSync('tests/fixtures/read-by-hand.json', 'utf8')); const week = savedWeeks().find((w) => w.week === hand.week);
+  it('API 답을 자동으로 센 값이 사람이 읽고 센 값과 질문마다 같다', () => { expect(SLUGS.length).toBe(SHORT_SLUGS.length + LONG_SLUGS.length); expect(Object.fromEntries(SLUGS.map((s) => [s, tally(week.questions[s]).said]))).toEqual(hand.counts); });
+  it('화면의 수는 코드에 적지 않고 data/weeks에서만 온다', () => { for (const f of ['questions', 'cases', 'view', 'app']) expect(/\b(said|where|when|total|named): ?[1-9]/.test(readFileSync(`src/${f}.js`, 'utf8'))).toBe(false); });
+  it('표의 순서와 질문 순서가 같다', () => expect(COUNTED.map((c) => c.slug)).toEqual(SLUGS));
   it('첫 화면의 수와 표의 수가 같다', () => CASES.forEach((c) => { const t = COUNTED.find((x) => x.slug === c.slug); expect([t.said, t.total]).toEqual([c.said, c.total]); }));
 });
 describe('오늘 밤 끝나는 기한', () => {

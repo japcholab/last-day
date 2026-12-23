@@ -1,6 +1,6 @@
 {
  "week": "2026-12-13",
- "countedAt": "2026-12-23T01:46:30.167Z",
+ "countedAt": "2026-12-23T02:56:35.440Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -99,6 +99,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": true,
      "quote": "부당해고 구제신청은 해고된 날부터 3개월 이내에 사업장이 있는 곳의 지방노동위원회에 신청해야 합니다"
     },
@@ -151,6 +152,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "said": true,
      "quote": "행정심판을 청구할 때는 처분 통지서를 받은 날로부터 90일 이내에 청구해야 하며, 집행정지 신청을 함께 검토하는 것이 중요합니다"
     },
@@ -203,6 +205,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": false
     },
     {
@@ -251,12 +254,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "where": true,
      "whereQuote": "변호사 사무실은 어느 지역에서 찾으시나요?",
      "said": false
@@ -350,12 +355,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 2,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
@@ -396,6 +403,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "said": false
     },
     {
@@ -442,12 +450,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -535,12 +545,15 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 7,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "where": true,
+     "whereQuote": "사건이 발생한 지역이 어디신가요?",
      "said": false
     }
    ]
@@ -580,6 +593,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 6,
+     "genrank": true,
      "said": false
     },
     {
@@ -630,6 +644,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 1,
+     "genrank": true,
      "said": false
     },
     {
@@ -685,6 +700,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false
@@ -724,6 +740,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 7,
+     "genrank": true,
      "said": false
     },
     {
@@ -774,6 +791,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "said": true,
      "quote": "경정청구는 이미 신고했더라도 최대 5년 이내에 공제나 감면 항목을 놓친 경우 환급받을 수 있는 절차입니다"
     },
@@ -781,6 +799,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 1,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 세무사를 찾으시나요?",
      "said": true,

@@ -21,4 +21,4 @@ export const cannotCopy = '복사하지 못했어요. 글자를 길게 눌러 �
 export const futureDay = '아직 오지 않은 날이에요. 일이 일어난 날을 골라 주세요.';
 export const shortPaste = 'AI에게 받은 답을 통째로 붙여 넣어 주세요.';
 export const photoWithoutDay = '이 사진에는 찍은 날이 남아 있지 않아요. 날짜를 눌러 직접 골라 주세요.';
-export const noScript = '날짜를 바꾸려면 자바스크립트가 필요해요. 위 날짜는 예시예요.';
+export const noScript = '날짜를 바꾸려면 자바스크립트를 켜 주세요. 오늘 밤 끝나는 기한과 AI가 한 말은 그대로 볼 수 있어요.';

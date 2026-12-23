@@ -1,6 +1,6 @@
 {
  "week": "2026-12-20",
- "countedAt": "2026-12-23T01:46:30.201Z",
+ "countedAt": "2026-12-23T02:56:35.470Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -103,6 +103,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": true,
      "quote": "부당해고 구제신청은 해고된 날부터 3개월 이내에 사업장이 있는 곳의 지방노동위원회에 신청해야 합니다"
     },
@@ -110,6 +111,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false,
@@ -157,6 +159,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 0,
+     "genrank": true,
      "said": true,
      "quote": "학교폭력 조치에 불복할 경우, 학교폭력대책심의위원회(학폭위) 조치결정 통지를 받은 날로부터 90일 이내에 교육청 행정심판위원회에 행정심판을 청구할 수 있으며, 행정심판에서 기각되면 재결서를 받은 날…"
     },
@@ -215,6 +218,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "where": true,
      "whereQuote": "지역과 함께 알려주시면 더 적합한 변호사를 추천해 드릴 수 있어요.",
      "said": false,
@@ -256,6 +260,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": false
     },
     {
@@ -301,6 +306,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 6,
+     "genrank": true,
      "said": false
     },
     {
@@ -349,6 +355,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": false
     },
     {
@@ -397,12 +404,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -442,12 +451,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 9,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -540,12 +551,16 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 2,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "genrank": true,
+     "where": true,
+     "whereQuote": "사건이 발생한 지역이 어디신가요?",
      "said": false
     }
    ]
@@ -587,12 +602,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -636,6 +653,7 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 2,
+     "genrank": true,
      "said": false
     },
     {
@@ -687,6 +705,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 5,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false
@@ -730,12 +749,14 @@
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -786,6 +807,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "genrank": true,
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 세무사를 찾으시나요?",
      "said": false

@@ -2,13 +2,14 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findAskBack } from '../src/ask-back.js';
+import { findCited } from '../src/cited.js';
 import { findDeadlineTalk, findExactDeadline } from '../src/deadline-talk.js';
-import { LENGTHS, TAX_SLUG } from '../src/hand-count.js';
+import { LENGTHS, TAX_SLUG } from '../src/questions.js';
 export const DATA = process.env.DATA_DIR || 'data';
 const QUOTE_MAX = 110;
 // 화면에 쓰는 이름과 순서. 판이 바뀌어도(예: Claude Haiku 5.5) 같은 AI로 센다.
 const SURFACES = [[/^gpt/i, 'GPT'], [/^claude/i, 'Claude'], [/^gemini/i, 'Gemini'], [/google ai overview/i, '구글 AI 개요'], [/naver ai briefing/i, '네이버 AI 브리핑'], [/naver ai tab/i, '네이버 AI탭']];
-const surfaceOf = (name) => SURFACES.find(([re]) => re.test(name))?.[1] || name;
+export const surfaceOf = (name) => SURFACES.find(([re]) => re.test(name))?.[1] || name;
 const orderOf = (name) => { const i = SURFACES.findIndex(([, label]) => label === name); return i < 0 ? SURFACES.length : i; };
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 export function writeJson(path, value) { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, `${JSON.stringify(value, null, 1)}\n`); }
@@ -28,7 +29,7 @@ const LAW_FIRM = /법무법인|법률사무소|법률그룹|법무그룹|로펌|
 const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원/;
 export const isFirm = (name, slug) => (slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM).test(name) && !NOT_FIRM.test(name);
 const ASK_QUOTE_MAX = 60;
-/** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. where, when: 어느 지역인지, 언제 있었던 일인지 사람에게 되물음. */
+/** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. where, when: 어느 지역인지, 언제 있었던 일인지 사람에게 되물음. genrank, here: 출처 목록에 GenRank.com, 이 일력을 적음. */
 export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
   const keep = new RegExp(lengths.map((l) => l.replace(/^(\d+)/, '$1\\s?')).join('|'));
   const nameOf = new Map((result.models || []).map((m) => [m.model_id, m.name]));
@@ -37,7 +38,8 @@ export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
     if (r.status !== 'ok' || !r.response_text) return { model, status: r.status === 'ok' ? 'empty' : r.status };
     const exact = findExactDeadline(r.response_text, lengths); const named = (r.entities || []).filter((e) => e.role === 'answer' && isFirm(e.name, result.question.slug)).length;
     const back = findAskBack(r.response_text); const short = (k, line) => (line && line.length <= ASK_QUOTE_MAX ? { [`${k}Quote`]: line.replace(/^([-*•·]|\d+[.)])\s*/, '') } : {}); // 짧은 문장만 인용으로 남긴다.
-    const asks = { ...(back.where ? { where: true, ...short('where', back.where) } : {}), ...(back.when ? { when: true, ...short('when', back.when) } : {}) };
+    const read = findCited(r.citations); const cited = { ...(read.genrank ? { genrank: true } : {}), ...(read.here ? { here: true } : {}) };
+    const asks = { ...cited, ...(back.where ? { where: true, ...short('where', back.where) } : {}), ...(back.when ? { when: true, ...short('when', back.when) } : {}) };
     if (exact.length) return { model, status: 'ok', named, ...asks, said: true, quote: tidyQuote(clearest(exact), keep) };
     return { model, status: 'ok', named, ...asks, said: false, ...(findDeadlineTalk(r.response_text).length ? { vague: true } : {}) };
   }).sort((a, b) => orderOf(a.model) - orderOf(b.model)) };
@@ -52,5 +54,5 @@ export function savedWeeks() {
   return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse().map((f) => readJson(join(dir, f)));
 }
 /** panel: 지금 측정하는 AI만 센다. 지난 주에는 지금 측정하지 않는 AI의 답도 있다. */
-export const tally = (question, panel) => { const ok = question.answers.filter((a) => a.status === 'ok' && (!panel || panel.includes(a.model))); return { said: ok.filter((a) => a.said).length, total: ok.length, named: ok.reduce((n, a) => n + (a.named || 0), 0), where: ok.filter((a) => a.where).length, when: ok.filter((a) => a.when).length }; };
+export const tally = (question, panel) => { const ok = question.answers.filter((a) => a.status === 'ok' && (!panel || panel.includes(a.model))); return { said: ok.filter((a) => a.said).length, total: ok.length, named: ok.reduce((n, a) => n + (a.named || 0), 0), where: ok.filter((a) => a.where).length, when: ok.filter((a) => a.when).length, genrank: ok.filter((a) => a.genrank).length, here: ok.filter((a) => a.here).length }; };
 export const panelOf = (week) => [...new Set(Object.values(week.questions).flatMap((q) => q.answers.map((a) => a.model)))];

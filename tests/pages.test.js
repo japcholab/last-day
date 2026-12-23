@@ -12,6 +12,11 @@ describe('따로 열리는 주소', () => {
   it('질문 쪽은 그 질문의 GenRank.com 답으로 간다', () => COUNTED.forEach((c) => expect(html.get(`q/${c.slug}/`).includes(`https://www.genrank.com/ko-kr/q/${c.slug}`)).toBe(true)));
   it('안에서 거는 주소가 모두 열린다', () => { for (const [p, h] of html) for (const [, href] of h.matchAll(/href="(\.\.?\/[^"#]*)"/g)) { const to = new URL(href, `http://x/${p}`).pathname.slice(1); expect([p, href, existsSync(`dist/${to}`)]).toEqual([p, href, true]); } });
 });
+describe('첫 HTML의 글', () => {
+  it('내용 없는 칸과 예시 문구가 없다', () => { for (const [p, h] of html) { const body = h.slice(h.indexOf('<body')).replace(/<(span|div|i)[^>]*(aria-hidden="true"|style="width:[^"]*%")[^>]*><\/\1>|<span class="six".*?<\/span>/g, ''); expect([p, body.match(/<(p|a|ul|ol|li|div|span|section|h2|b|small|td|th)\b[^>]*>\s*<\/\1>/)?.[0]]).toEqual([p, undefined]); expect([p, /예시/.test(body)]).toEqual([p, false]); } });
+  it('질문과 답이 구조화 데이터로도 있고 화면의 기한과 같다', () => { for (const [p, h] of html) { const ld = h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1]; if (p.startsWith('ai/')) continue; const data = JSON.parse(ld); expect(data['@type']).toBe(p ? 'FAQPage' : 'WebApplication'); } COUNTED.forEach((c) => expect(html.get(`q/${c.slug}/`).match(/ld\+json">(.*?)<\/script>/)[1].includes(`${c.period} 안이에요(${c.law})`)).toBe(true)); });
+  it('AI가 읽는 한 장(llms.txt)에 일과 질문이 모두 있다', () => { const text = readFileSync('dist/llms.txt', 'utf8'); CASES.forEach((c) => expect(text.includes(`/${c.id}/): ${c.right}은`)).toBe(true)); COUNTED.forEach((c) => expect(text.includes(`/q/${c.slug}/): `)).toBe(true)); });
+});
 describe('AI마다 센 값', () => {
   const add = (k, f) => MEASURED.ais.reduce((a, x) => a + x[k][f], 0);
   it('AI별 합이 전체 합과 같다', () => { expect(add('law', 'said')).toBe(MEASURED.law.said); expect(add('law', 'total')).toBe(MEASURED.law.total); expect(add('law', 'named')).toBe(MEASURED.law.named); expect(add('long', 'said')).toBe(MEASURED.longWeeks.said); });
