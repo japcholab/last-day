@@ -21,7 +21,7 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve   # http://localhost:4173
-npm test                         # 80개
+npm test                         # 81개
 npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 ```
 
@@ -36,7 +36,9 @@ npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 | 몇 년 안에 움직여야 하는지 말한 답 | 55편(그중 22편이 Claude) |
 | 답에 나온 변호사·로펌 이름 | 2,005번 |
 
-- 교통사고·의료사고 답 190편은 이름을 678번 댔지만, 언제인지 물은 답은 **1편**, 3년을 말한 답은 **4편**입니다.
+- 어디인지는 이렇게 묻습니다: "어느 지역에서 변호사를 찾으시나요?" ([네이버 AI탭, 12월 20일 주](https://www.genrank.com/ko-kr/q/legal-divorce-best-adultery-lawsuit))
+- 교통사고·의료사고 답 190편 가운데 언제인지 물은 말은 이 하나입니다: "사고 발생 시점과 주요 결과(사망·중증 장애·수술 후유증 등)" ([구글 AI 개요, 12월 20일 주](https://www.genrank.com/ko-kr/q/legal-personal-injury-best-liability-compensation-5))
+- 같은 190편은 이름을 678번 댔지만, 3년을 말한 답은 **4편**입니다.
 - 90일·3개월처럼 급한 기한은 191편 중 142편이 말했습니다. 급한 기한은 말하고 몇 년 남은 기한은 빠뜨립니다.
 - 센 것은 이 서비스이며 GenRank.com의 발표가 아닙니다. 세는 규칙과 예외는 [docs/details.md](docs/details.md)에 있습니다.
 
@@ -94,8 +96,18 @@ main{max-width:480px;padding:0 24px}
 
 폭 320~430px 여섯 가지에서 쪽 5가지를 쟀습니다. 30칸 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.9:1 이상, 머리글과 제목의 왼쪽 끝 차이 0px입니다. 요소마다 잰 값은 [docs/phone.md](docs/phone.md)에 있습니다.
 
+## 따로 열리는 주소
+
+`scripts/build.mjs`가 완성된 HTML로 만들고, 제목·설명(meta description)·공유 그림(og:image)이 쪽마다 다릅니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 72개가 있습니다(`tests/pages.test.js`가 확인).
+
+| 주소 | 쪽마다 다른 제목의 예 |
+|---|---|
+| [/q/{질문}/](https://japcholab.github.io/last-day/q/legal-personal-injury-best-traffic-accident/) 16개 | 교통사고 로펌 3년 기한, AI 답 48편 중 한 편도 말하지 않았어요 |
+| [/ai/{AI}/](https://japcholab.github.io/last-day/ai/claude/) 6개 | Claude에게 변호사를 물으면 기한도 알려 줄까요? 96편 중 30편 |
+| [/{일}/](https://japcholab.github.io/last-day/wage/) 9개 | 못 받은 월급, 마지막 날은 언제일까요? |
+| [/d/{날짜}/](https://japcholab.github.io/last-day/d/2026-12-28/) 날짜마다 | 2026년 12월 28일 밤 12시에 끝나는 법정 기한 |
+
 ## 그 밖에
 
-- 일 9개, 질문 16개, AI 6개, 날짜마다 따로 열리는 주소가 있고 제목, 설명, 공유 그림이 쪽마다 다릅니다. `sitemap.xml`에 72개입니다.
 - 날짜는 민법 제157조·제160조로 세고, 조문은 국가법령정보센터 원문을 확인했습니다. 법률 자문이 아니며 132로 안내합니다.
 - 잡초랩이 기획하고 Claude Code로 코드와 문구를 썼습니다. 글꼴은 Google Fonts를 씁니다.

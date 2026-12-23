@@ -106,7 +106,7 @@ Node 24. 설치할 패키지는 없습니다. 저장해 둔 답이 있어 키 �
 | 명령 | 하는 일 |
 |---|---|
 | `npm run build` 뒤 `npm run serve` | http://localhost:4173 에서 보기 |
-| `npm test` | 날짜 계산, 공휴일, 사진첩, 기한과 되물은 말 찾기, 쪽마다 다른 제목과 열리는 주소, 느린 응답과 오류, API 한도, GenRank.com 링크 80개 확인 |
+| `npm test` | 날짜 계산, 공휴일, 사진첩, 기한과 되물은 말 찾기, 쪽마다 다른 제목과 열리는 주소, 느린 응답과 오류, API 한도, GenRank.com 링크 81개 확인 |
 | `npm run key` (Windows는 `set-key.cmd`) | 키를 가려서 받아 `.env`에 저장하고 연결 확인 |
 | `npm run connect` | **새 주로 갱신**: 최근 주의 답을 받아 세고, 원문을 읽어 정한 기준값과 비교하고, 화면을 만들고 시험 |
 | `npm run connect:weeks` | 같은 질문을 재 온 지난 주까지 넓혀 받기 |
