@@ -59,7 +59,7 @@ npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 <li><a href="https://www.genrank.com/ko-kr/q/lawyers-car-accident-compensation-claims-ko">일어난 교통사고의 배상 <span>48편 중 <b>2편</b></span></a></li>
 ```
 
-- **새 주 갱신**: `scripts/fetch-week.mjs`가 `/runs`의 끝난 주와 `data/weeks/`를 견줘 없는 주만 받아 저장합니다. `.github/workflows/daily.yml`이 매일 0시 5분에 실행합니다(저장소에 키 등록 필요).
+- **새 주 갱신**: `scripts/fetch-week.mjs`가 `/runs`의 끝난 주와 `data/weeks/`를 견줘 없는 주만 받아 저장합니다. `.github/workflows/daily.yml`이 매일 0시 5분에 실행하고, 마지막으로 확인한 시각을 [data/status.json](https://japcholab.github.io/last-day/data/status.json)에 남깁니다.
 
 ```js
 for (const week of await completedWeeks(client, count)) {
