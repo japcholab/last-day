@@ -44,12 +44,12 @@
 | 질문: 교통사고 | 390×844 | 0px | 14px | 44px | 6.5:1 | 0px |
 | 질문: 교통사고 | 412×915 | 0px | 14px | 44px | 6.5:1 | 0px |
 | 질문: 교통사고 | 430×932 | 0px | 14px | 44px | 6.5:1 | 0px |
-| AI: Claude | 320×568 | 0px | 14px | 44px | 6.5:1 | 0px |
-| AI: Claude | 360×740 | 0px | 14px | 44px | 6.5:1 | 0px |
-| AI: Claude | 375×667 | 0px | 14px | 44px | 6.5:1 | 0px |
-| AI: Claude | 390×844 | 0px | 14px | 44px | 6.5:1 | 0px |
-| AI: Claude | 412×915 | 0px | 14px | 44px | 6.5:1 | 0px |
-| AI: Claude | 430×932 | 0px | 14px | 44px | 6.5:1 | 0px |
+| AI: Claude | 320×568 | 0px | 13px | 44px | 6.5:1 | 0px |
+| AI: Claude | 360×740 | 0px | 13px | 44px | 6.5:1 | 0px |
+| AI: Claude | 375×667 | 0px | 13px | 44px | 6.5:1 | 0px |
+| AI: Claude | 390×844 | 0px | 13px | 44px | 6.5:1 | 0px |
+| AI: Claude | 412×915 | 0px | 13px | 44px | 6.5:1 | 0px |
+| AI: Claude | 430×932 | 0px | 13px | 44px | 6.5:1 | 0px |
 | 날짜: 12월 28일 | 320×568 | 0px | 13px | 44px | 5.3:1 | 0px |
 | 날짜: 12월 28일 | 360×740 | 0px | 13px | 44px | 5.3:1 | 0px |
 | 날짜: 12월 28일 | 375×667 | 0px | 13px | 44px | 5.3:1 | 0px |

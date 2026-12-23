@@ -28,7 +28,7 @@ const phone = async (path, prepare = async () => {}) => { const p = await (await
 const mine = async (p) => { await p.click('#find'); await p.waitForTimeout(900); };
 const album = async (p) => { await p.evaluate(() => document.querySelector('#album').scrollIntoView()); await p.waitForTimeout(200); };
 const first = await phone(''); await first.screenshot({ path: 'docs/first.png' });
-const views = await Promise.all([['첫 화면', ''], ['사진첩 벽 (예시 그림)', '', album], ['내 마지막 날', '', mine], ['질문 쪽', 'q/legal-personal-injury-best-traffic-accident/']].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
+const views = await Promise.all([['첫 화면', ''], ['사진첩 벽 (고르기 전)', '', album], ['내 마지막 날', '', mine], ['질문 쪽', 'q/legal-personal-injury-best-traffic-accident/']].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
 await sheetOf('phone', 390, 844, views);
 await sheetOf('states', 390, 270, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));
 await b.close();
