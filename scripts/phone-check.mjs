@@ -21,8 +21,9 @@ function measure() {
 const PARTS = [['제목', 'h1'], ['한 줄 설명', '.one'], ['일력을 묶은 검은 띠', '.bind'], ['오늘 날짜', '.day .sheet-day'], ['요일', '.day-side b'], ['오늘 밤 12시에 끝나요', '.tonight span'], ['남은 시간', '#clock'], ['끝나는 일 첫 줄', '.ends li'], ['AI 여섯 칸', '.ends .six'], ['남은 장의 두께', '#stack'], ['사진첩 버튼', '#album-open']];
 const layout = (parts) => parts.map(([name, sel]) => { const e = document.querySelector(sel); const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { name, top: Math.round(r.top), left: Math.round(r.left), width: Math.round(r.width), height: Math.round(r.height), font: c.fontFamily.split(',')[0].replaceAll('"', ''), size: Math.round(parseFloat(c.fontSize)), weight: c.fontWeight, text: e.innerText.trim().length > 0 }; });
 const b = await chromium.launch(); const rows = []; let parts = [];
-await Promise.all(PAGES.map(async ([name, path]) => {
-  for (const [width, height] of SIZES) {
+// 폭 여섯 가지를 동시에 잰다. 한 폭 안에서는 쪽을 차례로 열어 컴퓨터에 부담을 주지 않는다.
+await Promise.all(SIZES.map(async ([width, height]) => {
+  for (const [name, path] of PAGES) {
     const c = await b.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }); const p = await c.newPage(); await p.goto(`http://localhost:4173/${path}`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     if (!path && width === 390) parts = await p.evaluate(layout, PARTS);
     rows.push({ name, path, width, height, ...(await p.evaluate(measure)) }); await c.close();
