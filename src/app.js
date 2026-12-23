@@ -1,9 +1,10 @@
+import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
 import { CASES } from './cases.js';
 import { LENGTHS } from './hand-count.js';
 import { findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
 import { MEASURED } from './measured.js';
-import { readPhotoDay } from './photo.js';
+import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
 import { adviceText, answerBlock, dayLine, daySheet, gapLine, lawBlock, leftText, monthly, sheet, sourceText, staleText, stepsBlock, thickness, tornText } from './view.js';
@@ -39,7 +40,7 @@ function draw(tear) {
     pad.insertAdjacentHTML('afterbegin', next.html);
   } else if (old) old.outerHTML = next.html;
   document.body.classList.toggle('past', mine && r.left < 0);
-  $('#result').hidden = !mine; $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
+  $('#result').hidden = !mine; $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#album-open').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
   $('#stack').style.height = `${mine ? thickness(r.left) : 30}px`;
   $('#left').innerHTML = leftText(r);
   $('#unit').textContent = tornText(item, base, r);
@@ -94,13 +95,23 @@ $('#send').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(`${text}\n${url}`); say('이 장의 글과 주소를 복사했어요. 붙여 넣어 보내세요.'); } catch { say(cannotCopy); }
 });
 
-/** 날짜가 기억나지 않으면 그날 찍은 사진이 알려 준다. */
+/** 날짜가 기억나지 않으면 그날 찍은 사진이 알려 준다. 한 장이면 바로 세고, 여러 장이면 끝나는 순서로 벽에 건다. */
+const usePhotoDay = (day, from) => {
+  base = day; isExample = false; $('#date').value = base; goMine();
+  say(`${from === 'name' ? '파일 이름에 적힌 날은' : '사진을 찍은 날은'} ${longDate(base)}이에요. 무슨 일이었는지 골라 주세요.`);
+};
+let thumbs = [];
 $('#photo').addEventListener('change', async (e) => {
-  const [file] = e.target.files; e.target.value = ''; if (!file) return; const found = await readPhotoDay(file).catch(() => null);
-  if (!found) { say(photoWithoutDay); return; } if (found.day > today) { say(futureDay); return; }
-  base = found.day; isExample = false; $('#date').value = base; goMine();
-  say(`${found.from === 'photo' ? '사진을 찍은 날은' : '파일 이름에 적힌 날은'} ${longDate(base)}이에요. 그날 일이 맞는지 확인하세요.`);
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  if (files.length > 1) $('#album-lead').textContent = `사진 ${Math.min(files.length, MAX_PHOTOS)}장의 날짜를 읽고 있어요.`;
+  const photos = await readAlbum(files);
+  if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else usePhotoDay(p.day, p.from); return; }
+  const album = sortAlbum(photos, today); thumbs.forEach((url) => URL.revokeObjectURL(url));
+  thumbs = [...album.alive, ...album.past].map((p) => { p.src = URL.createObjectURL(p.file); return p.src; });
+  $('#album-lead').innerHTML = albumSummary(album); $('#album-wall').innerHTML = albumWall(album); $('#album-note').textContent = '3년인 기한으로 셌어요. 사진을 누르고 무슨 일이었는지 고르면 다시 세요.';
+  $('#album').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 });
+$('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from); });
 $('#to-today').addEventListener('click', () => { mode = 'day'; day = today; draw(true); });
 
 $('#date').addEventListener('change', (e) => {
@@ -148,13 +159,8 @@ window.addEventListener('offline', () => say(offline));
 
 const saved = store.read();
 $('#date').max = today; $('#date').value = base; $('#case').value = item.id;
-const SLOW_MS = 1500;
-function showSource(text) { $('#stale').textContent = text; $('#stale').hidden = !text; }
-/** 매일 새벽 작업이 남긴 확인 결과를 읽어, 늦거나 실패했으면 화면에 그대로 적는다. 결과 파일이 없으면(404) 확인하지 않은 날이라, 답이 오래됐을 때만 알린다. */
-async function checkSource() {
-  showSource(staleText(today)); if (MEASURED.source !== 'api') return;
-  const slow = setTimeout(() => showSource(sourceText.slow), SLOW_MS);
-  try { const res = await fetch(`${root}data/status.json`, { cache: 'no-store', signal: AbortSignal.timeout(8000) }); if (res.status === 404) { clearTimeout(slow); showSource(staleText(today)); return; } if (!res.ok) throw new Error(String(res.status)); const s = await res.json(); clearTimeout(slow); showSource(sourceText.status(s) || staleText(today)); } catch { clearTimeout(slow); showSource(sourceText.failed); }
-}
-checkSource();
+/** 안내 칸에 적는다. 빈 글이면 칸을 숨긴다. */
+const showSource = (text) => { $('#stale').textContent = text; $('#stale').hidden = !text; };
+const readStatus = () => fetch(`${root}data/status.json`, { cache: 'no-store', signal: AbortSignal.timeout(GIVE_UP_MS) });
+if (MEASURED.source === 'api') watchSource({ read: readStatus, show: showSource, text: sourceText, stale: staleText(today) });
 draw(false); drawMine(); if (saved.length) touchSeen();

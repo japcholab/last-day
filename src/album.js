@@ -1,0 +1,43 @@
+// 사진첩에서 끝나는 날 찾기: 고른 사진마다 찍은 날을 읽고, 그날 일의 마지막 날이 가까운 순서로 벽에 건다.
+// 사진은 기기 안에서 앞부분만 읽는다. 올리거나 저장하지 않는다.
+import { comma, longDate, solve } from './core.js';
+import { readPhotoDay } from './photo.js';
+
+const THREE_YEARS = { months: 36 }; // 못 받은 월급, 교통사고, 의료사고, 권리금, 보험금이 모두 3년이다.
+export const MAX_PHOTOS = 500; const AT_ONCE = 8; const SOON_DAYS = 30; const SHOWN = 60;
+
+/** 사진 여러 장의 날짜를 한꺼번에 읽는다. 날짜가 없는 사진은 day가 null이다. */
+export async function readAlbum(files, read = readPhotoDay) {
+  const list = [...files].slice(0, MAX_PHOTOS); const found = new Array(list.length); let next = 0;
+  const worker = async () => { while (next < list.length) { const i = next; next += 1; const day = await read(list[i]).catch(() => null); found[i] = { file: list[i], day: day?.day ?? null, from: day?.from }; } };
+  await Promise.all(Array.from({ length: AT_ONCE }, worker));
+  return found;
+}
+/** 끝나는 날이 가까운 사진부터. 지난 사진은 뒤로 보내고, 미래 날짜와 날짜 없는 사진은 따로 센다. */
+export function sortAlbum(photos, today) {
+  const dated = photos.filter((p) => p.day && p.day <= today).map((p) => ({ ...p, ...solve(THREE_YEARS, p.day, today) }));
+  const alive = dated.filter((p) => p.left >= 0).sort((a, b) => a.left - b.left); const past = dated.filter((p) => p.left < 0).sort((a, b) => b.left - a.left);
+  return { alive, past, soon: alive.filter((p) => p.left <= SOON_DAYS).length, tonight: alive.filter((p) => p.left === 0).length, noDay: photos.length - dated.length };
+}
+export function albumSummary({ alive, past, soon, tonight, noDay }) {
+  const all = alive.length + past.length; if (!all) return '날짜가 남아 있는 사진이 없어요. 아래에서 날짜를 직접 골라 주세요.';
+  const near = tonight ? `<b>${tonight}장</b>이 오늘 밤 끝나요.` : soon ? `<b>${soon}장</b>이 한 달 안에 끝나요.` : alive.length ? `가장 가까운 사진이 <b>${comma(alive[0].left)}일</b> 남았어요.` : '모두 3년이 지났어요.';
+  return `날짜가 있는 사진 ${comma(all)}장 중 ${near}${noDay ? ` 날짜가 없는 사진 ${comma(noDay)}장은 뺐어요.` : ''}`;
+}
+const leaf = (p) => {
+  const when = p.left < 0 ? '지났어요' : p.left === 0 ? '오늘 밤' : `${comma(p.left)}장`;
+  return `<li><button type="button" class="leaf${p.left < 0 ? ' gone' : p.left <= SOON_DAYS ? ' near' : ''}" data-day="${p.day}" data-from="${p.from || ''}" aria-label="${longDate(p.day)}에 찍은 사진${p.label ? `, ${p.label}` : ''}. 3년 기한이면 마지막 날은 ${longDate(p.last)}">${p.art || `<img src="${p.src}" alt="" loading="lazy">`}<b>${when}</b><small>${p.last.slice(2).replaceAll('-', '.')}</small></button></li>`;
+};
+export const albumWall = ({ alive, past }) => [...alive, ...past].slice(0, SHOWN).map(leaf).join('');
+
+// 사진을 고르기 전에 보여 주는 예시 그림. 직접 그렸다.
+const art = (body, back) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${back}"/>${body}</svg>`;
+const INK = '#17150f'; const PAPER = '#fdfdfb'; const RED = '#c4161c'; const BLUE = '#17469e';
+export const SAMPLES = [
+  { ago: 0, label: '급여 명세서', art: art(`<g transform="rotate(-5 50 50)"><path d="M24 14h52v74H24z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="M31 25h24M31 38h38M31 47h38M31 56h38" stroke="${INK}" stroke-width="3"/><path d="M31 74h38" stroke="${RED}" stroke-width="6"/></g>`, '#b9b3a2') },
+  { ago: 9, label: '찌그러진 범퍼', art: art(`<path d="M0 78h100v22H0z" fill="#6f6a5c"/><path d="M-4 40 18 38l12-16h48l26 20v34H-4z" fill="${BLUE}" stroke="${INK}" stroke-width="2"/><path d="M34 27h18v14H24z" fill="${PAPER}"/><path d="m104 50-20 6 8 7-14 5 9 8" fill="none" stroke="${PAPER}" stroke-width="3"/><circle cx="26" cy="78" r="11" fill="${INK}"/><circle cx="26" cy="78" r="4" fill="${PAPER}"/><circle cx="74" cy="78" r="11" fill="${INK}"/><circle cx="74" cy="78" r="4" fill="${PAPER}"/>`, '#cfd3cf') },
+  { ago: 26, label: '문 닫은 가게', art: art(`<path d="M10 20h80v80H10z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="M10 20h80v16H10z" fill="${RED}"/><path d="M16 46h68M16 55h68M16 64h68M16 73h68M16 82h68M16 91h68" stroke="#8d8879" stroke-width="4"/><path d="M34 52h32v24H34z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="M40 60h20M40 68h13" stroke="${INK}" stroke-width="3"/>`, '#d8c9a0') },
+  { ago: 164, label: '병원 팔찌', art: art(`<path d="M-4 70c30-26 74-34 110-16v26C70 62 30 70-4 98z" fill="#e2b48f"/><path d="M34 47c10-4 20-6 30-6l3 27c-10 0-19 2-28 6z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="M41 54l18-4M43 62l12-3" stroke="${INK}" stroke-width="3"/>`, '#9fb3b0') },
+  { ago: 402, label: '문자 화면', art: art(`<path d="M22 6h56v90H22z" fill="${PAPER}" stroke="${INK}" stroke-width="3"/><path d="M29 20h32v14H29zM29 58h27v12H29z" fill="#d9d6cb"/><path d="M41 39h30v14H41z" fill="#e9b52e"/><path d="M33 27h20M45 46h20M33 64h15" stroke="${INK}" stroke-width="2.5"/>`, '#8a8574') },
+  { ago: -38, label: '계약서', art: art(`<path d="M20 12h60v78H20z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="M34 24h32M28 38h44M28 47h44M28 56h44" stroke="${INK}" stroke-width="3"/><circle cx="64" cy="74" r="9" fill="none" stroke="${RED}" stroke-width="3"/><path d="M60 74h8M64 70v8" stroke="${RED}" stroke-width="2"/>`, '#a89f88') },
+];

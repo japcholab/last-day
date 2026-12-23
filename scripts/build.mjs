@@ -8,7 +8,7 @@ import { aiPage, head, footer, questionPage } from './pages.mjs';
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
-for (const n of ['ais', 'app', 'cases', 'core', 'deadline-talk', 'hand-count', 'photo', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
+for (const n of ['ais', 'album', 'app', 'ask-back', 'cases', 'core', 'deadline-talk', 'hand-count', 'photo', 'source-status', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
 const WEEKS_SHOWN = 12;
 const DAYS_AHEAD = 60; const FIRST_DAY = '2026-12-22'; // 날짜마다 여는 쪽: 처음 공개한 날부터 오늘 뒤 60일까지. 보낸 주소가 나중에도 열리게 지난 날도 남긴다.
 /** 화면에 쓸 답: 받아 둔 주가 있으면 그 값, 없으면 원문을 읽어 정한 기준값. */
@@ -16,7 +16,7 @@ function measuredData() {
   const weeks = savedWeeks().slice(0, WEEKS_SHOWN);
   if (!weeks.length) return { source: 'hand', week: HAND.week, questions: Object.fromEntries(SLUGS.map((s) => [s, { said: HAND.counts[s], total: 6 }])) };
   const [now] = weeks; const panel = panelOf(now);
-  const sum = (slugs, list = panel) => weeks.flatMap((w) => slugs.map((s) => tally(w.questions[s], list))).reduce((a, t) => ({ said: a.said + t.said, total: a.total + t.total, named: a.named + t.named }), { said: 0, total: 0, named: 0 });
+  const sum = (slugs, list = panel) => weeks.flatMap((w) => slugs.map((s) => tally(w.questions[s], list))).reduce((a, t) => Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + t[k]])), { said: 0, total: 0, named: 0, where: 0, when: 0 });
   const LAWYER_SLUGS = LONG_SLUGS.filter((s) => s !== TAX_SLUG); // 변호사 질문만
   const ais = panel.map((model) => ({ model, short: sum(SHORT_SLUGS, [model]), long: sum(LONG_SLUGS, [model]), law: sum(LAWYER_SLUGS, [model]), questions: Object.fromEntries(SLUGS.map((s) => [s, sum([s], [model])])) }));
   const [top] = [...ais].sort((a, b) => b.law.said - a.law.said);
@@ -29,8 +29,10 @@ cpSync('src/style.css', `${OUT}/style.css`);
 try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.warn('공유 그림이 없어요. scripts/og.mjs를 먼저 실행하세요.'); }
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
 const { CASES, COUNTED } = await load('cases'); const { solve, longDate, periodName, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
-const { AIS } = await load('ais'); const { noScript } = await load('states');
+const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript } = await load('states');
 const v = await load('view'); const today = todayKey();
+/** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
+const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(today, ago).split('-'); return `${Number(y) - 3}-${m}-${m === '02' && d === '29' ? '28' : d}`; }; return albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: back(s.ago) })), today)); };
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. */
 function page(item, { day = null } = {}) {
   const isHome = !item; const home = isHome && !day; item ??= CASES[0]; const at = day || today;
@@ -45,6 +47,7 @@ function page(item, { day = null } = {}) {
 <p class="one">${isHome ? v.claim : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
 <section id="mine" hidden aria-label="내 일"><ul id="mine-list"></ul></section></div>
 <div class="right"><div class="wall"><span class="nail"></span><div class="bind"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today) : v.sheet(item, r)}</div><div id="stack" style="height:${isHome ? 30 : v.thickness(r.left)}px"></div></div>
+<label class="btn photo" id="album-open"${isHome ? '' : ' hidden'}><input type="file" id="photo" accept="image/*" multiple>내 사진첩에서 끝나는 날 찾기</label>
 <p class="except" id="except"${isHome ? '' : ' hidden'}>그사이 소송을 냈거나 상대가 갚겠다고 했다면 더 늦게 끝날 수 있어요.</p>
 <div class="flips"><div id="flip"${isHome ? '' : ' hidden'}><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send"${isHome ? '' : ' hidden'}>이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="legend" id="legend"${isHome ? '' : ' hidden'}>${v.six(2)}<span>칸 하나가 AI 답 한 편이에요. 까만 칸은 기한이 며칠, 몇 년인지까지 말한 답이에요. 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.weekLabel}</span></p><p class="stale" id="stale" hidden></p></div>
@@ -52,8 +55,9 @@ function page(item, { day = null } = {}) {
 <div class="acts"><button class="btn" id="cal">알림까지 달력에 넣기</button><button class="btn ghost" id="keep">내 일에 걸어 두기</button></div><div id="monthly">${v.monthly(item, item.example, today)}</div><p class="gap" id="gap">${v.gapLine(item)}</p></section>
 <section class="finder"><h2>내 일은 언제 끝날까요?</h2><div class="say"><span class="pick"><span id="date-text">${longDate(item.example)}</span><input type="date" id="date" min="2015-01-01" value="${item.example}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">예시 날짜예요. ${item.start}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
-<label class="btn ghost photo"><input type="file" id="photo" accept="image/*">그날 찍은 사진으로 날짜 찾기</label><p class="start">날짜가 기억나지 않으면 사고 현장, 급여 명세서처럼 그날 찍은 사진을 고르세요. 사진에 적힌 날짜만 읽고, 사진은 이 기기 밖으로 나가지 않아요.</p></section></div></main>
+<label class="btn ghost photo" for="photo">날짜가 기억나지 않으면 사진으로 찾기</label></section></div></main>
 <div class="paper">
+<section class="block no-print" id="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 계약서. 그날 찍은 사진에는 날짜가 남아 있어요. 못 받은 월급, 교통사고, 권리금처럼 3년인 기한이면 사진마다 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall()}</ul><p class="src" id="album-note">예시 그림이에요. 아래 숫자는 남은 장수와 마지막 날이에요.</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>
 ${isHome ? `<section class="block">${v.countedBlock(root)}</section>` : ''}
 <section class="block"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>
 <section class="block"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>
