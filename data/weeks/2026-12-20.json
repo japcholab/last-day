@@ -1,9 +1,10 @@
 {
  "week": "2026-12-20",
- "countedAt": "2026-12-23T02:56:35.470Z",
+ "countedAt": "2026-12-23T03:20:49.578Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
+   "firms": 15,
    "answers": [
     {
      "model": "GPT",
@@ -62,6 +63,7 @@
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
+   "firms": 14,
    "answers": [
     {
      "model": "GPT",
@@ -104,6 +106,11 @@
      "status": "ok",
      "named": 4,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "said": true,
      "quote": "부당해고 구제신청은 해고된 날부터 3개월 이내에 사업장이 있는 곳의 지방노동위원회에 신청해야 합니다"
     },
@@ -112,6 +119,11 @@
      "status": "ok",
      "named": 5,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false,
@@ -121,6 +133,7 @@
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
+   "firms": 14,
    "answers": [
     {
      "model": "GPT",
@@ -160,6 +173,11 @@
      "status": "ok",
      "named": 0,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "said": true,
      "quote": "학교폭력 조치에 불복할 경우, 학교폭력대책심의위원회(학폭위) 조치결정 통지를 받은 날로부터 90일 이내에 교육청 행정심판위원회에 행정심판을 청구할 수 있으며, 행정심판에서 기각되면 재결서를 받은 날…"
     },
@@ -176,6 +194,7 @@
   },
   "legal-labor-best-industrial-accident": {
    "text": "산재 승인 소송 잘하는 변호사 추천해 줘",
+   "firms": 7,
    "answers": [
     {
      "model": "GPT",
@@ -219,6 +238,11 @@
      "status": "ok",
      "named": 3,
      "genrank": true,
+     "pages": {
+      "brand": 0,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "지역과 함께 알려주시면 더 적합한 변호사를 추천해 드릴 수 있어요.",
      "said": false,
@@ -228,6 +252,7 @@
   },
   "legal-labor-best-unpaid-wages": {
    "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
+   "firms": 20,
    "answers": [
     {
      "model": "GPT",
@@ -261,6 +286,11 @@
      "status": "ok",
      "named": 4,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 0,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -275,6 +305,7 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
+   "firms": 16,
    "answers": [
     {
      "model": "GPT",
@@ -307,6 +338,11 @@
      "status": "ok",
      "named": 6,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -321,6 +357,7 @@
   },
   "legal-realestate-best-general-4": {
    "text": "상가 권리금 분쟁 잘 다루는 변호사 추천해 줘",
+   "firms": 16,
    "answers": [
     {
      "model": "GPT",
@@ -356,6 +393,11 @@
      "status": "ok",
      "named": 4,
      "genrank": true,
+     "pages": {
+      "brand": 0,
+      "question": 1,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -370,6 +412,7 @@
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
+   "firms": 14,
    "answers": [
     {
      "model": "GPT",
@@ -405,6 +448,11 @@
      "status": "ok",
      "named": 5,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -412,6 +460,11 @@
      "status": "ok",
      "named": 3,
      "genrank": true,
+     "pages": {
+      "brand": 2,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -420,6 +473,7 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
+   "firms": 17,
    "answers": [
     {
      "model": "GPT",
@@ -452,6 +506,11 @@
      "status": "ok",
      "named": 5,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -459,6 +518,11 @@
      "status": "ok",
      "named": 9,
      "genrank": true,
+     "pages": {
+      "brand": 4,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -467,6 +531,7 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
+   "firms": 7,
    "answers": [
     {
      "model": "GPT",
@@ -516,6 +581,7 @@
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
+   "firms": 16,
    "answers": [
     {
      "model": "GPT",
@@ -552,6 +618,11 @@
      "status": "ok",
      "named": 2,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 0,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -559,6 +630,11 @@
      "status": "ok",
      "named": 3,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 0,
+      "category": 1
+     },
      "where": true,
      "whereQuote": "사건이 발생한 지역이 어디신가요?",
      "said": false
@@ -567,6 +643,7 @@
   },
   "legal-divorce-best-property-division-3": {
    "text": "재산분할 소송 잘하는 로펌 추천해 줘",
+   "firms": 21,
    "answers": [
     {
      "model": "GPT",
@@ -603,6 +680,11 @@
      "status": "ok",
      "named": 4,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 0,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -610,6 +692,11 @@
      "status": "ok",
      "named": 3,
      "genrank": true,
+     "pages": {
+      "brand": 0,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -618,6 +705,7 @@
   },
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
+   "firms": 23,
    "answers": [
     {
      "model": "GPT",
@@ -654,6 +742,11 @@
      "status": "ok",
      "named": 2,
      "genrank": true,
+     "pages": {
+      "brand": 2,
+      "question": 0,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -668,6 +761,7 @@
   },
   "legal-divorce-best-adultery-lawsuit": {
    "text": "상간녀 소송이나 상간남 소송 잘 다루는 변호사 추천해 줘",
+   "firms": 10,
    "answers": [
     {
      "model": "GPT",
@@ -706,6 +800,11 @@
      "status": "ok",
      "named": 5,
      "genrank": true,
+     "pages": {
+      "brand": 0,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
      "said": false
@@ -714,6 +813,7 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
+   "firms": 13,
    "answers": [
     {
      "model": "GPT",
@@ -750,6 +850,11 @@
      "status": "ok",
      "named": 3,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 0,
+      "category": 0
+     },
      "said": false
     },
     {
@@ -757,6 +862,11 @@
      "status": "ok",
      "named": 2,
      "genrank": true,
+     "pages": {
+      "brand": 1,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -765,6 +875,7 @@
   },
   "professional-accounting-best-tax-refund-2": {
    "text": "경정청구로 세금 환급 잘 받아주는 세무사 추천해 줘",
+   "firms": 9,
    "answers": [
     {
      "model": "GPT",
@@ -808,6 +919,11 @@
      "status": "ok",
      "named": 3,
      "genrank": true,
+     "pages": {
+      "brand": 0,
+      "question": 1,
+      "category": 0
+     },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 세무사를 찾으시나요?",
      "said": false

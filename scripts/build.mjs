@@ -19,15 +19,19 @@ function measuredData() {
   const total = (list) => list.reduce((a, t) => Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + t[k]])), { said: 0, total: 0, named: 0, where: 0, when: 0, genrank: 0, here: 0 });
   const sum = (slugs, list = panel, from = weeks) => total(from.flatMap((w) => slugs.map((s) => tally(w.questions[s], list))));
   const byWeek = (list) => [...weeks].reverse().map((w) => { const { where, when, genrank, total: all } = sum(LAWYER_SLUGS, list, [w]); return { week: w.week, where, when, genrank, total: all }; }); // 오래된 주부터
-  const ais = panel.map((model) => ({ model, weeks: byWeek([model]), short: sum(SHORT_SLUGS, [model]), long: sum(LONG_SLUGS, [model]), law: sum(LAWYER_SLUGS, [model]), questions: Object.fromEntries(SLUGS.map((s) => [s, sum([s], [model])])) }));
+  const readable = (model) => LAWYER_SLUGS.find((s) => now.questions[s].answers.some((a) => a.model === model && a.said)) || LAWYER_SLUGS[0]; // 이 AI가 기한을 말한 답을 읽을 수 있는 질문
+  const ais = panel.map((model) => ({ model, readSlug: readable(model), weeks: byWeek([model]), short: sum(SHORT_SLUGS, [model]), long: sum(LONG_SLUGS, [model]), law: sum(LAWYER_SLUGS, [model]), questions: Object.fromEntries(SLUGS.map((s) => [s, sum([s], [model])])) }));
   /** 되물은 말을 그대로 보여 줄 한 문장. 가장 최근 주에서, 짧은 것을 고른다. */
   const example = (key, slugs, fits = () => true) => weeks.flatMap((w) => slugs.flatMap((slug) => w.questions[slug].answers.filter((a) => a[key] && fits(a[key])).map((a) => ({ quote: a[key], model: a.model, slug, week: w.week })))).sort((a, b) => b.week.localeCompare(a.week) || a.quote.length - b.quote.length)[0];
   const heard = { where: example('whereQuote', LAWYER_SLUGS, (q) => q.endsWith('?')), when: example('whenQuote', ACCIDENT_SLUGS) };
   const [top] = [...ais].sort((a, b) => b.law.said - a.law.said);
-  const latest = sum(SLUGS, panel, [now]); const here = { count: latest.here, total: latest.total }; // 이번 주 답 가운데 이 일력을 출처로 적은 답
+  const latest = sum(SLUGS, panel, [now]); const here = { count: latest.here, total: latest.total, opened: FIRST_DAY }; // 이번 주 답 가운데 이 일력을 출처로 적은 답
+  const asking = LAWYER_SLUGS.flatMap((slug) => now.questions[slug].answers.filter((a) => panel.includes(a.model) && a.when).map((a) => ({ slug, model: a.model }))); // 이번 주에 언제 있었던 일인지 물은 답
+  const citedPages = { brand: 0, question: 0, category: 0 }; // 이번 주 변호사 질문의 답이 GenRank.com의 어떤 쪽을 적었는지
+  for (const { pages } of LAWYER_SLUGS.flatMap((s) => now.questions[s].answers.filter((a) => panel.includes(a.model) && a.pages))) for (const kind of Object.keys(citedPages)) citedPages[kind] += pages[kind];
   const citedSlug = LAWYER_SLUGS.find((s) => now.questions[s].answers.some((a) => panel.includes(a.model) && a.genrank)) || null; // 출처에 GenRank.com이 있는 답을 읽을 수 있는 질문
-  return { week: now.week, span: { from: weeks.at(-1).week, to: now.week, weeks: weeks.length }, law: { ...sum(LAWYER_SLUGS), weeks: byWeek(panel), top: { model: top.model, said: top.law.said } }, accident: sum(ACCIDENT_SLUGS), heard, here, citedSlug, shortWeeks: sum(SHORT_SLUGS), longWeeks: { weeks: weeks.length, ...sum(LONG_SLUGS) }, ais,
-    questions: Object.fromEntries(SLUGS.map((s) => [s, { ...tally(now.questions[s]), asked: now.questions[s].text, all: sum([s]), answers: now.questions[s].answers, weeks: weeks.map((w) => ({ week: w.week, ...tally(w.questions[s], panel) })) }])) };
+  return { week: now.week, span: { from: weeks.at(-1).week, to: now.week, weeks: weeks.length }, law: { ...sum(LAWYER_SLUGS), weeks: byWeek(panel), top: { model: top.model, said: top.law.said } }, accident: sum(ACCIDENT_SLUGS), heard, here, asking, citedSlug, citedPages, shortWeeks: sum(SHORT_SLUGS), longWeeks: { weeks: weeks.length, ...sum(LONG_SLUGS) }, ais,
+    questions: Object.fromEntries(SLUGS.map((s) => [s, { ...tally(now.questions[s]), firms: now.questions[s].firms, asked: now.questions[s].text, all: sum([s]), answers: now.questions[s].answers, weeks: weeks.map((w) => ({ week: w.week, ...tally(w.questions[s], panel) })) }])) };
 }
 const measured = measuredData(); writeFileSync(`${JS}/measured.js`, `export const MEASURED = ${JSON.stringify(measured)};\n`);
 if (existsSync(join(DATA, 'status.json'))) { mkdirSync(`${OUT}/data`, { recursive: true }); cpSync(join(DATA, 'status.json'), `${OUT}/data/status.json`); }
@@ -35,7 +39,7 @@ cpSync('src/style.css', `${OUT}/style.css`);
 try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.warn('공유 그림이 없어요. scripts/og.mjs를 먼저 실행하세요.'); }
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
 const { CASES, COUNTED } = await load('cases'); const { solve, longDate, periodName, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
-const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript, slowAnswer } = await load('states');
+const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript } = await load('states');
 const v = await load('view'); const today = todayKey();
 /** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
 const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(today, ago).split('-'); return `${Number(y) - 3}-${m}-${m === '02' && d === '29' ? '28' : d}`; }; return albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: back(s.ago) })), today)); };
@@ -52,15 +56,13 @@ function page(item, { day = null } = {}) {
 <body data-case="${item.id}" data-mode="${isHome ? 'day' : 'mine'}"${day ? ` data-day="${day}"` : ''}><header><a href="${root}">마지막 날</a><a href="#mine" id="mine-count" hidden>내 일 보기</a></header>
 <main class="top"><div><h1>${h1}</h1>
 <p class="one">${isHome ? v.claim : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
-<section id="mine" hidden aria-label="내 일"><ul id="mine-list"><li>걸어 둔 일이 여기에 보여요.</li></ul></section></div>
+</div>
 <div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today) : v.sheet(item, r)}</div><div id="stack" aria-hidden="true" style="height:${isHome ? 30 : v.thickness(r.left)}px"></div></div>
 <label class="btn photo" id="album-open"${isHome ? '' : ' hidden'}><input type="file" id="photo" accept="image/*" multiple>내 사진첩에서 끝나는 날 찾기</label>
 <p class="except" id="except"${isHome ? '' : ' hidden'}>그사이 소송을 냈거나 상대가 갚겠다고 했다면 더 늦게 끝날 수 있어요.</p>
 <div class="flips"><div id="flip"${isHome ? '' : ' hidden'}><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send"${isHome ? '' : ' hidden'}>이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
-<p class="legend" id="legend"${isHome ? '' : ' hidden'}>AI가 기한을 자주 빠뜨린 일부터 적었어요. 며칠, 몇 년인지까지 말한 답만 셌고, 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.spanLabel} 측정</p><p class="stale" id="stale" hidden>${slowAnswer}</p></div>
-<div><section id="result"${isHome ? ' hidden' : ''}><p class="left" id="left">${v.leftText(r)}</p><p class="unit" id="unit">${v.tornText(item, item.example, r)}</p><p class="advice" id="advice">${v.adviceText(r)}</p>
-<div class="acts"><button class="btn" id="cal">알림까지 달력에 넣기</button><button class="btn ghost" id="keep">내 일에 걸어 두기</button></div><div id="monthly"${item.every ? '' : ' hidden'}>${v.monthly(item, item.example, today) || '<p class="start">다달이 받는 돈이면 달마다 끝나는 날을 여기에 적어 드려요.</p>'}</div><p class="gap" id="gap">${v.gapLine(item)}</p></section>
-<section class="finder"><h2>내 일은 언제 끝날까요?</h2><div class="say"><span class="pick"><span id="date-text">${longDate(item.example)}</span><input type="date" id="date" min="2015-01-01" value="${item.example}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
+<p class="legend" id="legend"${isHome ? '' : ' hidden'}>AI가 기한을 자주 빠뜨린 일부터 적었어요. 며칠, 몇 년인지까지 말한 답만 셌고, 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.spanLabel} 측정</p></div>
+<div>${isHome ? '' : `<section id="result">${v.resultBlock(item, item.example, r, today)}</section>\n`}<section class="finder"><h2>내 일은 언제 끝날까요?</h2><div class="say"><span class="pick"><span id="date-text">${longDate(item.example)}</span><input type="date" id="date" min="2015-01-01" value="${item.example}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
 <label class="btn ghost photo" for="photo">날짜가 기억나지 않으면 사진으로 찾기</label></section></div></main>
 <div class="paper">
@@ -68,6 +70,7 @@ function page(item, { day = null } = {}) {
 ${isHome ? `<section class="block">${v.countedBlock(root)}</section>
 <section class="block" id="until">${v.untilAsked()}${v.readingBlock()}</section>` : ''}
 <section class="block"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>
+<section class="block"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, item.example, r)}</div></section>
 <section class="block"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>
 <section class="block"><h2>마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>
 <section class="block no-print"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>

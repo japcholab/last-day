@@ -58,17 +58,17 @@ export function questionPage(q, { v, site, og, counted }) {
 
 /** AI 한 곳: 어떤 기한은 말하고 어떤 기한은 빠뜨렸는지. */
 export function aiPage(ai, { v, site, og, counted, ais, span }) {
-  const root = '../../'; const { short, long } = ai; const missed = long.total - long.said;
-  const title = `${ai.model}에게 변호사를 물으면 기한도 알려 줄까요? ${long.total}편 중 ${long.said}편 | 마지막 날`;
-  const desc = `${ai.model} 답을 ${span.weeks}주 동안 셌어요. 90일·3개월 기한은 ${short.total}편 중 ${short.said}편, 2년 이상인 기한은 ${long.total}편 중 ${long.said}편이 말했어요. 출처 GenRank.com.`;
+  const root = '../../'; const { short, law } = ai; const missed = law.total - law.said; // 세무사 질문은 따로 세므로 여기의 수는 변호사 질문만이다.
+  const title = `${ai.model}에게 변호사를 물으면 기한도 알려 줄까요? ${law.total}편 중 ${law.said}편 | 마지막 날`;
+  const desc = `${ai.model} 답을 ${span.weeks}주 동안 셌어요. 변호사를 추천하면서 90일·3개월 기한은 ${short.total}편 중 ${short.said}편, 2년 이상인 기한은 ${law.total}편 중 ${law.said}편이 말했어요. 출처 GenRank.com.`;
   const rows = counted.map((c) => ({ ...c, by: ai.questions[c.slug] })).sort((a, b) => a.by.said / (a.by.total || 1) - b.by.said / (b.by.total || 1));
   return frame({ title, desc, url: `${site}/ai/${ai.id}/`, og, root }, v, {
     h1: `${ai.model} 답에<br>기한이 있었을까요?`,
     one: `급한 90일·3개월 기한은 ${short.total}편 중 <b>${short.said}편</b>이 말했어요. 2년 이상 남은 기한은 <b>${missed}편</b>에서 빠졌어요.`,
-    sheet: bigSheet(['2년 이상인 기한', `${span.weeks}주`], String(long.said), `${long.total}편 중`, `기한을 말한 ${ai.model} 답이에요`),
+    sheet: bigSheet(['2년 이상인 기한', `${span.weeks}주`], String(law.said), `${law.total}편 중`, `기한을 말한 ${ai.model} 답이에요`),
     go: `<a class="btn go" href="${root}">오늘 밤 끝나는 기한 보기</a>`,
-    body: `<section class="block"><h2>${ai.model} 답에서 자주 빠진 기한</h2><p class="lead">${v.spanLabel} 답이에요. 위에 있을수록 자주 빠졌어요.</p><ul class="count by-ai">${rows.map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span class="period">${c.period}</span><span class="tallied"><a href="${v.genrank(c.slug)}" aria-label="${c.name} 답을 GenRank.com에서 보기">${c.by.total}편 중 ${c.by.said}편</a></span></li>`).join('')}</ul><p class="src">오른쪽 숫자를 누르면 GenRank.com 답이 열려요.</p></section>
+    body: `<section class="block"><h2>${ai.model} 답에서 자주 빠진 기한</h2><p class="lead">${v.spanLabel} 답이에요. 위에 있을수록 자주 빠졌어요. 세금 경정청구만 세무사를 추천해 달라는 질문이에요.</p><ul class="count by-ai">${rows.map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span class="period">${c.period}</span><span class="tallied"><a href="${v.genrank(c.slug)}" aria-label="${c.name} 답을 GenRank.com에서 보기">${c.by.total}편 중 ${c.by.said}편</a></span></li>`).join('')}</ul><p class="src">오른쪽 숫자를 누르면 GenRank.com 답이 열려요.</p></section>
 <section class="block"><h2>날짜를 물어봤을까요?</h2><p class="lead">2년 이상 남은 변호사 질문의 답 ${ai.law.total}편 중 ${v.askedLine(ai.law)}</p>${v.weekSheets(ai)}</section>
-<section class="block"><h2>다른 AI</h2><ul class="others">${ais.filter((a) => a.id !== ai.id).map((a) => `<li><a href="${root}ai/${a.id}/">${a.model}</a><span>${a.long.total}편 중 ${a.long.said}편</span></li>`).join('')}</ul></section>`,
+<section class="block"><h2>다른 AI</h2><ul class="others">${ais.filter((a) => a.id !== ai.id).map((a) => `<li><a href="${root}ai/${a.id}/">${a.model}</a><span>${a.law.total}편 중 ${a.law.said}편</span></li>`).join('')}</ul></section>`,
   });
 }

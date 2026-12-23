@@ -15,9 +15,9 @@ async function toastShot(act) {
   await act(p); await p.waitForSelector('#toast.show'); await wait(400); return (await p.screenshot({ clip: { x: 0, y: 574, width: 390, height: 270 } })).toString('base64');
 }
 const shots = await Promise.all([
-  shot(json({ ok: false, code: 'QUOTA_EXCEEDED' }), (p) => p.waitForSelector('#stale:not([hidden])'), '#stale'),
-  shot(async (r) => { await wait(7000); await r.abort().catch(() => {}); }, (p) => p.waitForSelector('#stale:not([hidden])'), '#stale'),
-  shot((r) => r.fulfill({ status: 503, body: '' }), (p) => p.waitForSelector('#stale:not([hidden])'), '#stale'),
+  shot(json({ ok: false, code: 'QUOTA_EXCEEDED' }), (p) => p.waitForSelector('#stale'), '#stale'),
+  shot(async (r) => { await wait(7000); await r.abort().catch(() => {}); }, (p) => p.waitForSelector('#stale'), '#stale'),
+  shot((r) => r.fulfill({ status: 503, body: '' }), (p) => p.waitForSelector('#stale'), '#stale'),
   shot(json({ ok: true }), async (p) => { await p.fill('#paste', '교통사고 전문 변호사로 김 변호사를 추천합니다. 상담료를 확인하세요.'); await p.click('#check'); }, '#paste-out'),
   toastShot((p) => p.setInputFiles('#photo', { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('no date') })),
   toastShot((p) => p.evaluate(() => dispatchEvent(new Event('offline')))),

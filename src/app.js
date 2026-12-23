@@ -6,7 +6,7 @@ import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { adviceText, answerBlock, dayLine, daySheet, gapLine, lawBlock, leftText, monthly, sheet, sourceText, staleText, startText, stepsBlock, thickness, tornText } from './view.js';
+import { answerBlock, callBlock, callLines, dayLine, daySheet, lawBlock, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -25,6 +25,7 @@ const store = {
   write(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { say(cannotSave); return false; } },
 };
 const mineOf = () => store.read().find((x) => x.id === item.id && x.base === base);
+const intro = $('.top > div'); const column = $('.finder').parentElement; // 내 일 목록이 놓일 칸, 결과가 놓일 칸
 
 let toastTimer;
 const toast = Object.assign(document.createElement('div'), { id: 'toast', role: 'status' }); document.body.append(toast);
@@ -40,28 +41,30 @@ function draw(tear) {
     pad.insertAdjacentHTML('afterbegin', next.html);
   } else if (old) old.outerHTML = next.html;
   document.body.classList.toggle('past', mine && r.left < 0);
-  $('#result').hidden = !mine; $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#album-open').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
+  drawResult(mine, r); $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#album-open').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
   $('#stack').style.height = `${mine ? thickness(r.left) : 30}px`;
-  $('#left').innerHTML = leftText(r);
-  $('#unit').textContent = tornText(item, base, r);
-  $('#gap').innerHTML = gapLine(item);
-  $('#advice').innerHTML = adviceText(r);
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : item.start;
-  const months = monthly(item, base, today); $('#monthly').innerHTML = months; $('#monthly').hidden = !months;
   $('#answer').innerHTML = answerBlock(item);
+  $('#call').innerHTML = callBlock(item, base, r);
   $('#law').innerHTML = lawBlock(item);
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
   $('#tel').href = `tel:${item.tel[0]}`;
   $('#tel').innerHTML = `<b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기`;
-  $('#keep').textContent = mineOf() ? '내 일에서 빼기' : '내 일에 걸어 두기';
-  $('#cal').disabled = r.left < 0;
+}
+/** 결과는 일을 고른 뒤에만 넣는다. 다시 그려도 누르던 단추에 초점이 남는다. */
+function drawResult(mine, r) {
+  const old = $('#result'); if (!mine) { old?.remove(); return; }
+  const focused = document.activeElement?.id; const html = resultBlock(item, base, r, today, Boolean(mineOf()));
+  if (old) old.innerHTML = html; else column.insertAdjacentHTML('afterbegin', `<section id="result">${html}</section>`);
+  if (focused === 'keep') $('#keep').focus({ preventScroll: true });
 }
 
 function drawMine() {
-  const list = store.read(); const box = $('#mine'); box.hidden = !list.length;
-  $('#mine-list').innerHTML = list.map((x, i) => {
+  const list = store.read(); const box = $('#mine');
+  if (!list.length) box?.remove(); else if (!box) intro.insertAdjacentHTML('beforeend', '<section id="mine" aria-label="내 일"><ul></ul></section>');
+  if (list.length) $('#mine ul').innerHTML = list.map((x, i) => {
     const c = CASES.find((k) => k.id === x.id); const r = solve(c, x.base, today); const torn = x.seen - r.left;
     return `<li><button type="button" data-open="${i}"><span class="mini">${Number(r.last.slice(8))}</span><span><b>${c.name}</b>${r.left < 0 ? '마지막 날이 지났어요' : `${r.left}장 남았어요`}${torn > 0 ? ` · 지난번보다 ${torn}장 줄었어요` : ''}</span><span class="done">${c.steps.length}단계 중 ${(x.done || []).length}</span></button></li>`;
   }).join('');
@@ -78,8 +81,10 @@ enableSwipe($('#pad'), () => mode === 'day', tear);
 /** 오늘 장에는 밤 12시까지 남은 시간을 적는다. 12시가 지나면 장이 저절로 뜯긴다. */
 const MINUTE = 60_000; const CLOCK_MS = 10_000;
 function drawClock() {
-  const box = $('#clock'); if (!box) return; const now = new Date(); const minutes = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / MINUTE); const hours = Math.floor(minutes / 60);
-  box.textContent = `${hours ? `${hours}시간 ` : ''}${minutes % 60 ? `${minutes % 60}분 ` : ''}남았어요`; box.hidden = false;
+  const tonight = mode === 'day' && day === today && $('#pad .sheet:not(.torn) .ends') && $('#pad .sheet:not(.torn) .tonight'); if (!tonight) return;
+  if (!tonight.nextElementSibling.matches('.clock')) tonight.insertAdjacentHTML('afterend', '<p class="clock"></p>');
+  const box = tonight.nextElementSibling; const now = new Date(); const minutes = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / MINUTE); const hours = Math.floor(minutes / 60);
+  box.textContent = `${hours ? `${hours}시간 ` : ''}${minutes % 60 ? `${minutes % 60}분 ` : ''}남았어요`;
 }
 setInterval(() => {
   const now = todayKey(); if (now === today) { drawClock(); return; }
@@ -122,7 +127,7 @@ $('#date').addEventListener('change', (e) => {
 $('#case').addEventListener('change', (e) => { item = CASES.find((c) => c.id === e.target.value); if (isExample) { base = item.example; $('#date').value = base; } goMine(); });
 
 const icsDate = (k) => k.replaceAll('-', '');
-$('#cal').addEventListener('click', () => {
+function makeCalendar() {
   const r = solve(item, base, today);
   const alarms = [90, 30, 7].filter((n) => n < r.leftWork).map((n) => `BEGIN:VALARM\r\nTRIGGER:-P${n}D\r\nACTION:DISPLAY\r\nDESCRIPTION:${item.name} 마지막 날까지 ${n}일\r\nEND:VALARM`);
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//last-day//KO', 'BEGIN:VEVENT', `UID:${item.id}-${base}@last-day`, `DTSTAMP:${icsDate(today)}T000000Z`,
@@ -131,18 +136,23 @@ $('#cal').addEventListener('click', () => {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `마지막날-${item.id}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   say(`${longDate(r.work)}을 달력 파일로 만들었어요. 열면 알림까지 들어가요.`);
-});
-$('#keep').addEventListener('click', () => {
+}
+function toggleKeep() {
   const list = store.read(); const has = mineOf();
   const next = has ? list.filter((x) => !(x.id === item.id && x.base === base)) : [...list, { id: item.id, base, seen: solve(item, base, today).left, done: [] }];
   if (store.write(next)) { say(has ? '내 일에서 뺐어요.' : '걸어 뒀어요. 다시 오면 몇 장 줄었는지 보여 드려요.'); draw(); drawMine(); }
+}
+column.addEventListener('click', (e) => { if (e.target.id === 'cal') makeCalendar(); else if (e.target.id === 'keep') toggleKeep(); });
+$('#call').addEventListener('click', async (e) => {
+  if (e.target.id !== 'copy-call') return;
+  try { await navigator.clipboard.writeText(callLines(item, base, solve(item, base, today)).join(' ')); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); }
 });
 $('#steps').addEventListener('change', () => {
   const done = [...document.querySelectorAll('[data-step]:checked')].map((x) => Number(x.dataset.step)); const list = store.read(); const i = list.findIndex((x) => x.id === item.id && x.base === base);
   if (i < 0) list.push({ id: item.id, base, seen: solve(item, base, today).left, done }); else list[i].done = done;
-  if (store.write(list)) { drawMine(); $('#keep').textContent = '내 일에서 빼기'; }
+  if (store.write(list)) { drawMine(); const keep = $('#keep'); if (keep) keep.textContent = '내 일에서 빼기'; }
 });
-$('#mine').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const x = store.read()[Number(b.dataset.open)]; item = CASES.find((c) => c.id === x.id); base = x.base; isExample = false; $('#case').value = item.id; $('#date').value = base; goMine(); });
+intro.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const x = store.read()[Number(b.dataset.open)]; item = CASES.find((c) => c.id === x.id); base = x.base; isExample = false; $('#case').value = item.id; $('#date').value = base; goMine(); });
 $('#paper').addEventListener('click', () => window.print());
 
 $('#check').addEventListener('click', () => {
@@ -159,8 +169,8 @@ window.addEventListener('offline', () => say(offline));
 
 const saved = store.read();
 $('#date').max = today; $('#date').value = base; $('#case').value = item.id;
-/** 안내 칸에 적는다. 빈 글이면 칸을 숨긴다. */
-const showSource = (text) => { $('#stale').textContent = text; $('#stale').hidden = !text; };
+/** 새 측정을 확인하는 동안의 안내. 할 말이 있을 때만 칸을 만든다. */
+function showSource(text) { $('#stale')?.remove(); if (!text) return; $('#legend').insertAdjacentHTML('afterend', '<p class="stale" id="stale"></p>'); $('#stale').textContent = text; }
 const readStatus = () => fetch(`${root}data/status.json`, { cache: 'no-store', signal: AbortSignal.timeout(GIVE_UP_MS) });
 watchSource({ read: readStatus, show: showSource, text: sourceText, stale: staleText(today) });
 draw(false); drawMine(); if (saved.length) touchSeen();

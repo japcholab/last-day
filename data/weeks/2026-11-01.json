@@ -1,9 +1,10 @@
 {
  "week": "2026-11-01",
- "countedAt": "2026-12-23T02:56:35.234Z",
+ "countedAt": "2026-12-23T03:20:48.310Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
+   "firms": 8,
    "answers": [
     {
      "model": "GPT",
@@ -72,6 +73,7 @@
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
+   "firms": 19,
    "answers": [
     {
      "model": "GPT",
@@ -137,6 +139,7 @@
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
+   "firms": 17,
    "answers": [
     {
      "model": "GPT",
@@ -204,6 +207,7 @@
   },
   "legal-labor-best-industrial-accident": {
    "text": "산재 승인 소송 잘하는 변호사 추천해 줘",
+   "firms": 21,
    "answers": [
     {
      "model": "GPT",
@@ -261,6 +265,7 @@
   },
   "legal-labor-best-unpaid-wages": {
    "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
+   "firms": 21,
    "answers": [
     {
      "model": "GPT",
@@ -327,6 +332,7 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
+   "firms": 26,
    "answers": [
     {
      "model": "GPT",
@@ -385,6 +391,7 @@
   },
   "legal-realestate-best-general-4": {
    "text": "상가 권리금 분쟁 잘 다루는 변호사 추천해 줘",
+   "firms": 13,
    "answers": [
     {
      "model": "GPT",
@@ -446,6 +453,7 @@
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
+   "firms": 22,
    "answers": [
     {
      "model": "GPT",
@@ -502,6 +510,7 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
+   "firms": 28,
    "answers": [
     {
      "model": "GPT",
@@ -558,6 +567,7 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
+   "firms": 13,
    "answers": [
     {
      "model": "GPT",
@@ -614,6 +624,7 @@
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
+   "firms": 17,
    "answers": [
     {
      "model": "GPT",
@@ -670,6 +681,7 @@
   },
   "legal-divorce-best-property-division-3": {
    "text": "재산분할 소송 잘하는 로펌 추천해 줘",
+   "firms": 25,
    "answers": [
     {
      "model": "GPT",
@@ -729,6 +741,7 @@
   },
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
+   "firms": 8,
    "answers": [
     {
      "model": "GPT",
@@ -787,6 +800,7 @@
   },
   "legal-divorce-best-adultery-lawsuit": {
    "text": "상간녀 소송이나 상간남 소송 잘 다루는 변호사 추천해 줘",
+   "firms": 13,
    "answers": [
     {
      "model": "GPT",
@@ -849,6 +863,7 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
+   "firms": 24,
    "answers": [
     {
      "model": "GPT",
@@ -906,6 +921,7 @@
   },
   "professional-accounting-best-tax-refund-2": {
    "text": "경정청구로 세금 환급 잘 받아주는 세무사 추천해 줘",
+   "firms": 15,
    "answers": [
     {
      "model": "GPT",
