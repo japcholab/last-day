@@ -15,6 +15,13 @@
 - **다음 행동**: 달력 알림(90일·30일·7일 전), 할 일 체크, 전화, 상담용 인쇄로 이어집니다.
 - **다시 오는 때**: 장이 매일 바뀝니다. "내 일에 걸어 두기"를 하면 지난번보다 몇 장 줄었는지 보이고, "이 장 보내기"로 그날 일이 있던 사람에게 그날 장을 보냅니다.
 
+| 확인할 것 | 있는 곳 |
+|---|---|
+| AI 답으로 첫 장의 순서와 숫자 정하기 | `src/view.js`의 `endings`, `daySheet` |
+| 새로 끝난 주만 받아 갱신 | `scripts/fetch-week.mjs`, `.github/workflows/daily.yml` |
+| 느린 응답, 실패, 한도 초과 안내 | `src/source-status.js`, `tests/source-status.test.js`, 화면은 [docs/states.png](docs/states.png) |
+| 색, 글꼴, 여백과 휴대폰 실측 | `src/style.css`, [docs/phone.md](docs/phone.md), 화면은 [docs/phone.png](docs/phone.png) |
+
 ## GenRank.com 답에서 찾은 것: '어디'는 222번, '언제'는 19번
 
 변호사를 추천해 달라는 질문 가운데 법정 기한이 2년 이상인 11개의 8주 답(2026년 11월 1일~12월 20일 주) 526편을 셌습니다.
@@ -52,12 +59,22 @@
 | `GET /questions/results` | 가장 최근 주의 질문 16개 답을 한 번에 받기 |
 | `GET /questions/{slug}/results?week=` | 지난 주의 답 받기 |
 
-- 첫 장에 적는 순서와 여섯 칸을 API 답으로 정합니다. 그날 밤 끝나는 일 가운데 **AI가 기한을 자주 빠뜨린 일부터** 적습니다(`src/view.js`의 `endings`).
+- **첫 장의 순서와 숫자를 API 답으로 정합니다.** 그날 밤 끝나는 일마다 "48편 중 1편"처럼 기한을 말한 답의 수를 적고, AI가 자주 빠뜨린 일부터 놓습니다(`src/view.js`의 `endings`, `daySheet`). 새 주의 답을 받으면 순서와 숫자가 함께 바뀝니다.
 - `response_text`에서 되물은 말과 기한을, `entities`에서 이름을 세어 AI마다 한 말, 주마다 센 값, AI 견주기를 만듭니다. 세는 일은 이 서비스가 하며 GenRank.com의 발표가 아닙니다.
 - 센 결과와 짧은 인용은 `data/weeks/`에 저장하고 다시 받지 않습니다. 원문은 저장소에 올리지 않습니다.
-- 내 마지막 날 장에는 그 일을 물은 8주 답으로 **"AI 답 48편 중 이 기한을 말한 답은 6편이에요"**를 날짜 바로 아래에 적습니다(`heardLine`). 일을 바꾸면 수도 바뀝니다.
+- 내 마지막 날 장에는 그 일을 물은 8주 답으로 **"AI 답 48편 중 이 기한을 말한 답은 6편이에요"**를 측정 주와 함께 날짜 바로 아래에 적습니다(`heardLine`). 일을 바꾸면 수도 바뀝니다.
 - 숫자가 있는 곳마다 그 GenRank.com 질문 페이지로 가는 링크가 있습니다. 첫 화면에만 38개이고, 합쳐 센 222편·19편·55편 바로 아래에는 센 질문 11개가 모두 링크로 있습니다(`tests/ask-back.test.js`가 11개의 합이 전체와 같은지 확인).
 - 새 주 갱신: `scripts/fetch-week.mjs`가 `/runs`의 끝난 주와 `data/weeks/`를 견줘, 없는 주만 받아 셉니다. `.github/workflows/daily.yml`이 매일 0시 5분에 이 작업을 하고 오늘 장을 만들어 올립니다. 저장소에 키를 등록해야 새 답을 받습니다. 받지 못하면 저장해 둔 답을 쓰고, 화면에 어느 주 값인지와 이유를 적습니다.
+
+```js
+const weeks = await completedWeeks(client, count);                               // /runs: 측정이 끝난 주
+for (const week of weeks) {
+  if (existsSync(join(DATA, 'weeks', `${week}.json`))) continue;                 // 이미 세어 둔 주는 다시 받지 않음
+  const { results } = await client.get('/questions/results', { slugs });         // 새 주만 받아
+  countWeek(week, SLUGS);                                                        // 세고 data/weeks에 저장
+}
+```
+(`scripts/fetch-week.mjs`에서 줄여 옮김)
 
 ## 따로 열리는 주소
 
@@ -76,6 +93,16 @@
 
 노란 벽지에 걸린 종이 일력 한 장이 화면입니다. 390×844 첫 화면에는 위에서부터 제목(64px 높이, Noto Serif KR 31px), 한 줄 설명(16px), 오늘 날짜(Abril Fatface 137px), 오늘 밤 끝나는 일 세 줄(줄마다 56px), 사진첩 버튼(785~839px)이 스크롤 없이 들어옵니다. 요소마다 잰 값은 docs/phone.md에 있습니다. 쇠못, 절취선, 남은 장의 두께까지 그림 없이 CSS로 그렸고, 색은 벽·종이·먹·빨강·파랑만 씁니다. 규칙은 `src/style.css` 맨 위에 적었습니다.
 
+```css
+:root{--wall:#e9b52e;--paper:#fdfdfb;--ink:#17150f;--soft:#57503d;--red:#c4161c;--blue:#17469e}
+body{background:var(--wall);font:400 16px/1.7 "IBM Plex Sans KR"}      /* 본문 */
+h1,h2{font-family:"Noto Serif KR";font-weight:900;letter-spacing:-.045em;line-height:1.28}
+main{max-width:480px;padding:0 24px}                                    /* 휴대폰 폭이 기준 */
+.ends a{min-height:56px;border-bottom:1px solid var(--edge)}            /* 끝나는 일 한 줄 */
+@media (min-width:900px){.top{grid-template-columns:1fr 400px;gap:0 64px}} /* 넓은 화면은 일력을 오른쪽에 */
+```
+(`src/style.css`에서 줄여 옮김)
+
 ## 빈 결과, 느린 응답, 오류
 
 ![하루 한도를 다 쓴 때, 확인이 늦어질 때, 확인에 실패한 때, 답에 기한이 없을 때, 사진에 날짜가 없을 때, 인터넷이 끊겼을 때의 화면](docs/states.png)
@@ -90,7 +117,7 @@ try {
   show(text.status(await response.json()) || stale);           // 한도 초과, API 오류는 이유를 적음
 } catch { show(text.failed); } finally { clearTimeout(slow); } // 끊김, 시간 초과, 망가진 응답
 ```
-
+(`src/source-status.js`에서 줄여 옮김)
 
 | 때 | 화면에 적는 말 |
 |---|---|
@@ -115,7 +142,7 @@ Node 24. 설치할 패키지는 없습니다. 저장해 둔 답이 있어 키 �
 | 명령 | 하는 일 |
 |---|---|
 | `npm run build` 뒤 `npm run serve` | http://localhost:4173 에서 보기 |
-| `npm test` | 날짜 계산, 공휴일, 사진첩, 기한과 되물은 말 찾기, 쪽마다 다른 제목과 열리는 주소, 느린 응답과 오류, API 한도, GenRank.com 링크 78개 확인 |
+| `npm test` | 날짜 계산, 공휴일, 사진첩, 기한과 되물은 말 찾기, 쪽마다 다른 제목과 열리는 주소, 느린 응답과 오류, API 한도, GenRank.com 링크 80개 확인 |
 | `npm run key` (Windows는 `set-key.cmd`) | 키를 가려서 받아 `.env`에 저장하고 연결 확인 |
 | `npm run connect` | **새 주로 갱신**: 최근 주의 답을 받아 세고, 원문을 읽어 정한 기준값과 비교하고, 화면을 만들고 시험 |
 | `npm run connect:weeks` | 같은 질문을 재 온 지난 주까지 넓혀 받기 |

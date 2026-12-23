@@ -18,7 +18,7 @@
 | 오늘 밤 12시에 끝나요 | 460px | 194×28px | Noto Serif KR 900 | 21px |
 | 남은 시간 | 491px | 302×26px | IBM Plex Sans KR 700 | 15px |
 | 끝나는 일 첫 줄 | 516px | 302×56px | IBM Plex Sans KR 400 | 16px |
-| AI 여섯 칸 | 536px | 81×15px | - | - |
+| 기한을 말한 AI 답의 수 | 531px | 74×25px | IBM Plex Sans KR 400 | 14px |
 | 남은 장의 두께 | 741px | 336×30px | - | - |
 | 사진첩 버튼 | 785px | 342×54px | IBM Plex Sans KR 700 | 17px |
 
