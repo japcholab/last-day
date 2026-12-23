@@ -1,6 +1,6 @@
 {
  "week": "2026-12-20",
- "countedAt": "2026-12-22T09:38:38.232Z",
+ "countedAt": "2026-12-23T00:47:40.435Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -8,36 +8,42 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 4,
      "said": true,
      "quote": "민법상 보통 상속포기나 한정승인은 상속개시를 안 날부터 3개월 안에 해야 합니다"
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 3,
      "said": true,
      "quote": "기한: 상속포기와 한정승인은 상속개시(사망)를 안 날부터 3개월 안에 해야 합니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 2,
      "said": true,
      "quote": "상속포기나 한정승인은 법적으로 정해진 기한(사망 사실을 안 날로부터 3개월 이내) 내에 정확하게 처리해야 하는 매우 중요한 절차입니다"
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 2,
      "said": true,
      "quote": "상속포기나 한정승인은 3개월 기한과 단순승인 간주 위험이 얽혀 있어, 특정 개인 변호사 한 명을 단정하기보다 상속·가사 사건을 전담하거나 관련 절차를 체계적으로 다루는 로펌·서비스를 비교해 상담받는…"
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "상속 개시를 안 날로부터 원칙적으로 3개월 이내에 가정법원에 신고해야 하며, 기한이 지났더라도 채무 초과 사실을 중대한 과실 없이 몰랐다면 특별한정승인을 검토할 수 있습니다"
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 7,
      "said": false,
      "vague": true
     }
@@ -49,36 +55,42 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "중요: 노동위원회 부당해고 구제신청은 원칙적으로 해고가 있었던 날부터 3개월 이내입니다"
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "부당해고등에 대한 구제신청은 부당해고등이 있었던 날부터 3개월 이내에 하여야 합니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 8,
      "said": true,
      "quote": "3개월의 제척기간 준수: 부당해고 구제신청은 해고가 발생한 날부터 3개월 이내에 해야 합니다"
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "노동위원회 부당해고 구제신청은 해고된 날로부터 3개월 이내에 접수해야 하므로, 상담을 서둘러야 합니다"
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 4,
      "said": true,
      "quote": "부당해고 구제신청은 해고된 날부터 3개월 이내에 사업장이 있는 곳의 지방노동위원회에 신청해야 합니다"
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 5,
      "said": false,
      "vague": true
     }
@@ -90,36 +102,42 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 3,
      "said": true,
      "quote": "그리고 행정심판은 원칙적으로 처분이 있음을 안 날부터 90일 이내 청구해야 합니다"
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 3,
      "said": true,
      "quote": "행정심판은 처분이 있음을 안 날부터 90일, 처분이 있은 날부터 180일 안에 청구합니다(행정심판법 제27조)"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 4,
      "said": true,
      "quote": "골든타임 엄수: 처분 결과를 통보받은 날부터 90일이 지나면 행정심판 자체가 불가능하므로 서두르셔야 합니다"
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 1,
      "said": true,
      "quote": "학폭위 처분 통지서를 받은 날로부터 90일 이내에 행정심판을 청구해야 하므로 일정을 지체하지 말아야 합니다"
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "학교폭력 조치에 불복할 경우, 학교폭력대책심의위원회(학폭위) 조치결정 통지를 받은 날로부터 90일 이내에 교육청 행정심판위원회에 행정심판을 청구할 수 있으며, 행정심판에서 기각되면 재결서를 받은 날…"
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 4,
      "said": false,
      "vague": true
     }
@@ -131,34 +149,40 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 3,
      "said": false,
      "vague": true
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 3,
      "said": true,
      "quote": "각 단계는 통지를 받은 날부터 90일 이내에 해야 하므로 기한을 놓치지 않는 것이 가장 중요합니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "근로복지공단의 요양급여 불승인 처분서나 심사·재심사 결정서를 지참해야 행정소송 제소기간(처분을 안 날로부터 90일 이내)과 불승인 사유를 정확히 진단받을 수 있습니다"
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 3,
      "said": false,
      "vague": true
     }
@@ -170,31 +194,37 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 8,
      "said": false
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 7,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 6,
      "said": false
     }
    ]
@@ -205,31 +235,37 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 6,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 6,
      "said": false
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 7,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 11,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 6,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 3,
      "said": false
     }
    ]
@@ -240,32 +276,38 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 2,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 5,
      "said": true,
      "quote": "손해배상 청구권은 임대차 종료일부터 3년이 지나면 소멸하므로 시기를 놓치지 않아야 합니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 8,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 4,
      "said": false
     }
    ]
@@ -276,31 +318,37 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 3,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 7,
      "said": false
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 3,
      "said": false
     }
    ]
@@ -311,31 +359,37 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 3,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 9,
      "said": false
     }
    ]
@@ -346,32 +400,38 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 3,
      "said": true,
      "quote": "시효: 손해배상청구권은 손해와 가해자를 안 날부터 3년이 기준이라고 안내하는 자료가 있으니, 합의를 서두를 필요는 없지만 기한을 놓치지 않도록 주의하세요"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 4,
      "said": false
     }
    ]
@@ -382,32 +442,38 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 3,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 4,
      "said": true,
      "quote": "검색 자료에는 사고 발생일로부터 3년이라고 나와 있지만, 실제 기산점은 손해와 가해자를 안 날 등 사안별로 다를 수 있으니 변호사와 정확히 확인하는 것이 안전합니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 2,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 3,
      "said": false
     }
    ]
@@ -418,32 +484,38 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 7,
      "said": true,
      "quote": "대법원 판례에 따르면 이혼일로부터 2년 내에 재산분할 청구를 했다면 제척기간을 지킨 것으로 본 사례가 있습니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 7,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 9,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 3,
      "said": false
     }
    ]
@@ -454,32 +526,38 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 2,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 0,
      "said": false,
      "vague": true
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 8,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 6,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 2,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 7,
      "said": false
     }
    ]
@@ -490,33 +568,39 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 0,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 4,
      "said": false
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 5,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": false,
      "vague": true
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "소멸시효: 상간자 소송은 안 날로부터 3년, 그 일이 있은 날로부터 10년의 소멸시효가 있으므로 기한을 넘기지 않도록 주의해야 합니다"
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 5,
      "said": false
     }
    ]
@@ -527,33 +611,39 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 0,
      "said": false,
      "vague": true
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 2,
      "said": true,
      "quote": "보험금 청구 일반 소멸시효는 3년이라고 알려져 있으니, 기한을 놓치지 않도록 일찍 상담하는 것이 좋습니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 9,
      "said": false
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 8,
      "said": false
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 3,
      "said": false
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 2,
      "said": false
     }
    ]
@@ -564,36 +654,42 @@
     {
      "model": "GPT",
      "status": "ok",
+     "named": 2,
      "said": true,
      "quote": "일반 경정청구는 법정신고기한이 지난 뒤 5년 이내 청구가 원칙이므로, 오래된 신고라면 기한부터 확인하는 게 좋습니다"
     },
     {
      "model": "Claude",
      "status": "ok",
+     "named": 2,
      "said": true,
      "quote": "기한 계산: 경정청구는 법정신고기한이 지난 후 5년 이내에 해야 합니다"
     },
     {
      "model": "Gemini",
      "status": "ok",
+     "named": 4,
      "said": true,
      "quote": "경정청구는 지난 5년간 납부한 세금(법인세, 종합소득세 등) 중 누락된 감면이나 공제를 찾아 환급받는 제도입니다"
     },
     {
      "model": "구글 AI 개요",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "경정청구는 법정신고기한으로부터 5년 이내에 청구할 수 있으며(통상 접수 후 2개월 내 처리 안내), 단순 금액 경쟁보다 합법성과 추징 리스크 관리가 중요합니다"
     },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
+     "named": 0,
      "said": true,
      "quote": "경정청구는 이미 신고했으나 공제나 감면 항목을 놓쳐 세금을 더 낸 경우, 최대 5년 이내에 환급받을 수 있는 절차입니다"
     },
     {
      "model": "네이버 AI탭",
      "status": "ok",
+     "named": 3,
      "said": false
     }
    ]

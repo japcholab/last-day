@@ -11,7 +11,7 @@
     "recount": "node scripts/recount.mjs",
     "compare": "node scripts/compare.mjs",
     "connect": "node --env-file-if-exists=.env scripts/fetch-week.mjs && node scripts/compare.mjs && node scripts/build.mjs && node --test",
-    "connect:4weeks": "node --env-file-if-exists=.env scripts/fetch-week.mjs --weeks=4 && node scripts/compare.mjs && node scripts/build.mjs && node --test"
+    "connect:weeks": "node --env-file-if-exists=.env scripts/fetch-week.mjs --weeks=12 && node scripts/compare.mjs && node scripts/build.mjs && node --test"
   },
   "engines": {
     "node": ">=24"

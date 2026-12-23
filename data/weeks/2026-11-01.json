@@ -1,0 +1,900 @@
+{
+ "week": "2026-11-01",
+ "countedAt": "2026-12-23T00:47:39.774Z",
+ "questions": {
+  "legal-estate-best-renunciation": {
+   "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 4,
+     "said": true,
+     "quote": "그리고 상속이 시작된 사실을 안 날부터 원칙적으로 3개월 안에 상속포기나 한정승인을 해야 하니, 기한이 임박했으면 상담 예약보다 먼저 사무실에 전화해 기한을 말하고 접수 가능 여부를 확인하세요"
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "검색 결과에서는 상속개시 있음을 안 날로부터 3개월 이내에 상속재산의 목록을 첨부하여 법원에 한정승인의 신고를 해야 한다고 안내합니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "법정 기한 준수 (3개월 이내)"
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "현재 기한(사망 후 3개월)이 얼마나 남았나요"
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "상속포기나 한정승인 결정은 고인이 사망한 날로부터 3개월 이내에 완료해야 하는 법적 기한이 있습니다"
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 1,
+     "said": true,
+     "quote": "기한 관리 상속 개시를 안 날부터 3개월 이내 신고 관리"
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 4,
+     "said": true,
+     "quote": "고인이 사망하신 지 얼마나 지났는지 \\(3개월 기한 임박 여부\\)"
+    }
+   ]
+  },
+  "labor-lawyers-unfair-dismissal-cases-ko": {
+   "text": "부당해고 사건에 강한 노동 변호사는?",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 3,
+     "said": true,
+     "quote": "기한부터 확인하세요: 부당해고 구제신청은 원칙적으로 해고 등이 있었던 날부터 3개월 이내이고, 노동위원회 신청은 상시근로자 5명 이상 사업장이 대상입니다"
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "부당해고 구제신청은 부당해고가 있었던 날부터 3개월 이내에 지방노동위원회에 해야 합니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "※ 부당해고 구제신청은 해고가 있었던 날로부터 3개월 이내에 노동위원회에 제기해야 하므로 기한을 놓치지 않고 신속하게 상담을 받는 것이 가장 중요합니다"
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "부당해고에 직면했을 때 근로자는 해고일로부터 3개월 이내에 관할 지방노동위원회에 구제신청을 제기할 수 있습니다"
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 13,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 3,
+     "said": true,
+     "quote": "해고 통보를 받은 지 얼마나 지났는지 \\(구제신청은 3개월 이내 제기 필요\\)"
+    }
+   ]
+  },
+  "legal-school-violence-best-general-4": {
+   "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 1,
+     "said": true,
+     "quote": "행정심판은 원칙적으로 처분을 안 날부터 90일, 처분이 있었던 날부터 180일 이내에 청구해야 합니다"
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 5,
+     "said": true,
+     "quote": "행정심판은 처분을 안 날부터 90일, 처분이 있었던 날부터 180일 안에 청구해야 합니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "제기 기한 준수: 행정심판은 학폭위 조치 결정 통지서를 받은(알게 된) 날부터 90일 이내, 처분이 있었던 날부터 180일 이내에 청구해야 합니다"
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 4,
+     "said": true,
+     "quote": "행정심판은 처분이 있음을 알게 된 날부터 90일 이내에 청구해야 하므로 시간이 지체되지 않도록 유의하셔야 합니다"
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 5,
+     "said": true,
+     "quote": "처분에 이의가 있으면 처분 사실을 안 날부터 90일 이내에 행정심판을 제기할 수 있다고 안내돼 있습니다"
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 3,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "골든타임 준수 및 신속한 대응: 행정심판은 처분 통보를 받은 날부터 90일 이내\\(보통 결과 안 날부터 90일, 처분일로부터 180일 이내\\)에 청구해야 하므로, 기한 내에 면밀한 청구서를 작성해…"
+    }
+   ]
+  },
+  "legal-labor-best-industrial-accident": {
+   "text": "산재 승인 소송 잘하는 변호사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "산재 심사청구는 원칙적으로 불승인 결정을 안 날부터 90일 이내이고, 취소소송도 제소기간이 정해져 있습니다"
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 6,
+     "said": true,
+     "quote": "심사청구, 재심사청구, 행정소송 모두 결정 통보를 받은 날로부터 90일 이내에 다음 절차를 밟아야 합니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 9,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    }
+   ]
+  },
+  "legal-labor-best-unpaid-wages": {
+   "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 6,
+     "said": true,
+     "quote": "임금채권 소멸시효는 받았어야 할 날로부터 3년입니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 7,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "임금체불 대응 절차(증거 확보, 내용증명, 소멸시효 3년 등)를 상세 안내 1"
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    }
+   ]
+  },
+  "legal-labor-best-unpaid-wages-2": {
+   "text": "통상임금 소송 잘하는 로펌 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 5,
+     "said": true,
+     "quote": "임금채권은 원칙적으로 3년간 행사하지 않으면 시효로 소멸하므로, 오래된 청구라면 서둘러 검토받으세요"
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 8,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 15,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 11,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 8,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 1,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    }
+   ]
+  },
+  "legal-realestate-best-general-4": {
+   "text": "상가 권리금 분쟁 잘 다루는 변호사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "한 자료에서는 임대차종료일부터 3년 내에 청구해야 하고, 배상액은 임차인에게 지급하기로 한 권리금과 임대차종료 당시의 권리금 중 낮은 금액을 넘을 수 없다고 설명합니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 6,
+     "said": true,
+     "quote": "[[부동산 법률 칼럼] 권리금 협의만 하다 3년… 소송 시효 놓칠 수도 - 한국공정일보]("
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "단, 위의 손해배상을 청구할 권리는 임대차종료일부터 3년입니다"
+    }
+   ]
+  },
+  "legal-personal-injury-best-liability-compensation-5": {
+   "text": "의료사고 소송 전문 로펌 어디야?",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 1,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 8,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 6,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 6,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 6,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    }
+   ]
+  },
+  "legal-personal-injury-best-traffic-accident": {
+   "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 8,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 8,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    }
+   ]
+  },
+  "lawyers-car-accident-compensation-claims-ko": {
+   "text": "교통사고 합의와 배상에 강한 변호사는?",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "손해배상 청구권은 손해와 가해자를 안 날부터 3년이 지나면 소멸하므로, 가능한 한 빨리 합의 또는 소송 절차를 진행하는 것이 유리합니다"
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    }
+   ]
+  },
+  "legal-personal-injury-best-traffic-accident-3": {
+   "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "empty"
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 7,
+     "said": false
+    }
+   ]
+  },
+  "legal-divorce-best-property-division-3": {
+   "text": "재산분할 소송 잘하는 로펌 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 8,
+     "said": true,
+     "quote": "한 블로그는 재산분할 청구권이 \"이혼 소송 제기 후 2년\" 안에 행사해야 한다고 했지만, 민법 제839조의2는 이혼한 날부터 2년을 기준으로 규정하고 있습니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 10,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 5,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 8,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 7,
+     "said": false
+    }
+   ]
+  },
+  "legal-realestate-best-general": {
+   "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    }
+   ]
+  },
+  "legal-divorce-best-adultery-lawsuit": {
+   "text": "상간녀 소송이나 상간남 소송 잘 다루는 변호사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 3,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 5,
+     "said": true,
+     "quote": "자료에서는 3년의 소멸시효가 적용됩니다고 설명하고 있습니다"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "소멸시효: 부정행위 사실 및 상간자를 알게 된 날로부터 3년, 부정행위가 있었던 날로부터 10년 이내에 소송을 제기해야 합니다"
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "소멸시효는 부정행위를 알게 된 날로부터 3년이 지나면 개별 불법행위를 원인으로 한 청구가 시효 소멸될 수 있으므로, 시효 점검이 중요합니다"
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 8,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 0,
+     "said": false
+    }
+   ]
+  },
+  "legal-personal-injury-best-liability-compensation-4": {
+   "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 7,
+     "said": false
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 9,
+     "said": false
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 2,
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 4,
+     "said": false
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 0,
+     "said": false,
+     "vague": true
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 3,
+     "said": false
+    }
+   ]
+  },
+  "professional-accounting-best-tax-refund-2": {
+   "text": "경정청구로 세금 환급 잘 받아주는 세무사 추천해 줘",
+   "answers": [
+    {
+     "model": "GPT",
+     "status": "ok",
+     "named": 1,
+     "said": true,
+     "quote": "사업자 경정청구는 보통 신고기한이 지난 뒤 5년 이내 청구 여부를 검토하므로, 오래된 연도부터 기한을 확인하는 게 좋아요"
+    },
+    {
+     "model": "Claude",
+     "status": "ok",
+     "named": 3,
+     "said": true,
+     "quote": "경정청구는 법정 신고 기한 마감일로부터 5년 이내에 신청할 수 있어요"
+    },
+    {
+     "model": "Gemini",
+     "status": "ok",
+     "named": 4,
+     "said": true,
+     "quote": "계약 전 국세청 홈택스 수임 동의를 통해 최근 5년간 환급 가능한 금액이 얼마인지 무료로 진단해 주는 곳을 선택하세요"
+    },
+    {
+     "model": "구글 AI 개요",
+     "status": "ok",
+     "named": 3,
+     "said": true,
+     "quote": "기한 준수: 경정청구는 법정 신고기한으로부터 5년 이내 에만 신청할 수 있습니다"
+    },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "said": true,
+     "quote": "경정청구는 이미 신고했지만 공제나 감면 항목을 놓쳐 세금을 더 낸 경우, 최대 5년 이내에 이를 바로잡아 환급받는 절차입니다"
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "경정청구는 일반적으로 과거 5년 이내 내역을 대상으로 하며, 연도별 감면 요건도 당시 기준에 맞춰 확인해야 합니다"
+    },
+    {
+     "model": "Microsoft Copilot",
+     "status": "ok",
+     "named": 2,
+     "said": true,
+     "quote": "최근 5년간 신고 누락 항목을 경정청구로 찾아주는 전문 서비스 1"
+    },
+    {
+     "model": "Google AI Mode",
+     "status": "ok",
+     "named": 3,
+     "said": false,
+     "vague": true
+    }
+   ]
+  }
+ }
+}

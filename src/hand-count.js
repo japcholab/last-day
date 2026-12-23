@@ -24,6 +24,8 @@ const SHORT_COUNT = 4; // 앞의 네 질문은 기한이 90일이나 3개월이�
 export const SHORT_SLUGS = SLUGS.slice(0, SHORT_COUNT);
 export const LONG_SLUGS = SLUGS.slice(SHORT_COUNT);
 export const TAX_SLUG = 'professional-accounting-best-tax-refund-2'; // 2년 이상인 질문 중 하나뿐인 세무사 질문
+/** 교통사고와 의료사고를 물은 질문. 둘 다 안 날부터 3년이다(민법 제766조). */
+export const ACCIDENT_SLUGS = LONG_SLUGS.filter((s) => /accident|compensation-5|compensation-claims/.test(s));
 /** 질문마다 법에 정해진 기한의 길이. 답이 이 길이까지 말했는지 센다. */
 const MONTHS3 = ['3개월', '3월', '석 달', '세 달']; const YEARS = ['3년', '10년'];
 export const LENGTHS = {

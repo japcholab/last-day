@@ -1,4 +1,4 @@
-// 새로 끝난 측정 주의 답을 받아 센다. 실행: npm run connect (최근 1주) / npm run connect:4weeks (최근 4주)
+// 새로 끝난 측정 주의 답을 받아 센다. 실행: npm run connect (최근 1주) / npm run connect:weeks (최근 12주까지)
 import { existsSync } from 'node:fs'; import { join } from 'node:path';
 import { completedWeeks, createClient } from './genrank.mjs';
 import { countWeek, DATA, writeJson } from './count.mjs';
@@ -20,7 +20,10 @@ try {
       for (const r of results) if (r.week_start === week && missing.includes(r.question.slug)) writeJson(rawPath(week, r.question.slug), r);
       missing = missing.filter((slug) => !existsSync(rawPath(week, slug)));
     }
-    for (const slug of missing) writeJson(rawPath(week, slug), await client.get(`/questions/${slug}/results`, { week }));
+    try { for (const slug of missing) writeJson(rawPath(week, slug), await client.get(`/questions/${slug}/results`, { week })); } catch (e) {
+      if (e.code !== 'WEEK_NOT_MEASURED') throw e;
+      console.log(`  ${week} 주: 아직 재지 않던 질문이 있어 여기까지만 받아요.`); break; // 질문 수가 다른 주를 섞으면 합계를 견줄 수 없다.
+    }
     countWeek(week, SLUGS);
     console.log(`  ${week} 주: 질문 ${SLUGS.length}개를 받아서 셌어요.`);
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from './expect.js';
 import { completedWeeks, createClient } from '../scripts/genrank.mjs';
-import { countQuestion, tidyQuote } from '../scripts/count.mjs';
+import { countQuestion, tidyQuote, isFirm } from '../scripts/count.mjs';
 const KEY = 'grk_test_not_a_real_key';
 const reply = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers });
 /** 정해 둔 응답을 차례로 주는 가짜 GenRank.com. */
@@ -18,6 +18,7 @@ describe('GenRank.com 연결', () => {
 });
 describe('답 세기', () => {
   const result = { question: { slug: 's', text: '변호사 추천' }, models: [{ model_id: 'a', name: 'GPT-6 Luna' }], responses: [{ model_id: 'a', status: 'ok', response_text: '기한이 중요합니다. **소멸시효는 3년**입니다.[1] 서두르세요.' }, { model_id: 'b', status: 'ok', response_text: '김 변호사를 추천합니다. 소멸시효도 확인하세요.' }, { model_id: 'c', status: 'empty', response_text: '' }] };
-  it('말한 답, 말하지 않은 답, 빈 답을 나누고 숫자가 있는 문장을 인용한다', () => expect(countQuestion(result, ['3년']).answers).toEqual([{ model: 'GPT', status: 'ok', said: true, quote: '소멸시효는 3년입니다' }, { model: 'b', status: 'ok', said: false, vague: true }, { model: 'c', status: 'empty' }]));
+  it('말한 답, 말하지 않은 답, 빈 답을 나누고 숫자가 있는 문장을 인용한다', () => expect(countQuestion(result, ['3년']).answers).toEqual([{ model: 'GPT', status: 'ok', named: 0, said: true, quote: '소멸시효는 3년입니다' }, { model: 'b', status: 'ok', named: 0, said: false, vague: true }, { model: 'c', status: 'empty' }]));
+  it('변호사와 로펌 이름만 세고 협회, 공단, 찾기 서비스는 뺀다', () => { ['법무법인 마중', '김의택 변호사 (법무법인 으뜸)', '김·장 법률사무소'].forEach((n) => expect(isFirm(n, 'legal')).toBe(true)); ['대한변호사협회', '대한변협 나의 변호사', '서울지방변호사회', '대한법률구조공단', '고용노동부', '로톡', '법무법인 에스엘 보상연구센터'].forEach((n) => expect(isFirm(n, 'legal')).toBe(false)); expect(isFirm('세무법인 영진', 'professional-accounting-best-tax-refund-2')).toBe(true); });
   it('인용은 꾸밈 기호를 빼고 짧게 자른다', () => { expect(tidyQuote('- **3개월 이내**에 [신청](https://x.kr)하세요[2]')).toBe('3개월 이내에 신청하세요'); expect(tidyQuote('가'.repeat(300)).length).toBe(111); });
 });
