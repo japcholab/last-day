@@ -1,5 +1,5 @@
 import { describe, expect, it } from './expect.js';
-import { findAskBack } from '../dist/js/ask-back.js'; import { endings } from '../dist/js/view.js'; import { MEASURED } from '../dist/js/measured.js';
+import { findAskBack } from '../dist/js/ask-back.js'; import { countedBlock, endings, genrank, heardLine, sheet } from '../dist/js/view.js'; import { CASES } from '../dist/js/cases.js'; import { solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js';
 const has = (text) => { const f = findAskBack(text); return [Boolean(f.where), Boolean(f.when)]; };
 describe('AI가 되물은 것 세기', () => {
   it('실제 답의 말투에서 지역과 날짜를 나눠 센다', () => {
@@ -19,4 +19,8 @@ describe('AI가 되물은 것 세기', () => {
 });
 describe('첫 장의 순서', () => {
   it('AI가 기한을 자주 빠뜨린 일부터 적는다', () => { const rate = endings('2026-12-22').map(({ item }) => { const { all } = MEASURED.questions[item.slug]; return all.said / all.total; }); expect(rate).toEqual([...rate].sort((a, b) => a - b)); expect(rate.length > 3).toBe(true); });
+});
+describe('GenRank.com 답으로 가는 길', () => {
+  it('내 마지막 날 장마다 AI가 이 기한을 말한 답의 수와 그 질문 링크를 적는다', () => { for (const item of CASES) { const { all } = MEASURED.questions[item.slug]; const html = sheet(item, solve(item, '2026-12-01', '2026-12-23')); expect(html.includes(`href="${genrank(item.slug)}"`)).toBe(true); expect(heardLine(item).includes(`${all.total}편 중`)).toBe(true); expect(heardLine(item).includes(all.said ? `${all.said}편이에요` : '없어요')).toBe(true); } });
+  it('합쳐 센 숫자 옆에 센 질문이 모두 링크로 있고 그 합이 전체와 같다', () => { const read = countedBlock('').match(/<p class="read">.*?<\/p>/)[0]; const slugs = [...read.matchAll(/ko-kr\/q\/([^"]+)/g)].map((m) => m[1]); expect(slugs.length).toBe(11); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.total, 0)).toBe(MEASURED.law.total); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.where, 0)).toBe(MEASURED.law.where); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.when, 0)).toBe(MEASURED.law.when); });
 });
