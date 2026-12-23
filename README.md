@@ -2,7 +2,7 @@
 
 **오늘 밤 12시에 끝나는 법정 기한을 하루 한 장씩 보여 주는 일력입니다. AI가 변호사를 추천하면서 거의 묻지 않은 '언제'를 내 사진첩에서 찾아 줍니다.**
 
-**써 보기: https://japcholab.github.io/last-day/**
+**써 보기: https://japcholab.github.io/last-day/** · [58초 시연 영상](https://www.youtube.com/watch?v=INzq2Jy4zts)
 
 ![왼쪽부터 휴대폰 첫 화면, 사진첩 벽, 내 마지막 날, 질문 쪽](docs/phone.png)
 
