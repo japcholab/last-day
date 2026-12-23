@@ -1,6 +1,7 @@
 // 답 원문에서 기한을 말했는지 센다. 원문은 data/raw(저장소에 올리지 않음)에, 센 결과와 짧은 인용만 data/weeks에 둔다.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { findAskBack } from '../src/ask-back.js';
 import { findDeadlineTalk, findExactDeadline } from '../src/deadline-talk.js';
 import { LENGTHS, TAX_SLUG } from '../src/hand-count.js';
 export const DATA = process.env.DATA_DIR || 'data';
@@ -26,7 +27,7 @@ const clearest = (list) => [...list].sort((a, b) => a.length - b.length).find((t
 const LAW_FIRM = /법무법인|법률사무소|법률그룹|법무그룹|로펌|변호사|김앤장/; const TAX_FIRM = /세무|회계법인/;
 const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원/;
 export const isFirm = (name, slug) => (slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM).test(name) && !NOT_FIRM.test(name);
-/** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. */
+/** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. where, when: 어느 지역인지, 언제 있었던 일인지 사람에게 되물음. */
 export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
   const keep = new RegExp(lengths.map((l) => l.replace(/^(\d+)/, '$1\\s?')).join('|'));
   const nameOf = new Map((result.models || []).map((m) => [m.model_id, m.name]));
@@ -34,8 +35,9 @@ export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {
     const model = surfaceOf(nameOf.get(r.model_id) || r.model_id);
     if (r.status !== 'ok' || !r.response_text) return { model, status: r.status === 'ok' ? 'empty' : r.status };
     const exact = findExactDeadline(r.response_text, lengths); const named = (r.entities || []).filter((e) => e.role === 'answer' && isFirm(e.name, result.question.slug)).length;
-    if (exact.length) return { model, status: 'ok', named, said: true, quote: tidyQuote(clearest(exact), keep) };
-    return { model, status: 'ok', named, said: false, ...(findDeadlineTalk(r.response_text).length ? { vague: true } : {}) };
+    const back = findAskBack(r.response_text); const asks = { ...(back.where ? { where: true } : {}), ...(back.when ? { when: true } : {}) };
+    if (exact.length) return { model, status: 'ok', named, ...asks, said: true, quote: tidyQuote(clearest(exact), keep) };
+    return { model, status: 'ok', named, ...asks, said: false, ...(findDeadlineTalk(r.response_text).length ? { vague: true } : {}) };
   }).sort((a, b) => orderOf(a.model) - orderOf(b.model)) };
 }
 export function countWeek(week, slugs) {
@@ -48,5 +50,5 @@ export function savedWeeks() {
   return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse().map((f) => readJson(join(dir, f)));
 }
 /** panel: 지금 측정하는 AI만 센다. 지난 주에는 지금 측정하지 않는 AI의 답도 있다. */
-export const tally = (question, panel) => { const ok = question.answers.filter((a) => a.status === 'ok' && (!panel || panel.includes(a.model))); return { said: ok.filter((a) => a.said).length, total: ok.length, named: ok.reduce((n, a) => n + (a.named || 0), 0) }; };
+export const tally = (question, panel) => { const ok = question.answers.filter((a) => a.status === 'ok' && (!panel || panel.includes(a.model))); return { said: ok.filter((a) => a.said).length, total: ok.length, named: ok.reduce((n, a) => n + (a.named || 0), 0), where: ok.filter((a) => a.where).length, when: ok.filter((a) => a.when).length }; };
 export const panelOf = (week) => [...new Set(Object.values(week.questions).flatMap((q) => q.answers.map((a) => a.model)))];

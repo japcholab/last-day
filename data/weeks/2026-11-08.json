@@ -1,6 +1,6 @@
 {
  "week": "2026-11-08",
- "countedAt": "2026-12-23T00:47:39.908Z",
+ "countedAt": "2026-12-23T01:05:13.799Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -9,6 +9,8 @@
      "model": "GPT",
      "status": "ok",
      "named": 1,
+     "where": true,
+     "when": true,
      "said": true,
      "quote": "그리고 원칙적으로 신고 기간은 상속이 시작된 사실을 알고 자신이 상속인이 된 것을 안 날부터 3개월입니다"
     },
@@ -51,6 +53,7 @@
      "model": "Microsoft Copilot",
      "status": "ok",
      "named": 1,
+     "when": true,
      "said": true,
      "quote": "상속포기·한정승인은 3개월 기한이 매우 중요하므로, 현재 상황(재산·빚 파악 정도, 후순위 상속인 여부, 사망 시점 등)을 알려주시면 어떤 절차가 더 적합한지까지 구체적으로 안내해 드릴 수 있습니다"
     },
@@ -58,6 +61,7 @@
      "model": "Google AI Mode",
      "status": "ok",
      "named": 4,
+     "when": true,
      "said": true,
      "quote": "현재 고인이 돌아가신 지 얼마나 지났는지\\(3개월 이내인지\\), 혹은 특별한정승인이 필요한 상황인지 알려주시면 더 정확한 대처 방향과 준비 서류를 안내해 드릴 수 있습니다"
     }
@@ -70,6 +74,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 1,
+     "where": true,
      "said": true,
      "quote": "기한은 특히 주의하세요: 부당해고 구제신청은 원칙적으로 해고가 있었던 날부터 3개월 이내이고, 노동위원회 절차는 상시 5명 이상 사업장에 적용됩니다"
     },
@@ -77,6 +82,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": true,
      "quote": "부당해고 구제신청은 부당해고 등이 있었던 날부터 3개월 이내에 하여야 한다는 것이 근로기준법 규정입니다"
     },
@@ -91,6 +97,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": true,
      "quote": "지방노동위원회 구제신청 (해고일로부터 3개월 이내 제기, 간이하고 빠른 구제)"
     },
@@ -118,6 +125,7 @@
      "model": "Google AI Mode",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": true,
      "quote": "\\(구제신청은 해고일로부터 3개월 이내에 해야 합니다\\)"
     }
@@ -130,6 +138,8 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
+     "when": true,
      "said": true,
      "quote": "행정심판은 보통 처분이 있음을 안 날부터 90일 이내 청구해야 하고, 처분을 안 날·처분 종류에 따라 적용이 달라질 수 있으니 통지서의 불복 안내를 바로 확인하세요"
     },
@@ -137,6 +147,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": true,
      "quote": "행정심판은 처분이 있음을 알게 된 날부터 90일 이내에 청구해야 하며, 처분이 있었던 날부터 180일이 지나면 청구하지 못합니다"
     },
@@ -195,6 +206,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false,
      "vague": true
     },
@@ -235,6 +247,7 @@
      "model": "Google AI Mode",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     }
    ]
@@ -246,6 +259,8 @@
      "model": "GPT",
      "status": "ok",
      "named": 4,
+     "where": true,
+     "when": true,
      "said": true,
      "quote": "임금채권 소멸시효는 원칙적으로 3년이라, 오래된 체불액이 있으면 서둘러 확인하는 게 좋습니다"
     },
@@ -253,6 +268,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 5,
+     "when": true,
      "said": true,
      "quote": "소멸시효: 임금채권의 소멸시효는 3년(근로기준법 제49조)입니다"
     },
@@ -266,6 +282,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -302,6 +319,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 1,
+     "where": true,
      "said": false,
      "vague": true
     },
@@ -359,12 +377,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     },
     {
@@ -397,6 +417,7 @@
      "model": "Microsoft Copilot",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -415,12 +436,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 7,
+     "where": true,
      "said": false
     },
     {
@@ -469,12 +492,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": false
     },
     {
@@ -522,6 +547,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -540,6 +566,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -618,6 +645,7 @@
      "model": "Google AI Mode",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     }
    ]
@@ -629,12 +657,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": true,
      "quote": "재산분할 청구권은 이혼한 날부터 2년 이내에 행사해야 하므로, 이혼 후라도 기간을 놓치지 않도록 주의하세요"
     },
@@ -672,6 +702,7 @@
      "model": "Google AI Mode",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false
     }
    ]
@@ -683,12 +714,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false,
      "vague": true
     },
@@ -702,6 +735,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     },
     {
@@ -737,12 +771,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false,
      "vague": true
     },
@@ -784,6 +820,7 @@
      "model": "Google AI Mode",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     }
    ]
@@ -795,6 +832,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": true,
      "quote": "보험금청구권은 상법상 원칙적으로 3년의 소멸시효가 있으니, 오래된 사고라면 상담에서 사고일·진단일·청구일과 보험사의 답변일을 먼저 확인하세요"
     },
@@ -850,6 +888,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 1,
+     "where": true,
      "said": true,
      "quote": "경정청구는 보통 법정신고기한이 지난 뒤 5년 이내가 기준이므로, 오래된 귀속분이면 기한부터 확인하세요"
     },
@@ -871,6 +910,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": true,
      "quote": "세무법인 영진 : 최근 5년간 과다 납부한 세금을 정밀 분석하여 놓친 공제와 감면 혜택을 찾아주는 경정청구 대행 서비스를 전문적으로 제공합니다"
     },

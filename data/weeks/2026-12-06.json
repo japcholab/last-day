@@ -1,6 +1,6 @@
 {
  "week": "2026-12-06",
- "countedAt": "2026-12-23T00:47:40.305Z",
+ "countedAt": "2026-12-23T01:05:14.029Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -9,6 +9,8 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
+     "when": true,
      "said": true,
      "quote": "원칙적으로 상속포기·한정승인은 상속이 개시된 사실을 안 날부터 3개월 안에 해야 하고, 상속재산을 인출하거나 처분했는지도 검토에 영향을 줄 수 있어요"
     },
@@ -16,6 +18,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": true,
      "quote": "사망 사실을 뒤늦게 알았다면 사망 사실을 안 날로부터 3개월 이내가 기준이 될 수 있어, 사망 시점과 알게 된 경위를 정리해 두어야 합니다"
     },
@@ -30,6 +33,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 1,
+     "where": true,
      "said": true,
      "quote": "기한과 진행자 범위: 3개월 기한이 얼마나 남았는지, 배우자·자녀 중 누가 한정승인을 하고 누가 포기할지, 후순위 상속인까지 함께 진행할지 정리해 보세요"
     },
@@ -44,6 +48,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": true,
      "quote": "변호사 선임 전 준비물과 3개월 기한 주의사항"
     }
@@ -56,6 +61,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": true,
      "quote": "다만 해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 기한이 임박했다면 변호사 비교와 별개로 바로 상담·접수 준비를 하세요"
     },
@@ -63,6 +69,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": true,
      "quote": "변호사를 알아보는 동안에도 해고일부터 3개월을 넘기지 않도록 날짜를 먼저 기록해 두세요"
     },
@@ -77,6 +84,8 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
+     "when": true,
      "said": true,
      "quote": "3개월 기한: 부당해고 구제신청은 해고가 있었던 날로부터 3개월 이내에 해야 합니다"
     },
@@ -91,6 +100,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 10,
+     "where": true,
      "said": false,
      "vague": true
     }
@@ -103,6 +113,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": true,
      "quote": "그리고 처분이 있음을 안 날부터 행정심판 청구기간이 원칙적으로 90일이라, 통지서를 이미 받았다면 날짜부터 확인하는 게 좋습니다"
     },
@@ -110,6 +121,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": true,
      "quote": "제가 확인한 범위에서는 행정심판법상 일반 기한이 90일이지만, 사건별로 적용되는 기한이 다를 수 있으니 처분서를 받으면 바로 변호사와 기한을 확인하세요"
     },
@@ -124,6 +136,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -137,6 +150,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": true,
      "quote": "처분통지서를 받은 날부터 90일 이내에 행정심판을 청구해야 하므로, 청구 기한과 집행정지 신청이 필요한지도 함께 확인하는 편이 좋아요"
     }
@@ -149,6 +163,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": true,
      "quote": "산재 심사청구는 원칙적으로 불승인 결정을 안 날부터 90일 이내이고, 취소소송도 제소기간이 문제 될 수 있습니다"
     },
@@ -156,6 +171,7 @@
      "model": "Claude",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": false,
      "vague": true
     },
@@ -169,6 +185,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -182,6 +199,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": true,
      "quote": "불승인 처분에 대한 심사청구와 행정소송은 원칙적으로 처분이 있음을 안 날부터 90일 이내에 제기해야 합니다"
     }
@@ -194,6 +212,8 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
+     "when": true,
      "said": false
     },
     {
@@ -212,6 +232,8 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 6,
+     "where": true,
+     "when": true,
      "said": false
     },
     {
@@ -225,6 +247,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": false,
      "vague": true
     }
@@ -237,6 +260,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": false
     },
     {
@@ -255,6 +279,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 9,
+     "where": true,
      "said": false
     },
     {
@@ -267,6 +292,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     }
    ]
@@ -278,12 +304,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 4,
+     "when": true,
      "said": true,
      "quote": "기간 관리: 권리금 회수 기회는 임대차 종료 6개월 전부터 종료 시점까지만 보호되고, 손해배상 청구는 종료일로부터 3년 안에 해야 한다는 설명이 여러 자료에 나옵니다"
     },
@@ -297,6 +325,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 8,
+     "where": true,
      "said": false
     },
     {
@@ -310,6 +339,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false
     }
    ]
@@ -321,12 +351,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 8,
+     "where": true,
      "said": false
     },
     {
@@ -351,6 +383,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": false
     }
    ]
@@ -362,12 +395,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false
     },
     {
@@ -380,6 +415,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     },
     {
@@ -392,6 +428,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": false
     }
    ]
@@ -403,12 +440,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -421,6 +460,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -433,6 +473,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false
     }
    ]
@@ -444,6 +485,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": false
     },
     {
@@ -462,6 +504,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": false
     },
     {
@@ -485,6 +528,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -503,6 +547,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 6,
+     "where": true,
      "said": false
     },
     {
@@ -515,6 +560,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": false
     }
    ]
@@ -526,12 +572,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -544,6 +592,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     },
     {
@@ -556,6 +605,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 0,
+     "where": true,
      "said": false
     }
    ]
@@ -567,12 +617,14 @@
      "model": "GPT",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     },
     {
      "model": "Claude",
      "status": "ok",
      "named": 9,
+     "where": true,
      "said": false
     },
     {
@@ -585,6 +637,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     },
     {
@@ -597,6 +650,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 9,
+     "where": true,
      "said": false,
      "vague": true
     }
@@ -609,6 +663,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 4,
+     "where": true,
      "said": false
     },
     {
@@ -627,6 +682,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 5,
+     "where": true,
      "said": true,
      "quote": "보험금 청구권은 사고 발생일로부터 3년이 지나면 소멸하므로, 소송 전 시효가 임박하지 않았는지 먼저 체크해야 합니다"
     },
@@ -640,6 +696,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": false
     }
    ]
@@ -651,6 +708,7 @@
      "model": "GPT",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": true,
      "quote": "일반적으로 법정신고기한이 지난 뒤 5년 이내 신고분이 대상이므로 오래된 연도부터 기한을 확인하세요"
     },
@@ -672,6 +730,7 @@
      "model": "구글 AI 개요",
      "status": "ok",
      "named": 3,
+     "where": true,
      "said": true,
      "quote": "참고로 경정청구는 원칙적으로 법정신고기한으로부터 5년 이내에 청구할 수 있으며, 접수 후 처리까지는 보통 1.5~2개월 정도 걸립니다"
     },
@@ -686,6 +745,7 @@
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 2,
+     "where": true,
      "said": true,
      "quote": "경정청구, 더 낸 세금을 5년 안에 돌려받는 방법과 놓치기 쉬운 공제"
     }
