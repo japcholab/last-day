@@ -30,7 +30,7 @@ export function questionPage(q, { v, site, og, counted }) {
     sheet: bigSheet([q.name, '법정 기한'], q.period, '안에 움직이세요', `${q.from}부터 세요`),
     go: q.caseId ? `<a class="btn go" href="${root}${q.caseId}/">내 마지막 날 세어 보기</a>` : `<a class="btn go" href="${root}">오늘 밤 끝나는 기한 보기</a>`,
     body: `<section class="block"><h2>이번 주 AI가 한 말</h2><div>${v.answerBlock({ ...q, ask: '' })}</div></section>
-<section class="block"><h2>주마다 몇 편이 말했을까요?</h2>${v.weekBars(q)}</section>
+<section class="block"><h2>주마다 몇 편이 말했을까요?</h2>${v.weekBars(q)}</section>${q.all ? `\n<section class="block"><h2>날짜를 물어봤을까요?</h2><p class="lead">답 ${all.total}편 중 ${v.askedLine(all)}</p><p class="src"><a href="${v.genrank(q.slug)}">GenRank.com 답에서 확인하기</a> · ${v.spanLabel}</p></section>` : ''}
 <section class="block"><h2>법에 적힌 기한</h2><p class="lead">${q.from}부터 <b>${q.period}</b>이에요. 첫날은 빼고 세요.</p><p class="src"><a href="${q.lawUrl}">${q.law}</a> · 국가법령정보센터 원문</p></section>
 <section class="block"><h2>다른 질문</h2><ul class="others">${counted.filter((c) => c.slug !== q.slug).map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span>${c.period}</span></li>`).join('')}</ul></section>`,
   });
@@ -48,6 +48,7 @@ export function aiPage(ai, { v, site, og, counted, ais, span }) {
     sheet: bigSheet(['2년 이상인 기한', `${span.weeks}주`], String(long.said), `${long.total}편 중`, `기한을 말한 ${ai.model} 답이에요`),
     go: `<a class="btn go" href="${root}">오늘 밤 끝나는 기한 보기</a>`,
     body: `<section class="block"><h2>${ai.model} 답에서 자주 빠진 기한</h2><p class="lead">${v.spanLabel} 답이에요. 위에 있을수록 자주 빠졌어요.</p><ul class="count by-ai">${rows.map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span class="period">${c.period}</span><span class="tallied"><a href="${v.genrank(c.slug)}" aria-label="${c.name} 답을 GenRank.com에서 보기">${c.by.total}편 중 ${c.by.said}편</a></span></li>`).join('')}</ul><p class="src">오른쪽 숫자를 누르면 GenRank.com 답이 열려요.</p></section>
+<section class="block"><h2>날짜를 물어봤을까요?</h2><p class="lead">2년 이상 남은 변호사 질문의 답 ${ai.law.total}편 중 ${v.askedLine(ai.law)}</p></section>
 <section class="block"><h2>다른 AI</h2><ul class="others">${ais.filter((a) => a.id !== ai.id).map((a) => `<li><a href="${root}ai/${a.id}/">${a.model}</a><span>${a.long.total}편 중 ${a.long.said}편</span></li>`).join('')}</ul></section>`,
   });
 }

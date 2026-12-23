@@ -26,8 +26,9 @@ const row = (width, height, items) => `<div style="display:grid;grid-template-co
 const sheetOf = async (file, width, height, items) => { const page = await b.newPage({ viewport: { width: items.length > 4 ? width * 3 + 60 : width * 4 + 80, height: (height + 52) * (items.length > 4 ? 2 : 1) + (items.length > 4 ? 30 : 10) } }); await page.setContent(row(width, height, items)); await page.screenshot({ path: `docs/${file}.png` }); };
 const phone = async (path, prepare = async () => {}) => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage(); await p.goto(URL_HOME + path); await p.evaluate(() => document.fonts.ready); await prepare(p); return p; };
 const mine = async (p) => { await p.click('#find'); await p.waitForTimeout(900); };
+const album = async (p) => { await p.evaluate(() => document.querySelector('#album').scrollIntoView()); await p.waitForTimeout(200); };
 const first = await phone(''); await first.screenshot({ path: 'docs/first.png' });
-const views = await Promise.all([['첫 화면', ''], ['내 마지막 날', '', mine], ['질문 쪽', 'q/legal-personal-injury-best-traffic-accident/'], ['AI 쪽', 'ai/claude/']].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
+const views = await Promise.all([['첫 화면', ''], ['사진첩 벽 (예시 그림)', '', album], ['내 마지막 날', '', mine], ['질문 쪽', 'q/legal-personal-injury-best-traffic-accident/']].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
 await sheetOf('phone', 390, 844, views);
 await sheetOf('states', 390, 270, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));
 await b.close();

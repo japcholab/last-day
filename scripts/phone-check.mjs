@@ -17,10 +17,14 @@ function measure() {
   const low = texts.map((e) => ({ r: ratio(e), t: e.textContent.trim().slice(0, 14) })).sort((a, b) => a.r - b.r)[0];
   return { over: document.documentElement.scrollWidth - innerWidth, font: Math.min(...texts.map((e) => parseFloat(getComputedStyle(e).fontSize))), tap: small[0], contrast: low, first: [...document.querySelectorAll('.sheet-day, .tonight, .ends li, .go, .left')].filter((e) => e.getBoundingClientRect().bottom <= innerHeight).length };
 }
-const b = await chromium.launch(); const rows = [];
+/** 첫 화면에 위에서부터 무엇이 어떤 크기로 놓이는지. 그림을 열지 않아도 배치를 알 수 있게 글로 남긴다. */
+const PARTS = [['제목', 'h1'], ['한 줄 설명', '.one'], ['일력을 묶은 검은 띠', '.bind'], ['오늘 날짜', '.day .sheet-day'], ['요일', '.day-side b'], ['오늘 밤 12시에 끝나요', '.tonight span'], ['남은 시간', '#clock'], ['끝나는 일 첫 줄', '.ends li'], ['AI 여섯 칸', '.ends .six'], ['남은 장의 두께', '#stack'], ['사진첩 버튼', '#album-open']];
+const layout = (parts) => parts.map(([name, sel]) => { const e = document.querySelector(sel); const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { name, top: Math.round(r.top), left: Math.round(r.left), width: Math.round(r.width), height: Math.round(r.height), font: c.fontFamily.split(',')[0].replaceAll('"', ''), size: Math.round(parseFloat(c.fontSize)), weight: c.fontWeight, text: e.innerText.trim().length > 0 }; });
+const b = await chromium.launch(); const rows = []; let parts = [];
 await Promise.all(PAGES.map(async ([name, path]) => {
   for (const [width, height] of SIZES) {
     const c = await b.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }); const p = await c.newPage(); await p.goto(`http://localhost:4173/${path}`, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    if (!path && width === 390) parts = await p.evaluate(layout, PARTS);
     rows.push({ name, path, width, height, ...(await p.evaluate(measure)) }); await c.close();
   }
 }));
@@ -31,10 +35,20 @@ writeFileSync('docs/phone.md', `# 휴대폰에서 잰 값
 
 \`scripts/phone-check.mjs\`가 쪽 ${PAGES.length}가지를 휴대폰 폭 ${SIZES.length}가지로 열어 잰 값입니다. 접어 둔 표도 모두 펼치고 쟀습니다. 문장 속 링크는 WCAG 2.5.8의 예외라 누르는 자리에서 뺐습니다. 기준은 옆으로 넘침 0px, 글자 ${LIMIT.font}px 이상, 누르는 자리 높이 ${LIMIT.tap}px 이상, 글자 대비 ${LIMIT.contrast}:1 이상입니다. ${rows.length}칸 중 **${rows.length - bad.length}칸이 통과**했습니다.
 
-![왼쪽부터 첫 화면, 내 마지막 날, 질문 쪽, AI 쪽](phone.png)
+![왼쪽부터 첫 화면, 사진첩 벽, 내 마지막 날, 질문 쪽](phone.png)
+
+## 첫 화면의 배치 (390×844)
+
+노란 벽(#e9b52e)에 흰 종이 일력(#fdfdfb) 한 장이 걸려 있습니다. 가장 큰 것은 오늘 날짜이고, 빨강(#c4161c)은 오늘 밤 끝난다는 말과 남은 시간에만 씁니다. 사진첩 버튼까지 스크롤 없이 한 화면에 들어옵니다.
+
+| 위에서부터 | 시작 높이 | 크기(가로×세로) | 글꼴 | 글자 크기 |
+|---|---|---|---|---|
+${parts.map((x) => `| ${x.name} | ${x.top}px | ${x.width}×${x.height}px | ${x.text ? `${x.font} ${x.weight}` : '-'} | ${x.text ? `${x.size}px` : '-'} |`).join('\n')}
+
+## 여섯 폭에서 잰 값
 
 | 쪽 | 화면 | 옆으로 넘침 | 가장 작은 글자 | 가장 낮은 누르는 자리 | 가장 낮은 대비 |
 |---|---|---|---|---|---|
 ${rows.map((r) => `| ${r.name} | ${r.width}×${r.height} | ${Math.max(0, r.over)}px | ${r.font}px | ${r.tap.h}px | ${r.contrast.r.toFixed(1)}:1 |`).join('\n')}
 `);
-console.log(`${rows.length}칸 중 ${rows.length - bad.length}칸 통과`); for (const r of bad.slice(0, 12)) console.log(r.name, r.width, JSON.stringify({ over: r.over, font: r.font, tap: r.tap, contrast: r.contrast })); if (bad.length) process.exitCode = 1;
+console.log(parts.map((x) => `${x.name} ${x.top}~${x.top + x.height}`).join(', ')); console.log(`${rows.length}칸 중 ${rows.length - bad.length}칸 통과`); for (const r of bad.slice(0, 12)) console.log(r.name, r.width, JSON.stringify({ over: r.over, font: r.font, tap: r.tap, contrast: r.contrast })); if (bad.length) process.exitCode = 1;
