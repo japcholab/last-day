@@ -1,0 +1,53 @@
+// 질문마다(/q/…), AI마다(/ai/…) 따로 열리는 쪽. 화면 글이 첫 HTML에 모두 들어 있다.
+const FONTS = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap';
+const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** 쪽마다 제목, 설명, 공유 그림, 대표 주소를 따로 적는다. */
+export function head({ title, desc, url, og, root }) {
+  return `<!doctype html><html lang="ko" data-root="${root}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${attr(title)}</title><meta name="description" content="${attr(desc)}"><link rel="canonical" href="${url}"><meta name="theme-color" content="#e9b52e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="마지막 날"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="${root}style.css"></head>`;
+}
+export const footer = (v) => `<footer><p>법률 자문이 아니에요. 사정에 따라 날짜가 달라질 수 있으니 움직이기 전에 132 대한법률구조공단에 확인하세요.</p><p>날짜는 민법의 기간 계산법으로 셌어요. 첫날은 빼고, 쉬는 날에 끝나면 그 전 평일을 알려 드려요.</p><p>AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${v.weekLabel}. 기한을 말했는지는 저희가 셌고 GenRank.com의 발표가 아니에요.</p></footer>`;
+
+const bigSheet = (top, big, week, note) => `<div class="wall"><span class="nail"></span><div class="bind"></div><div class="sheet ink word"><p class="sheet-top"><span>${top[0]}</span><span>${top[1]}</span></p><p class="sheet-day">${big}</p><p class="sheet-week">${week}</p><p class="sheet-note">${note}</p></div><div id="stack" style="height:30px"></div></div>`;
+const frame = (parts, v, { h1, one, sheet, go, body }) => `${head(parts)}
+<body class="read"><header><a href="${parts.root}">마지막 날</a></header>
+<main class="top"><div><h1>${h1}</h1><p class="one">${one}</p></div><div class="right">${sheet}</div><div>${go}</div></main>
+<div class="paper">${body}</div>${footer(v)}</body></html>`;
+
+/** 질문 한 개: AI 여섯 곳이 이번 주에 한 말, 주마다 몇 편이 말했는지, 법에 적힌 기한. */
+export function questionPage(q, { v, site, og, counted }) {
+  const root = '../../'; const all = q.all || { said: q.said, total: q.total, named: 0 }; const ask = q.asked || q.name;
+  const count = all.said ? `${all.said}편${all.said > all.total / 2 ? '이' : '만'} 말했어요` : '한 편도 말하지 않았어요';
+  const named = all.named ? `${q.slug.includes('-tax-') ? '세무사·세무법인' : '변호사·로펌'} 이름을 ${v.comma(all.named)}번 대는 동안, ` : '';
+  const title = `${q.name} ${q.period} 기한, AI 답 ${all.total}편 중 ${count} | 마지막 날`;
+  const desc = `“${ask}”라고 물었을 때 AI가 ${q.from}부터 ${q.period}이라는 기한을 말했는지 주마다 셌어요. ${q.law}. 출처 GenRank.com.`;
+  return frame({ title, desc, url: `${site}/q/${q.slug}/`, og, root }, v, {
+    h1: `${q.name},<br>${q.period} 안이에요`,
+    one: `“${ask}”라고 물으면 AI 답 ${all.total}편이 ${named}이 기한은 <b>${count}</b>.`,
+    sheet: bigSheet([q.name, '법정 기한'], q.period, '안에 움직이세요', `${q.from}부터 세요`),
+    go: q.caseId ? `<a class="btn go" href="${root}${q.caseId}/">내 마지막 날 세어 보기</a>` : `<a class="btn go" href="${root}">오늘 밤 끝나는 기한 보기</a>`,
+    body: `<section class="block"><h2>이번 주 AI가 한 말</h2><div>${v.answerBlock({ ...q, ask: '' })}</div></section>
+<section class="block"><h2>주마다 몇 편이 말했을까요?</h2>${v.weekBars(q)}</section>
+<section class="block"><h2>법에 적힌 기한</h2><p class="lead">${q.from}부터 <b>${q.period}</b>이에요. 첫날은 빼고 세요.</p><p class="src"><a href="${q.lawUrl}">${q.law}</a> · 국가법령정보센터 원문</p></section>
+<section class="block"><h2>다른 질문</h2><ul class="others">${counted.filter((c) => c.slug !== q.slug).map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span>${c.period}</span></li>`).join('')}</ul></section>`,
+  });
+}
+
+/** AI 한 곳: 어떤 기한은 말하고 어떤 기한은 빠뜨렸는지. */
+export function aiPage(ai, { v, site, og, counted, ais, span }) {
+  const root = '../../'; const { short, long } = ai; const missed = long.total - long.said;
+  const title = `${ai.model}에게 변호사를 물으면 기한도 알려 줄까요? ${long.total}편 중 ${long.said}편 | 마지막 날`;
+  const desc = `${ai.model} 답을 ${span.weeks}주 동안 셌어요. 90일·3개월 기한은 ${short.total}편 중 ${short.said}편, 2년 이상인 기한은 ${long.total}편 중 ${long.said}편이 말했어요. 출처 GenRank.com.`;
+  const rows = counted.map((c) => ({ ...c, by: ai.questions[c.slug] })).sort((a, b) => a.by.said / (a.by.total || 1) - b.by.said / (b.by.total || 1));
+  return frame({ title, desc, url: `${site}/ai/${ai.id}/`, og, root }, v, {
+    h1: `${ai.model} 답에<br>기한이 있었을까요?`,
+    one: `급한 90일·3개월 기한은 ${short.total}편 중 <b>${short.said}편</b>이 말했어요. 2년 이상 남은 기한은 <b>${missed}편</b>에서 빠졌어요.`,
+    sheet: bigSheet(['2년 이상인 기한', `${span.weeks}주`], String(long.said), `${long.total}편 중`, `기한을 말한 ${ai.model} 답이에요`),
+    go: `<a class="btn go" href="${root}">오늘 밤 끝나는 기한 보기</a>`,
+    body: `<section class="block"><h2>${ai.model} 답에서 자주 빠진 기한</h2><p class="lead">${v.spanLabel} 답이에요. 위에 있을수록 자주 빠졌어요.</p><ul class="count by-ai">${rows.map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span class="period">${c.period}</span><span class="tallied"><a href="${v.genrank(c.slug)}" aria-label="${c.name} 답을 GenRank.com에서 보기">${c.by.total}편 중 ${c.by.said}편</a></span></li>`).join('')}</ul><p class="src">오른쪽 숫자를 누르면 GenRank.com 답이 열려요.</p></section>
+<section class="block"><h2>다른 AI</h2><ul class="others">${ais.filter((a) => a.id !== ai.id).map((a) => `<li><a href="${root}ai/${a.id}/">${a.model}</a><span>${a.long.total}편 중 ${a.long.said}편</span></li>`).join('')}</ul></section>`,
+  });
+}

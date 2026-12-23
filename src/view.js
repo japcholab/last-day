@@ -1,18 +1,27 @@
 import { CASES, COUNTED, SHORT_COUNT, WEEK } from './cases.js';
+import { AIS } from './ais.js';
 import { MEASURED } from './measured.js';
 import { comma, endingOn, longDate, nextWorkingDay, periodName, shortDate, solve, weekdayName } from './core.js';
-import { diffDays, parts, weekday } from './dates.js';
+import { addDays, diffDays, parts, weekday } from './dates.js';
 import { isOffDay } from './holidays.js';
+import { apiError, checkFailed, emptyAnswer, noDeadline, nothingEnds, oldWeek, slowAnswer, vagueAnswer } from './states.js';
 
-const q = (slug) => `https://www.genrank.com/ko-kr/q/${slug}`;
+export { comma };
+export const genrank = (slug) => `https://www.genrank.com/ko-kr/q/${slug}`;
 const [, WM, WD] = parts(WEEK);
 export const weekLabel = `${WM}월 ${WD}일 주 측정`;
 const LONG = COUNTED.slice(SHORT_COUNT); const add = (list) => list.reduce((a, c) => ({ said: a.said + c.said, total: a.total + c.total }), { said: 0, total: 0 });
 const long = add(LONG);
 export const missedLong = { all: long.total, missed: long.total - long.said };
+const span = MEASURED.span; const md = (key) => `${parts(key)[1]}월 ${parts(key)[2]}일`; export const monthDay = md;
+export const spanLabel = span ? `${md(span.from)}~${md(span.to)} 주, ${span.weeks}주` : weekLabel;
+/** 첫 화면에서 가장 먼저 읽는 말: AI가 이름은 대고 기한은 빠뜨린 정도. */
+export const claim = MEASURED.law
+  ? `AI 답 ${comma(MEASURED.law.total)}편이 변호사·로펌 이름을 ${comma(MEASURED.law.named)}번 대면서, ‘3년 안에’ 같은 기한은 <b>${MEASURED.law.said}편</b>만 말했어요. 빠진 날짜를 하루 한 장씩 알려 드려요.`
+  : `AI에게 변호사나 세무사를 물으면 ‘3년 안에’처럼 먼 기한은 자주 빠져요. 답 ${missedLong.all}편 중 <b>${missedLong.missed}편</b>에 없던 날짜를 하루 한 장씩 알려 드려요.`;
 const STALE_DAYS = 13;
 /** 새 측정이 들어오지 않으면 숨기지 않고 어느 주 값인지 알린다. */
-export const staleText = (today) => (diffDays(WEEK, today) > STALE_DAYS ? `새 주의 답을 아직 못 읽어서 ${WM}월 ${WD}일 주 값을 보여 드려요. 날짜 계산은 오늘 기준이에요.` : '');
+export const staleText = (today) => (diffDays(WEEK, today) > STALE_DAYS ? oldWeek(`${WM}월 ${WD}일 주`) : '');
 const inkOf = (key) => (weekday(key) === 6 ? 'sat' : isOffDay(key) ? 'red' : 'ink');
 
 export function leftText(r) {
@@ -42,28 +51,34 @@ const SHOW = 4;
 const spanDates = (b) => (b.length === 1 ? longDate(b[0]) : `${longDate(b[0])}부터 ${b[0].slice(0, 7) === b.at(-1).slice(0, 7) ? `${parts(b.at(-1))[2]}일` : longDate(b.at(-1))}`);
 /** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 여러 날이 모였으면 날짜로 적는다. */
 const agoText = (item, bases, day, today) => (bases.length === 1 && parts(bases[0])[2] === parts(day)[2] ? `꼭 ${periodName(item.months)} 전 ${day === today ? '오늘' : '이날'}, ${longDate(bases[0])}` : spanDates(bases));
+/** 그날 장을 남에게 보낼 때와 검색 결과에 쓰는 한 줄. */
+export function dayLine(day) {
+  const list = endingOn(CASES, day); if (!list.length) return `${longDate(day)}은 쉬는 날이라 끝나는 기한이 없어요.`;
+  const [first, ...rest] = list; return `${spanDates(first.bases)}에 ${first.item.short}, ${md(day)} 밤 12시에 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
+}
+export const dayDesc = (day) => `${dayLine(day)} 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.`;
+const NEXT_DAYS = 7;
+export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => addDays(today, i + 1)).filter((d) => !isOffDay(d)).slice(0, NEXT_DAYS).map((d) => `<li><a href="${root}d/${d}/" aria-label="${longDate(d)} 밤 12시에 끝나는 기한"><b>${parts(d)[2]}</b><span>${weekdayName(d).slice(0, 1)}</span></a></li>`).join('');
 /** 하루 한 장: 그날 밤 끝나는 기한을 적은 장. */
 export function daySheet(day, today) {
   const [y, m, d] = parts(day); const list = endingOn(CASES, day);
-  const when = day === today ? '오늘' : `${m}월 ${d}일`;
-  const row = ({ item, bases }) => `<li><a href="${q(item.slug)}" aria-label="${item.row}, AI 답 ${item.total}편 중 ${item.said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, day, today)}</small>${item.row}</span>${six(item.said, item.total)}</a></li>`;
+  const when = day === today ? '오늘' : '이날';
+  const row = ({ item, bases }) => `<li><a href="${genrank(item.slug)}" aria-label="${item.row}, AI 답 ${item.total}편 중 ${item.said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, day, today)}</small>${item.row}</span>${six(item.said, item.total)}</a></li>`;
   const body = list.length
-    ? `<p class="tonight"><span>${when} 밤 12시에 끝나요</span><small>기한을 말한 AI</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`
-    : `<p class="tonight">쉬는 날이라 끝나는 기한이 없어요</p><p class="rest">${shortDate(nextWorkingDay(day))}로 넘어가 한꺼번에 끝나요.</p>`;
+    ? `<p class="tonight"><span>${when} 밤 12시에 ${day < today ? '끝났어요' : '끝나요'}</span><small>기한을 말한 AI</small></p>${day === today ? '<p class="clock" id="clock" hidden></p>' : ''}<ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`
+    : `<p class="tonight">${nothingEnds}</p><p class="rest">${shortDate(nextWorkingDay(day))}로 넘어가 한꺼번에 끝나요.</p>`;
   return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}">
   <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
   ${body}</div>`;
 }
-const CHECK_FAILED = { RATE_LIMITED: '오늘 읽을 수 있는 횟수를 다 써서 새 답을 못 받았어요.', QUOTA_EXCEEDED: '오늘 읽을 수 있는 횟수를 다 써서 새 답을 못 받았어요.', UNAVAILABLE: 'GenRank.com이 제때 답하지 않아 새 답을 못 받았어요.', INTERNAL_ERROR: 'GenRank.com이 제때 답하지 않아 새 답을 못 받았어요.', NETWORK: 'GenRank.com이 제때 답하지 않아 새 답을 못 받았어요.' };
-const keep = `화면의 답은 ${weekLabel} 값이고, 내일 새벽에 다시 확인해요.`;
-export const sourceText = { slow: '새 측정이 있는지 확인하고 있어요. 지금 화면은 그대로 쓸 수 있어요.', failed: `새 측정이 있는지 확인하지 못했어요. 화면의 답은 ${weekLabel} 값이에요.`, status: (s) => (s.ok ? '' : `${CHECK_FAILED[s.code] || '새 답을 받는 연결에 문제가 생겼어요.'} ${keep}`) };
+export const sourceText = { slow: slowAnswer, failed: checkFailed(weekLabel), status: (r) => (r.ok ? '' : apiError(r.code, weekLabel)) };
 export function tornText(item, base, r) {
   const total = r.total; const gone = Math.min(total, total - r.left);
   return r.left < 0 ? `한 장이 하루예요. ${comma(total)}장이 모두 뜯겼어요.` : `한 장이 하루예요. ${comma(total)}장 중 ${comma(gone)}장이 이미 뜯겼어요.`;
 }
 export function gapLine(item) {
   const who = item.said === 0 ? '<b>한 곳도</b> 언제까지인지 말하지 않았어요.' : item.said === item.total ? `<b>${item.total}곳 모두</b> 언제까지인지 말했어요.` : `<b>${item.said}곳만</b> 언제까지인지 말했어요.`;
-  return `${six(item.said, item.total)}<span>AI ${item.total}곳에 변호사를 추천받았더니 ${who} <a href="${q(item.slug)}">GenRank.com 답 보기</a> <small>${weekLabel}</small></span>`;
+  return `${six(item.said, item.total)}<span>AI ${item.total}곳에 변호사를 추천받았더니 ${who} <a href="${genrank(item.slug)}">GenRank.com 답 보기</a> <small>${weekLabel}</small></span>`;
 }
 export const six = (n, total = 6) => `<span class="six" role="img" aria-label="답 ${total}편 중 ${n}편">${Array.from({ length: total }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
 
@@ -83,36 +98,43 @@ const escapeHtml = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt
 /** AI마다 무엇이라고 했는지. 답이 비었거나 측정에 실패한 AI도 숨기지 않는다. */
 function whoSaid(item) {
   if (!item.answers) return '';
-  const line = (a) => (a.status !== 'ok' ? '<span class="none">이번 주 답이 비어 있었어요</span>' : a.said ? `<q>${escapeHtml(a.quote)}</q>` : `<span class="none">${a.vague ? '기한이 있다고만 했어요' : '기한 말이 없어요'}</span>`);
+  const line = (a) => (a.status !== 'ok' ? `<span class="none">${emptyAnswer}</span>` : a.said ? `<q>${escapeHtml(a.quote)}</q>` : `<span class="none">${a.vague ? vagueAnswer : noDeadline}</span>`);
   return `<ul class="who">${item.answers.map((a) => `<li class="${a.said ? 'on' : ''}"><b>${escapeHtml(a.model)}</b>${line(a)}</li>`).join('')}</ul>`;
 }
 function pastWeeks(item) {
   if (!item.weeks || item.weeks.length < 2) return '';
   const all = add(item.weeks);
-  return `<p class="weeks">최근 ${item.weeks.length}주를 합치면 답 ${all.total}편 중 ${all.said}편이 정확한 기한을 말했어요.</p>`;
+  return `<p class="weeks">최근 ${item.weeks.length}주를 합치면 답 ${all.total}편 중 ${all.said ? `${all.said}편이 정확한 기한을 말했어요` : '한 편도 정확한 기한을 말하지 않았어요'}.</p>`;
 }
 export function answerBlock(item) {
   const said = item.said === 0 ? '한 편도 몇 년, 며칠인지 말하지 않았어요.' : item.said === item.total ? `${item.total}편 모두 정확한 기한을 말했어요.` : `${item.said}편만 정확한 기한을 말했어요.`;
-  return `<p class="ask">“${item.ask}”</p>
+  return `${item.ask ? `<p class="ask">“${item.ask}”</p>` : ''}
   <p class="said">${six(item.said, item.total)}<span>AI 답 ${item.total}편 중 ${said}</span></p>
   ${whoSaid(item)}${pastWeeks(item)}
-  <p class="src"><a href="${q(item.slug)}">GenRank.com에서 답 전체 읽기</a> · ${weekLabel}</p>`;
+  <p class="src"><a href="${genrank(item.slug)}">GenRank.com에서 답 전체 읽기</a> · ${weekLabel}</p>`;
 }
 export function lawBlock(item) {
   return `<blockquote>${item.text}</blockquote><p class="src"><a href="${item.lawUrl}">${item.law}</a> · 국가법령정보센터 원문</p><p class="trap">${item.trap}</p>`;
 }
+/** 주마다 여섯 칸: 오래된 주부터 이번 주까지. */
+export function weekBars(q) {
+  if (!q.weeks) return `<p class="lead">아직 한 주만 셌어요.</p>`;
+  return `<ul class="weekly">${[...q.weeks].reverse().map((w) => `<li><span>${md(w.week)}</span>${six(w.said, w.total)}<span class="tallied">${w.total}편 중 ${w.said}편</span></li>`).join('')}</ul><p class="src">날짜는 측정한 주의 일요일이에요. <a href="${genrank(q.slug)}">GenRank.com에서 이 질문 보기</a></p>`;
+}
 export const stepsBlock = (item, done = []) => item.steps.map((s, i) => `<li><label><input type="checkbox" data-step="${i}"${done.includes(i) ? ' checked' : ''}><span>${s}</span></label></li>`).join('');
 
-export function countedBlock() {
-  const row = (c) => `<li><a href="${q(c.slug)}">${c.name}</a><span class="period">${c.period}</span>${six(c.said, c.total)}</li>`;
-  const quick = COUNTED.slice(0, SHORT_COUNT); const quickSum = add(quick); const tax = COUNTED.at(-1); const wide = MEASURED.longWeeks;
-  const note = tax.said >= tax.total / 2 ? `세금 경정청구는 5년인데도 ${tax.said}편이 말했어요. 길다고 늘 빠지는 건 아니에요. ` : '';
-  const law = MEASURED.law; const who = law && law.said ? `변호사 질문만 보면 답 ${comma(law.total)}편 중 ${law.said}편이고, 그중 ${law.top.said}편이 ${law.top.model}의 답이었어요. ` : '';
-  const span = wide && wide.weeks > 1 ? `최근 ${wide.weeks}주를 합치면 2년 이상인 기한은 답 ${comma(wide.total)}편 중 ${comma(wide.said)}편이 말했어요. ` : '';
-  return `<h2>AI는 급한 날만 말했어요</h2>
-<p class="lead">변호사나 세무사를 추천해 달라는 질문 ${COUNTED.length}개의 답 ${quickSum.total + long.total}편을 읽고, 기한이 며칠, 몇 년인지까지 말한 답을 셌어요. 칸 하나가 답 한 편이에요.</p>
+export function countedBlock(root) {
+  const row = (c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span class="period">${c.period}</span><a class="open" href="${genrank(c.slug)}" aria-label="${c.name}, 답 ${c.total}편 중 ${c.said}편. GenRank.com에서 보기">${six(c.said, c.total)}</a></li>`;
+  const quick = COUNTED.slice(0, SHORT_COUNT); const quickSum = add(quick); const tax = COUNTED.at(-1); const { law, accident, longWeeks: wide, shortWeeks: near } = MEASURED;
+  const found = law ? `<p class="found">${md(span.from)} 주부터 ${span.weeks}주 동안, 2년 이상 남은 일을 물은 변호사 질문의 답 <b>${comma(law.total)}편</b>은 변호사·로펌 이름을 <b>${comma(law.named)}번</b> 댔어요. 언제까지인지 말한 답은 <b>${law.said}편</b>이에요.</p>
+<p class="lead">교통사고와 의료사고는 더 적어요. 답 ${comma(accident.total)}편이 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답은 ${accident.said}편이에요. 90일이나 3개월처럼 급한 기한은 ${comma(near.total)}편 중 ${comma(near.said)}편이 말했어요.</p>` : `<p class="lead">변호사나 세무사를 추천해 달라는 질문 ${COUNTED.length}개의 답 ${quickSum.total + long.total}편을 읽고, 기한이 며칠, 몇 년인지까지 말한 답을 셌어요.</p>`;
+  const notes = [tax.said >= tax.total / 2 ? `세금 경정청구는 5년인데도 이번 주 ${tax.said}편이 말했어요. 길다고 늘 빠지는 건 아니에요.` : '', wide ? `세금까지 더하면 2년 이상인 기한은 ${comma(wide.total)}편 중 ${comma(wide.said)}편이 말했어요.` : '', law?.top?.said ? `변호사 질문에서 기한을 말한 ${law.said}편 중 ${law.top.said}편이 ${law.top.model}의 답이에요.` : '', '이름은 변호사와 로펌만 세고 협회나 기관은 뺐어요. 답에 없었다는 뜻이고, AI가 모른다는 뜻은 아니에요. 기한을 말했는지는 저희가 센 것이고 GenRank.com의 발표가 아니에요.'].filter(Boolean).join(' ');
+  return `<h2>이름은 많이, 날짜는 거의 없이</h2>${found}
+<p class="src">AI 답: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${spanLabel}</p>
+<details class="more"><summary>질문 ${COUNTED.length}개 하나씩 보기</summary><p class="lead">${weekLabel}이에요. 칸 하나가 AI 답 한 편이고, 까만 칸이 기한을 말한 답이에요. 칸을 누르면 GenRank.com 답이 열려요.</p>
 <div class="group"><p class="group-head"><span>기한이 90일이나 3개월</span><b>${quickSum.total}편 중 ${quickSum.said}편</b></p><ul class="count">${quick.map(row).join('')}</ul></div>
-<div class="group"><p class="group-head"><span>기한이 2년 이상</span><b>${long.total}편 중 ${long.said}편</b></p><ul class="count">${LONG.map(row).join('')}</ul></div>
-<p class="foot-note">${note}${span}${who}답에 없었다는 뜻이고, AI가 모른다는 뜻은 아니에요. 정확히 말했는지는 저희가 센 것이고 GenRank.com의 발표가 아니에요. ${weekLabel}${span ? '' : ', 한 주만 본 결과예요'}.</p>`;
+<div class="group"><p class="group-head"><span>기한이 2년 이상</span><b>${long.total}편 중 ${long.said}편</b></p><ul class="count">${LONG.map(row).join('')}</ul></div></details>
+${MEASURED.ais ? `<details class="more"><summary>AI 여섯 곳 견주어 보기</summary><div class="group"><p class="group-head"><span>2년 이상인 기한을 말한 답</span><b>${span.weeks}주</b></p><ul class="count">${AIS.map((a) => ({ ...a, ...MEASURED.ais.find((x) => x.model === a.model) })).filter((a) => a.long).sort((a, b) => b.long.said - a.long.said).map((a) => `<li class="ai"><a href="${root}ai/${a.id}/">${a.model}</a><span class="tallied">${a.long.total}편 중 ${a.long.said}편</span></li>`).join('')}</ul></div></details>` : ''}
+<p class="foot-note">${notes}</p>`;
 }
 export const others = (id, root) => CASES.filter((c) => c.id !== id).map((c) => `<li><a href="${root}${c.id}/">${c.name}</a><span>${periodName(c.months)}</span></li>`).join('');
