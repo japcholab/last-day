@@ -188,7 +188,7 @@ textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14
 .eight td{border-top:7px solid var(--ink);background:#f3f1e9;font:400 23px/44px "Abril Fatface",serif}
 .eight td.all{background:var(--ink);color:#fff}
 /* 질문마다, AI마다 여는 쪽 */
-.word .sheet-day{font-size:min(38vw,170px);line-height:1.05;letter-spacing:-.07em;font-family:"Abril Fatface","Noto Serif KR",serif;font-weight:900;white-space:nowrap}
+.word .sheet-day{font-size:min(38vw,170px,calc((min(100vw,448px) - 92px)/var(--ems)));line-height:1.05;letter-spacing:-.07em;font-family:"Abril Fatface","Noto Serif KR",serif;font-weight:900;white-space:nowrap}
 .word .sheet-week{letter-spacing:0;text-indent:0}
 .go{display:flex;align-items:center;justify-content:center;margin-top:22px;text-decoration:none}
 .found{margin-top:12px;font:600 19px/1.7 "Noto Serif KR",serif;letter-spacing:-.03em}
