@@ -4,14 +4,14 @@
 
 **써 보기: https://japcholab.github.io/last-day/** · [58초 시연 영상](https://www.youtube.com/watch?v=INzq2Jy4zts)
 
-![왼쪽부터 휴대폰 첫 화면, 사진첩 벽, 내 마지막 날, 전화할 말](docs/phone.png)
+![왼쪽부터 휴대폰 첫 화면, 사진첩 벽, 추천받은 이름으로 찾기, 내 마지막 날, 전화할 말](docs/phone.png)
 
 > **네이버 AI탭은 12월 6일 주부터 변호사를 추천하는 답 11편 모두에서 어느 지역인지 묻습니다. 11월 1일 주에는 한 편도 묻지 않았습니다. 언제 있었던 일인지는 8주 내내 한 편도 묻지 않았습니다.** 법정 기한은 그 일이 있던 날이나 안 날부터 셉니다. 그래서 이 일력은 날짜부터 봅니다.
 
 - **쓰는 사람과 때**: AI에게 변호사를 추천받은 직후의 사람. 누구에게 맡길지는 들었지만 언제까지인지는 못 들었을 때 엽니다.
 - **첫 화면**: 오늘 밤 끝나는 기한과 남은 시간이 넣은 것 없이 바로 보입니다. 예를 들어 꼭 3년 전 오늘 못 받은 월급입니다. 쉬는 날에는 다음 평일 밤에 한꺼번에 끝나는 일을 적습니다. 한 장 뜯으면 다음 날이 나오고, 밤 12시가 지나면 저절로 뜯깁니다.
-- **사진첩에서 끝나는 날 찾기**: 언제였는지 모르면 사진을 여러 장 고르세요. 찍은 날을 읽어 3년 기한이 가까운 순서로 벽에 겁니다. 3MB 사진 300장의 날짜를 노트북 크롬에서 0.5초에 읽었고([잰 값](docs/album.md)), 사진은 기기 밖으로 나가지 않습니다(`src/album.js`).
-- **전화하면 날짜부터**: AI가 댄 이름(GenRank.com)에서 추천받은 곳을 고르면, 내 날짜와 이어 전화해서 읽을 말을 적습니다. "안녕하세요, 법무법인 ○○ 맞지요? 제가 센 마지막 날은 내년 1월 10일 일요일이에요. 1월 8일 금요일까지 맡아 주실 수 있을까요?" 날짜를 고르면 이 말과 할 일이 결과 가까이 올라오고, 달력 알림(90일·30일·7일 전)과 상담용 인쇄로 이어집니다.
+- **사진첩에서 끝나는 날 찾기**: 언제였는지 모르면 사진을 여러 장 고르세요. 찍은 날을 읽어 3년 기한이 가까운 순서로 벽에 겁니다. 일과 날짜는 사진을 눌러 고칩니다. 3MB 사진 300장을 0.5초에 읽었고([잰 값](docs/album.md)), 사진은 기기 밖으로 나가지 않습니다(`src/album.js`).
+- **추천받은 이름으로 찾기**: 여러 일에 이름이 나온 로펌마다 쪽이 있습니다. 같은 로펌이라도 산재 불승인이면 90일, 전세 보증금이면 10년입니다. 일을 누르면 내 날짜와 이어 전화해서 읽을 말을 적습니다. "안녕하세요, 법무법인 ○○ 맞지요? 제가 센 마지막 날은 내년 1월 10일 일요일이에요. 1월 8일 금요일까지 맡아 주실 수 있을까요?" 달력 알림(90·30·7일 전)과 상담용 인쇄로 이어집니다.
 - **다시 오는 때**: 장이 매일 바뀝니다. "내 일에 걸어 두기"를 하면 지난번보다 몇 장 줄었는지 보입니다.
 - **이 일력이 끝나는 날**: AI가 언제 있었던 일인지 먼저 묻기 시작하면 이 일력은 필요 없어집니다. 그날이 왔는지 매주 GenRank.com의 새 답으로 셉니다.
 
@@ -22,13 +22,13 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve   # http://localhost:4173
-npm test                         # 137개
+npm test                         # 152개
 npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 ```
 
 ## 찾은 것: '어디'는 228편, '언제'는 19편
 
-법정 기한이 2년 이상인 변호사 질문 11개에 AI 6곳이 8주 동안(2026년 11월 1일~12월 20일 주) 한 답 526편을 셌습니다. 새 주의 답을 받으면 화면의 수는 바뀝니다.
+법정 기한이 2년 이상인 변호사 질문 11개에 AI 6곳이 8주 동안(2026년 11월 1일~12월 20일 주) 한 답 526편을 셌습니다.
 
 | 526편 가운데 | 답의 수 |
 |---|---|
@@ -55,12 +55,12 @@ npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 |---|---|
 | 첫 장에 적는 일의 순서와 "48편 중 1편" | `response_text`에서 기한을 말한 답 |
 | 어디 228편, 언제 19편, AI가 한 말 그대로 | `response_text`에서 되물은 말 |
-| 전화할 곳 고르기, "변호사와 로펌 19곳의 이름을 댔어요" | `entities` |
+| 로펌 이름마다 여는 쪽, 전화할 곳 고르기 | `entities` |
 | GenRank.com과 이 일력을 출처로 적은 답 | `citations` |
 
 - **첫 장의 순서와 숫자를 API 답으로 정합니다.** 오늘 밤 끝나는 일마다 기한을 말한 답의 수를 적고, AI가 자주 빠뜨린 일부터 놓습니다(`src/view.js`의 `endings`, `daySheet`).
-- **API 답이 바뀌면 화면이 바뀝니다.** `tests/from-answers.test.js`가 월급 질문의 답을 모두 '기한을 말함'으로 바꿔 쪽을 다시 만들고, 월급이 첫 장의 맨 뒤로 가며 수와 인용이 따라 바뀌는지 봅니다. 코드에는 법 조문의 기한 길이만 있습니다.
-- **링크**: 수 옆이나 바로 아래에서 그 GenRank.com 질문이 열립니다. 첫 쪽에 질문 링크만 52개이고, 228·19·55편 아래에는 센 질문 11개가 모두 있습니다. 질문 쪽마다 AI가 댄 이름은 브랜드 쪽으로, 분야는 카테고리 쪽으로 잇습니다. 첫 장의 한 줄은 이렇습니다.
+- **API 답이 바뀌면 화면이 바뀝니다.** `tests/from-answers.test.js`가 월급 질문의 답을 모두 '기한을 말함'으로 바꾸고, 월급이 첫 장의 맨 뒤로 가며 수와 인용이 따라 바뀌는지 봅니다. 코드에는 법 조문의 기한 길이만 있습니다.
+- **링크**: 수나 이름의 옆이나 바로 아래에서 그 GenRank.com 쪽이 열립니다. 첫 쪽에 질문 링크 52개, 로펌(브랜드) 링크 34개가 있고, 228·19·55편 아래에는 센 질문 11개가 모두 있습니다. 첫 장의 한 줄은 이렇습니다.
 
 ```html
 <li><a href="https://www.genrank.com/ko-kr/q/lawyers-car-accident-compensation-claims-ko">일어난 교통사고의 배상 <span>48편 중 <b>2편</b></span></a></li>
@@ -88,24 +88,26 @@ main{max-width:480px;padding:0 24px}
 @media (min-width:900px){.top{grid-template-columns:1fr 400px}.block{grid-template-columns:300px 1fr}}
 ```
 
-폭 320~430px 여섯 가지에서 화면 6가지를 쟀습니다. 36칸 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상, 머리글과 제목의 왼쪽 끝 차이 0px입니다. 요소마다 잰 값은 [docs/phone.md](docs/phone.md)에 있습니다. 넓은 화면에서는 구역마다 제목을 왼쪽에 세우고 내용을 오른쪽에 둡니다.
+폭 320~430px 여섯 가지에서 화면 9가지를 쟀습니다. 54칸 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상, 머리글과 제목의 왼쪽 끝 차이 0px입니다. 잰 값은 [docs/phone.md](docs/phone.md)에 있습니다.
 
 ## 따로 열리는 주소
 
-`scripts/build.mjs`가 완성된 HTML로 만들고, 쪽마다 그 내용에 맞는 제목, 설명(meta description), 공유 그림(og:image)을 답니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 70개가 넘게 있고 날짜 쪽이 매일 늘어납니다(`tests/pages.test.js`가 확인).
+`scripts/build.mjs`가 완성된 HTML로 만들고, 쪽마다 그 내용에 맞는 제목, 설명(meta description), 공유 그림(og:image)을 답니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 100개가 넘게 있고 날짜 쪽이 매일 늘어납니다(`tests/pages.test.js`가 확인).
 
 | 주소 | 제목의 예 |
 |---|---|
 | [/q/{질문}/](https://japcholab.github.io/last-day/q/legal-personal-injury-best-traffic-accident/) 16개 | 교통사고 로펌 3년 기한, AI 답 48편 중 한 편도 말하지 않았어요 |
+| [/firm/{로펌}/](https://japcholab.github.io/last-day/firm/법무법인-대륜/) 34개(브랜드) | 법무법인 대륜에 전화하기 전에 볼 마지막 날 11가지 |
+| [/c/{분야}/](https://japcholab.github.io/last-day/c/labor/) 4개(카테고리) | 노동 사건의 마지막 날 4가지, 90일부터 3년까지 |
 | [/ai/{AI}/](https://japcholab.github.io/last-day/ai/claude/) 6개 | Claude에게 변호사를 물으면 기한도 알려 줄까요? 88편 중 22편 |
 | [/{일}/](https://japcholab.github.io/last-day/wage/) 9개 | 못 받은 월급, 마지막 날은 언제일까요? |
 | [/d/{날짜}/](https://japcholab.github.io/last-day/d/2026-12-28/) 날짜마다 | 2026년 12월 28일 밤 12시에 끝나는 법정 기한 |
 
-AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 두고, 매일 바뀐 쪽을 네이버와 Bing에 알립니다(`scripts/notify.mjs`). 12월 22일에 공개했으니 12월 27일 주부터, 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
+AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 두고, 매일 바뀐 쪽을 네이버와 Bing에 알립니다(`scripts/notify.mjs`). 12월 27일 주부터는 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
 
 ## 빈 결과, 느린 응답, 오류
 
-키를 숨기려고 브라우저는 API를 부르지 않습니다. 새벽 작업이 API의 성공이나 오류를 배포본의 [data/status.json](https://japcholab.github.io/last-day/data/status.json)에 남기면 화면이 읽어 이유를 적습니다.
+키를 숨기려고 브라우저는 API를 부르지 않습니다. 새벽 작업이 API의 성공이나 오류를 배포본의 `data/status.json`에 남기면 화면이 읽어 이유를 적습니다.
 
 | 때 | 화면에 적는 말 |
 |---|---|
