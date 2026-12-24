@@ -53,7 +53,7 @@ function page(item, { day = null } = {}) {
   const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
   const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
   const parts = {
-    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 계약서. 그날 찍은 사진에는 날짜가 남아 있어요. 못 받은 월급, 교통사고, 권리금처럼 3년인 기한이면 사진마다 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall()}</ul><p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 남은 장수와 마지막 날이에요.</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
+    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 진단서. 그날 찍은 사진에는 날짜가 남아 있어요. 못 받은 월급, 교통사고, 보험금처럼 3년인 기한이면 사진마다 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall()}</ul><p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 찍은 날부터 3년을 셌을 때 남은 장수와 마지막 날이에요.</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
     told: `<section class="block" data-part="told">${v.countedBlock(root)}</section>`,
     until: `<section class="block" id="until" data-part="until">${v.untilAsked()}${v.readingBlock()}</section>`,
     answer: `<section class="block" data-part="answer"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>`,

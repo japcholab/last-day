@@ -122,7 +122,7 @@ $('#photo').addEventListener('change', async (e) => {
   if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else usePhotoDay(p.day, p.from); return; }
   const album = sortAlbum(photos, today); thumbs.forEach((url) => URL.revokeObjectURL(url));
   thumbs = [...album.alive, ...album.past].map((p) => { p.src = URL.createObjectURL(p.file); return p.src; });
-  $('#album-lead').innerHTML = albumSummary(album); $('#album-wall').innerHTML = albumWall(album); $('#album-note').textContent = '3년인 기한으로 셌어요. 사진을 누르고 무슨 일이었는지 고르면 다시 세요.';
+  $('#album-lead').innerHTML = albumSummary(album); $('#album-wall').innerHTML = albumWall(album); $('#album-note').textContent = '찍은 날부터 3년으로 셌어요. 사진을 누르면 무슨 일이었는지와 날짜를 고쳐 다시 셀 수 있어요.';
   $('#album').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 });
 $('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from); });

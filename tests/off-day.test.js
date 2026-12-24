@@ -18,9 +18,9 @@ describe('쉬는 날의 첫 장', () => {
 });
 describe('한 해의 마지막 장', () => {
   const LAST = '2026-12-31'; const plainText = (html) => html.replace(/<[^>]+>/g, '');
-  it('12월에는 3년 전에 생긴 일이 언제 모두 끝나는지 적고, 해가 바뀌면 적지 않는다', () => { expect(plainText(yearEndText(SATURDAY))).toBe('2023년에 생긴 일이면 서두르세요. 3년인 기한은 12월 31일 밤 12시에 모두 끝나요.'); expect(plainText(yearEndText(LAST)).includes('오늘 밤 12시에 모두 끝나요.')).toBe(true); expect([yearEndText('2026-11-30'), yearEndText('2027-01-01')]).toEqual(['', '']); });
+  it('12월에는 3년 전에 생긴 일이 언제 모두 끝나는지 적고, 해가 바뀌면 적지 않는다', () => { expect(plainText(yearEndText(SATURDAY))).toBe('2023년에 생긴 일이면 3년인 기한은 이미 지났거나, 늦어도 12월 31일 밤 12시에 끝나요.'); expect(plainText(yearEndText(LAST)).includes('늦어도 오늘 밤 12시에 끝나요.')).toBe(true); expect([yearEndText('2026-11-30'), yearEndText('2027-01-01')]).toEqual(['', '']); });
   it('12월 31일이 쉬는 날인 해에는 다음 평일을 적는다', () => { expect(isOffDay('2028-12-31')).toBe(true); expect(plainText(yearEndText('2028-12-20')).includes('1월 2일 밤 12시에')).toBe(true); });
-  it('그해 마지막 장에만 마지막이라고 적고, 보내는 글도 그렇게 시작한다', () => { const line = '2023년에 생긴 3년 기한은 이 장이 마지막이에요.'; expect(daySheet(LAST, SATURDAY).includes(line)).toBe(true); expect(daySheet('2026-12-30', SATURDAY).includes('이 장이 마지막')).toBe(false); expect(dayLine(LAST).startsWith('2023년에 생긴 3년짜리 기한은 12월 31일 밤 12시에 모두 끝나요.')).toBe(true); });
+  it('그해 마지막 장에만 마지막이라고 적고, 보내는 글도 그렇게 시작한다', () => { const line = '2023년에 생긴 3년 기한은 이 장이 마지막이에요.'; expect(daySheet(LAST, SATURDAY).includes(line)).toBe(true); expect(daySheet('2026-12-30', SATURDAY).includes('이 장이 마지막')).toBe(false); expect(dayLine(LAST).startsWith('2023년에 생긴 3년짜리 기한은 늦어도 12월 31일 밤 12시에 끝나요.')).toBe(true); });
   it('2023년에 생긴 3년짜리 일은 정말 12월 31일을 넘지 않는다', () => { for (const item of CASES.filter((c) => c.months === 36)) for (const base of ['2023-01-01', '2023-12-28', '2023-12-30', '2023-12-31']) expect([item.id, base, solve(item, base, '2023-12-31').last <= LAST]).toEqual([item.id, base, true]); });
 });
 /** 오늘부터 이만큼 뒤까지 날마다 본다. */

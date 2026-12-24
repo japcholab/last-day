@@ -73,7 +73,7 @@ const yearsEnd = (year) => dueDay(`${year}-12-31`);
 /** 12월에만 적는 한 줄: 3년 전 해에 생긴 일은 그해 마지막 장과 함께 모두 끝난다. */
 export function yearEndText(today) {
   const [y, m] = parts(today); if (m !== DECEMBER) return '';
-  return `<b>${y - LONGEST_YEARS}년</b>에 생긴 일이면 서두르세요. ${LONGEST_YEARS}년인 기한은 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 모두 끝나요.`;
+  return `<b>${y - LONGEST_YEARS}년</b>에 생긴 일이면 ${LONGEST_YEARS}년인 기한은 이미 지났거나, 늦어도 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 끝나요.`; // 봄에 생긴 일도 연말까지 남은 것처럼 읽히지 않게 '늦어도'라고 적는다.
 }
 /** 이 장과 함께 모두 끝나는 해. 없으면 undefined. */
 const closing = (due) => { const [y] = parts(due); const year = [y, y - 1].find((x) => yearsEnd(x) === due); return year && year - LONGEST_YEARS; };
@@ -91,7 +91,7 @@ const daysLeft = (until, today) => (until === today ? '오늘까지예요' : `${
 /** 그날 장을 남에게 보낼 때와 검색 결과에 쓰는 한 줄. */
 export function dayLine(day) {
   const due = dueDay(day); const [first, ...rest] = endings(due); const off = due !== day; const year = closing(day);
-  if (year) return `${year}년에 생긴 ${LONGEST_YEARS}년짜리 기한은 ${md(day)} 밤 12시에 모두 끝나요. ${[first, ...rest].filter((x) => x.item.months === LONGEST_YEARS * 12).slice(0, SHOW).map((x) => x.item.name).join(', ')}도 이날이 마지막이에요.`;
+  if (year) return `${year}년에 생긴 ${LONGEST_YEARS}년짜리 기한은 늦어도 ${md(day)} 밤 12시에 끝나요. ${[first, ...rest].filter((x) => x.item.months === LONGEST_YEARS * 12).slice(0, SHOW).map((x) => x.item.name).join(', ')}도 이날이 마지막이에요.`;
   return `${off ? `${md(day)}은 쉬는 날이에요. ` : ''}${spanDates(first.bases)}에 ${first.item.short}, ${off ? `${shortDate(due)} 밤 12시에 한꺼번에` : `${md(day)} 밤 12시에`} 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
 }
 export const dayDesc = (day) => `${dayLine(day)} 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.`;
