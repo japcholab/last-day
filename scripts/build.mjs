@@ -31,7 +31,7 @@ function measuredData() {
   for (const { pages } of LAWYER_SLUGS.flatMap((s) => now.questions[s].answers.filter((a) => panel.includes(a.model) && a.pages))) for (const kind of Object.keys(citedPages)) citedPages[kind] += pages[kind];
   const citedSlug = LAWYER_SLUGS.find((s) => now.questions[s].answers.some((a) => panel.includes(a.model) && a.genrank)) || null; // 출처에 GenRank.com이 있는 답을 읽을 수 있는 질문
   return { week: now.week, span: { from: weeks.at(-1).week, to: now.week, weeks: weeks.length }, law: { ...sum(LAWYER_SLUGS), weeks: byWeek(panel), top: { model: top.model, said: top.law.said } }, accident: sum(ACCIDENT_SLUGS), heard, here, asking, citedSlug, citedPages, shortWeeks: sum(SHORT_SLUGS), longWeeks: { weeks: weeks.length, ...sum(LONG_SLUGS) }, ais,
-    questions: Object.fromEntries(SLUGS.map((s) => [s, { ...tally(now.questions[s]), firms: now.questions[s].firms, asked: now.questions[s].text, all: sum([s]), answers: now.questions[s].answers, weeks: weeks.map((w) => ({ week: w.week, ...tally(w.questions[s], panel) })) }])) };
+    questions: Object.fromEntries(SLUGS.map((s) => [s, { ...tally(now.questions[s]), firms: now.questions[s].firms, names: now.questions[s].names || [], category: now.questions[s].category, asked: now.questions[s].text, all: sum([s]), answers: now.questions[s].answers, weeks: weeks.map((w) => ({ week: w.week, ...tally(w.questions[s], panel) })) }])) };
 }
 const measured = measuredData(); writeFileSync(`${JS}/measured.js`, `export const MEASURED = ${JSON.stringify(measured)};\n`);
 if (existsSync(join(DATA, 'status.json'))) { mkdirSync(`${OUT}/data`, { recursive: true }); cpSync(join(DATA, 'status.json'), `${OUT}/data/status.json`); }

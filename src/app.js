@@ -6,7 +6,7 @@ import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, clockText, dayLine, daySheet, homeTitle, lawBlock, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
+import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -17,6 +17,7 @@ let today = todayKey();
 let item = CASES.find((c) => c.id === document.body.dataset.case) || CASES[0];
 let base = exampleOf(item, today);
 let isExample = true;
+let firm; // 추천받은 곳. AI가 이번 주에 댄 이름에서 고른다.
 let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine': 내 일의 마지막 날
 let day = document.body.dataset.day || today;
 const isHome = mode === 'day' && !document.body.dataset.day; // 첫 화면. 제목이 오늘에 맞춰 바뀐다.
@@ -49,7 +50,8 @@ function draw(tear) {
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : item.start;
   $('#answer').innerHTML = answerBlock(item);
-  $('#call').innerHTML = callBlock(item, base, r);
+  if (!item.names.includes(firm)) firm = undefined;
+  $('#call').innerHTML = callBlock(item, base, r, firm);
   $('#law').innerHTML = lawBlock(item);
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
   $('#tel').href = `tel:${item.tel[0]}`;
@@ -146,7 +148,11 @@ function toggleKeep() {
 column.addEventListener('click', (e) => { if (e.target.id === 'cal') makeCalendar(); else if (e.target.id === 'keep') toggleKeep(); });
 $('#call').addEventListener('click', async (e) => {
   if (e.target.id !== 'copy-call') return;
-  try { await navigator.clipboard.writeText(callLines(item, base, solve(item, base, today)).join(' ')); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); }
+  try { await navigator.clipboard.writeText(callLines(item, base, solve(item, base, today), firm).join(' ')); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); }
+});
+$('#call').addEventListener('change', (e) => {
+  if (e.target.id !== 'firm') return;
+  firm = item.names.find((n) => n.slug === e.target.value); $('#firm-text').textContent = firm?.name || PICK_FIRM; $('#call-text').innerHTML = callText(item, base, solve(item, base, today), firm);
 });
 $('#steps').addEventListener('change', () => {
   const done = [...document.querySelectorAll('[data-step]:checked')].map((x) => Number(x.dataset.step)); const list = store.read(); const i = list.findIndex((x) => x.id === item.id && x.base === base);

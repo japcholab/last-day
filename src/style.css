@@ -113,7 +113,10 @@ h3{font-size:20px;margin-top:40px}
 .src{margin-top:8px;font-size:14px;color:var(--soft)}
 blockquote{margin-top:14px;font:600 17px/1.75 "Noto Serif KR",serif;letter-spacing:-.02em}
 .trap{margin-top:14px;font-weight:700}
-/* 전화해서 그대로 읽을 말 */
+/* 추천받은 곳을 고르고, 전화해서 그대로 읽을 말 */
+.dial{margin-top:16px;font-size:19px}
+.dial .pick{padding:6px 0 5px}
+.dial+div .script{margin-top:20px}
 .script{padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .script span{display:block}
 .block .acts .go{margin-top:0;min-height:54px}

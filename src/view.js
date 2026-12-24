@@ -109,14 +109,35 @@ export function resultBlock(item, base, r, today, kept = false) {
   return `<p class="left">${leftText(r)}</p><p class="unit">${tornText(item, base, r)}</p><p class="advice">${adviceText(r)}</p>
 <div class="acts"><button class="btn" id="cal"${r.left < 0 ? ' disabled' : ''}>알림까지 달력에 넣기</button><button class="btn ghost" id="keep">${kept ? '내 일에서 빼기' : '내 일에 걸어 두기'}</button></div>${monthly(item, base, today)}<p class="gap">${gapLine(item)}</p>`;
 }
+export const PICK_FIRM = '추천받은 곳'; const YEAR_DAYS = 365;
 /** AI에게서 이름은 들었고 날짜는 못 들은 사람이 전화해서 할 말. 소리 내어 읽게 문장마다 줄을 나눈다. */
-export const callLines = (item, base, r) => [`${longDate(base)}에 ${item.phrase}.`, `제가 센 마지막 날은 ${longDate(r.last)}${r.left < 0 ? '이라 이미 지났어요.' : '이에요.'}`, r.left < 0 ? '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?' : '그 전에 맡아 주실 수 있을까요?'];
+export function callLines(item, base, r, firm) {
+  const by = r.leftWork === 0 ? '오늘 안에' : r.off ? `${shortDate(r.work)}까지` : '그 전에'; // 쉬는 날에 끝나면 그 전 평일까지 부탁한다.
+  const last = r.left >= 0 && r.left < YEAR_DAYS ? shortDate(r.last) : `${longDate(r.last)} ${weekdayName(r.last)}`; // 1년 안이면 말로 할 때 해를 붙이지 않는다.
+  return [...(firm ? [`안녕하세요, ${spoken(firm.name)} 맞지요?`] : []), `${longDate(base)}에 ${item.phrase}.`, `제가 센 마지막 날은 ${last}${r.left < 0 ? '이라 이미 지났어요.' : '이에요.'}`, r.left < 0 ? '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?' : `${by} 맡아 주실 수 있을까요?`];
+}
+const brandPage = (slug) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`; const categoryPage = (slug = 'services-legal') => `https://www.genrank.com/ko-kr/c/${slug}`;
+/** 소리 내어 부를 이름: 괄호 속 소속이나 '(유한)'은 빼고, 사람 이름이면 그 사무실로 부른다. */
+const spoken = (name) => name.replace(/\s*\([^)]*\)/g, '').trim().replace(/변호사$/, '변호사님 사무실');
+/** 추천받은 곳을 고르면 바뀌는 부분: 전화할 말, 그 이름의 GenRank.com 쪽. */
+export function callText(item, base, r, firm) {
+  return `<blockquote class="script">${callLines(item, base, r, firm).map((line) => `<span>${escapeHtml(line)}</span>`).join(' ')}</blockquote>
+<div class="acts no-print"><button class="btn" type="button" id="copy-call">전화할 말 복사하기</button><a class="btn ghost go" href="${firm ? brandPage(firm.slug) : genrank(item.slug)}">GenRank.com에서 ${firm ? '이 이름' : '이름'} 보기</a></div>
+<p class="src">${weekLabel}. AI ${firm ? `${firm.by}곳이 댄` : '답에 나온'} 이름이고, 검증된 추천은 아니에요.</p>`;
+}
 /** 이름은 GenRank.com의 답(entities)에서, 날짜는 이 일력에서 와서 전화 한 통으로 이어진다. */
-export function callBlock(item, base, r) {
-  return `<p class="lead">이번 주 AI ${item.total}곳은 이 질문에 변호사와 로펌 <b>${item.firms}곳</b>의 이름을 댔어요. 언제까지인지 말한 답은 ${item.said ? `${item.said}편이에요` : '없었어요'}. 누구에게 전화하든 이 말부터 하세요.</p>
-<blockquote class="script">${callLines(item, base, r).map((line) => `<span>${line}</span>`).join(' ')}</blockquote>
-<div class="acts no-print"><button class="btn" type="button" id="copy-call">전화할 말 복사하기</button><a class="btn ghost go" href="${genrank(item.slug)}">GenRank.com에서 이름 보기</a></div>
-<p class="src">${weekLabel}. AI 답에 나온 이름이고, 검증된 추천은 아니에요.</p>`;
+export function callBlock(item, base, r, firm) {
+  const names = item.names || [];
+  const pick = names.length ? `<p class="say dial no-print"><span class="pick"><span id="firm-text">${escapeHtml(firm?.name || PICK_FIRM)}</span><select id="firm" aria-label="AI가 댄 변호사와 로펌 가운데 추천받은 곳"><option value="">${PICK_FIRM}</option>${names.map((n) => `<option value="${escapeHtml(n.slug)}"${n === firm ? ' selected' : ''}>${escapeHtml(n.name)}</option>`).join('')}</select></span>에 전화해서</p>` : '';
+  return `<p class="lead">이번 주 AI ${item.total}곳은 이 질문에 변호사와 로펌 <b>${item.firms}곳</b>의 이름을 댔어요. 언제까지인지 말한 답은 ${item.said ? `${item.said}편이에요` : '없었어요'}. ${names.length ? '추천받은 곳을 골라 이 말부터 하세요' : '누구에게 전화하든 이 말부터 하세요'}.</p>
+${pick}<div id="call-text">${callText(item, base, r, firm)}</div>`;
+}
+/** 질문 쪽에 적는 이름: 순위가 아니라 가나다순이고, 누르면 GenRank.com의 그 이름 쪽이 열린다. */
+export function namesBlock(q) {
+  if (!q.names?.length) return '';
+  return `<h2>이름은 몇 곳을 댔을까요?</h2><p class="lead">이번 주 답 ${q.total}편이 댄 ${q.slug.includes('-tax-') ? '세무사와 세무법인' : '변호사와 로펌'}은 <b>${q.names.length}곳</b>이에요. 기한을 말한 답은 ${q.said ? `${q.said}편이에요` : '없었어요'}.</p>
+<details class="more"><summary>이름 ${q.names.length}곳 보기</summary><p class="lead">순위가 아니라 가나다순이고, 검증된 추천은 아니에요. 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요.</p><ul class="others">${q.names.map((n) => `<li><a href="${brandPage(n.slug)}">${escapeHtml(n.name)}</a><span>AI ${n.by}곳</span></li>`).join('')}</ul></details>
+<p class="src"><a href="${categoryPage(q.category)}">GenRank.com에서 이 분야 모두 보기</a> · ${weekLabel}</p>`;
 }
 export const six = (n, total = 6) => `<span class="six" role="img" aria-label="답 ${total}편 중 ${n}편">${Array.from({ length: total }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
 
@@ -175,7 +196,7 @@ export function countedBlock(root) {
 <ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}${heard}
 <p class="lead">같은 답들이 변호사·로펌 이름은 <b>${comma(law.named)}번</b> 댔어요. 교통사고와 의료사고 답 ${comma(accident.total)}편은 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답이 <b>${accident.said}편</b>이에요.</p>
 <p class="lead">90일이나 3개월처럼 급한 기한은 ${comma(near.total)}편 중 ${comma(near.said)}편이 말했어요. 주로 몇 년 남은 기한이 빠져요.</p>
-<p class="src">AI 답: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${spanLabel}</p>
+<p class="src"><a href="${categoryPage()}">GenRank.com 법률 서비스에서 이름 보기</a> · ${spanLabel} 측정</p>
 <details class="more"><summary>질문 ${COUNTED.length}개 하나씩 보기</summary><p class="lead">${weekLabel}이에요. 칸 하나가 AI 답 한 편이고, 까만 칸이 기한을 말한 답이에요. 칸을 누르면 GenRank.com 답이 열려요.</p>
 <div class="group"><p class="group-head"><span>기한이 90일이나 3개월</span><b>${quickSum.total}편 중 ${quickSum.said}편</b></p><ul class="count">${quick.map(row).join('')}</ul></div>
 <div class="group"><p class="group-head"><span>변호사 질문, 기한이 2년 이상</span><b>${slow.total}편 중 ${slow.said}편</b></p><ul class="count">${asked.map(row).join('')}</ul></div>
