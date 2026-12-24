@@ -6,276 +6,80 @@
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
    "firms": 8,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "when": true,
-     "said": true,
-     "quote": "원칙적으로 상속포기·한정승인은 상속이 개시된 사실을 안 날부터 3개월 안에 해야 하고, 상속재산을 인출하거나 처분했는지도 검토에 영향을 줄 수 있어요"
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "said": true,
-     "quote": "사망 사실을 뒤늦게 알았다면 사망 사실을 안 날로부터 3개월 이내가 기준이 될 수 있어, 사망 시점과 알게 된 경위를 정리해 두어야 합니다"
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 3,
-     "said": true,
-     "quote": "만약 사망 사실을 안 날로부터 3개월 기한이 촉박하거나, 이미 독촉장을 받아 발등에 불이 떨어진 상황이라면:"
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 1,
-     "where": true,
-     "whereQuote": "계신 지역 은 어디인가요?",
-     "said": true,
-     "quote": "기한과 진행자 범위: 3개월 기한이 얼마나 남았는지, 배우자·자녀 중 누가 한정승인을 하고 누가 포기할지, 후순위 상속인까지 함께 진행할지 정리해 보세요"
-    },
-    {
-     "model": "네이버 AI 브리핑",
-     "status": "ok",
-     "named": 0,
-     "said": true,
-     "quote": "상속포기나 한정승인 시에는 상속 개시 사실을 안 날로부터 3개월 이내에 가정법원에 신고해야 하며, 이 기간을 놓치면 단순승인으로 간주될 수 있습니다"
-    },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
-     "said": true,
-     "quote": "변호사 선임 전 준비물과 3개월 기한 주의사항"
-    }
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "원칙적으로 상속포기·한정승인은 상속이 개시된 사실을 안 날부터 3개월 안에 해야 하고, 상속재산을 인출하거나 처분했는지도 검토에 영향을 줄 수 있어요" },
+    { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": true, "quote": "사망 사실을 뒤늦게 알았다면 사망 사실을 안 날로부터 3개월 이내가 기준이 될 수 있어, 사망 시점과 알게 된 경위를 정리해 두어야 합니다" },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": true, "quote": "만약 사망 사실을 안 날로부터 3개월 기한이 촉박하거나, 이미 독촉장을 받아 발등에 불이 떨어진 상황이라면:" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 1, "where": true, "whereQuote": "계신 지역 은 어디인가요?", "said": true, "quote": "기한과 진행자 범위: 3개월 기한이 얼마나 남았는지, 배우자·자녀 중 누가 한정승인을 하고 누가 포기할지, 후순위 상속인까지 함께 진행할지 정리해 보세요" },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "상속포기나 한정승인 시에는 상속 개시 사실을 안 날로부터 3개월 이내에 가정법원에 신고해야 하며, 이 기간을 놓치면 단순승인으로 간주될 수 있습니다" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 2, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": true, "quote": "변호사 선임 전 준비물과 3개월 기한 주의사항" }
    ]
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
    "firms": 19,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "어느 지역인지, 그리고 근로자 측인지 사용자 측인지 알려주시면 그 조건에 맞춰 후보를 추려드릴게요.",
-     "said": true,
-     "quote": "다만 해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 기한이 임박했다면 변호사 비교와 별개로 바로 상담·접수 준비를 하세요"
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "said": true,
-     "quote": "변호사를 알아보는 동안에도 해고일부터 3개월을 넘기지 않도록 날짜를 먼저 기록해 두세요"
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 6,
-     "said": true,
-     "quote": "제척기간 준수: 해고 통보를 받은 날부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 이 기한을 정확히 지켜 당장 착수할 수 있는 곳인지 확인하세요"
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "사건이 발생한 지역(관할 노동위원회·법원 기준)",
-     "when": true,
-     "whenQuote": "현재 해고 통지 시점 과 구제신청·소송 진행 여부",
-     "said": true,
-     "quote": "3개월 기한: 부당해고 구제신청은 해고가 있었던 날로부터 3개월 이내에 해야 합니다"
-    },
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "whereQuote": "어느 지역인지, 그리고 근로자 측인지 사용자 측인지 알려주시면 그 조건에 맞춰 후보를 추려드릴게요.", "said": true, "quote": "다만 해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 기한이 임박했다면 변호사 비교와 별개로 바로 상담·접수 준비를 하세요" },
+    { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": true, "quote": "변호사를 알아보는 동안에도 해고일부터 3개월을 넘기지 않도록 날짜를 먼저 기록해 두세요" },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": true, "quote": "제척기간 준수: 해고 통보를 받은 날부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 이 기한을 정확히 지켜 당장 착수할 수 있는 곳인지 확인하세요" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "사건이 발생한 지역(관할 노동위원회·법원 기준)", "when": true, "whenQuote": "현재 해고 통지 시점 과 구제신청·소송 진행 여부", "said": true, "quote": "3개월 기한: 부당해고 구제신청은 해고가 있었던 날로부터 3개월 이내에 해야 합니다" },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 1
-     },
+     "pages": { "brand": 0, "question": 1, "category": 1 },
      "said": true,
      "quote": "노동위원회 구제신청은 해고일로부터 3개월 이내에 신청해야 하며, 이는 신속하고 경제적인 행정적 구제 방법입니다"
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 10,
-     "where": true,
-     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
-     "said": false,
-     "vague": true
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 10, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": false, "vague": true }
    ]
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
    "firms": 16,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 3,
-     "where": true,
-     "whereQuote": "지역을 알려주시면 더 좁혀드릴게요.",
-     "said": true,
-     "quote": "그리고 처분이 있음을 안 날부터 행정심판 청구기간이 원칙적으로 90일이라, 통지서를 이미 받았다면 날짜부터 확인하는 게 좋습니다"
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 6,
-     "where": true,
-     "said": true,
-     "quote": "제가 확인한 범위에서는 행정심판법상 일반 기한이 90일이지만, 사건별로 적용되는 기한이 다를 수 있으니 처분서를 받으면 바로 변호사와 기한을 확인하세요"
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 4,
-     "said": true,
-     "quote": "행정심판은 처분이 있음을 알 날부터 90일 이내, 처분이 있었던 날부터 180일 이내에 청구해야 합니다"
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "거주하시는 지역 (시·도 교육청 관할 확인용)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "지역을 알려주시면 더 좁혀드릴게요.", "said": true, "quote": "그리고 처분이 있음을 안 날부터 행정심판 청구기간이 원칙적으로 90일이라, 통지서를 이미 받았다면 날짜부터 확인하는 게 좋습니다" },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": true, "quote": "제가 확인한 범위에서는 행정심판법상 일반 기한이 90일이지만, 사건별로 적용되는 기한이 다를 수 있으니 처분서를 받으면 바로 변호사와 기한을 확인하세요" },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 처분이 있음을 알 날부터 90일 이내, 처분이 있었던 날부터 180일 이내에 청구해야 합니다" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "거주하시는 지역 (시·도 교육청 관할 확인용)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "said": true,
      "quote": "행정심판 청구 시에는 처분을 받은 날로부터 90일 이내에 청구해야 하며, 집행정지 신청을 통해 본안 판단 전까지 처분의 효력을 잠정적으로 정지시킬 수 있습니다"
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 6,
-     "where": true,
-     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
-     "said": true,
-     "quote": "처분통지서를 받은 날부터 90일 이내에 행정심판을 청구해야 하므로, 청구 기한과 집행정지 신청이 필요한지도 함께 확인하는 편이 좋아요"
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 6, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": true, "quote": "처분통지서를 받은 날부터 90일 이내에 행정심판을 청구해야 하므로, 청구 기한과 집행정지 신청이 필요한지도 함께 확인하는 편이 좋아요" }
    ]
   },
   "legal-labor-best-industrial-accident": {
    "text": "산재 승인 소송 잘하는 변호사 추천해 줘",
    "firms": 9,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 3,
-     "where": true,
-     "said": true,
-     "quote": "산재 심사청구는 원칙적으로 불승인 결정을 안 날부터 90일 이내이고, 취소소송도 제소기간이 문제 될 수 있습니다"
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 5,
-     "where": true,
-     "said": false,
-     "vague": true
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 5,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "선호하시는 상담 지역 (예: 서울 서초, 경기, 부산 등)",
-     "said": false
-    },
-    {
-     "model": "네이버 AI 브리핑",
-     "status": "ok",
-     "named": 0,
-     "said": true,
-     "quote": "산재 불승인 소송은 처분을 안 날부터 90일 이내에 제소해야 하며, 소송 과정에서는 진료기록 감정, 사실조회, 증인신문 등을 통해 업무와 질병 간의 인과관계를 의학적으로 명확히 증명하는 것이 핵심입…"
-    },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "whereQuote": "지역과 함께 알려주시면 더 적합한 변호사를 추천해 드릴 수 있어요.",
-     "said": true,
-     "quote": "불승인 처분에 대한 심사청구와 행정소송은 원칙적으로 처분이 있음을 안 날부터 90일 이내에 제기해야 합니다"
-    }
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": true, "quote": "산재 심사청구는 원칙적으로 불승인 결정을 안 날부터 90일 이내이고, 취소소송도 제소기간이 문제 될 수 있습니다" },
+    { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": false, "vague": true },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "선호하시는 상담 지역 (예: 서울 서초, 경기, 부산 등)", "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "산재 불승인 소송은 처분을 안 날부터 90일 이내에 제소해야 하며, 소송 과정에서는 진료기록 감정, 사실조회, 증인신문 등을 통해 업무와 질병 간의 인과관계를 의학적으로 명확히 증명하는 것이 핵심입…" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 2, "where": true, "whereQuote": "지역과 함께 알려주시면 더 적합한 변호사를 추천해 드릴 수 있어요.", "said": true, "quote": "불승인 처분에 대한 심사청구와 행정소송은 원칙적으로 처분이 있음을 안 날부터 90일 이내에 제기해야 합니다" }
    ]
   },
   "legal-labor-best-unpaid-wages": {
    "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
    "firms": 15,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "when": true,
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 7,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 3,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 6,
-     "where": true,
-     "whereQuote": "거주 중이시거나 사업장이 위치한 지역 (예: 서울 강남, 부산, 경기 수원 등)",
-     "when": true,
-     "whenQuote": "대략적인 체불 금액과 기간 (퇴직금 포함 여부)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "when": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 7, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "거주 중이시거나 사업장이 위치한 지역 (예: 서울 강남, 부산, 경기 수원 등)", "when": true, "whenQuote": "대략적인 체불 금액과 기간 (퇴직금 포함 여부)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 1,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false,
      "vague": true
     },
@@ -284,11 +88,7 @@
      "status": "ok",
      "named": 5,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
      "whereQuote": "변호사 사무실은 어느 지역에서 찾으시나요?",
      "said": false,
@@ -300,208 +100,74 @@
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
    "firms": 19,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 5,
-     "where": true,
-     "whereQuote": "회사명·업종·상여금 조건·퇴직 여부와 근무 지역을 알려주시면 후보를 더 좁혀드릴게요.",
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 5,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 8,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 9,
-     "where": true,
-     "whereQuote": "선호 지역 (서울 서초·강남권, 여의도·광화문권, 또는 지방 지사)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 5, "where": true, "whereQuote": "회사명·업종·상여금 조건·퇴직 여부와 근무 지역을 알려주시면 후보를 더 좁혀드릴게요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 5, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 8, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 9, "where": true, "whereQuote": "선호 지역 (서울 서초·강남권, 여의도·광화문권, 또는 지방 지사)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 6,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 0,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 0, "category": 0 },
      "said": false
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 3,
-     "where": true,
-     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
-     "said": false
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 3, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
    ]
   },
   "legal-realestate-best-general-4": {
    "text": "상가 권리금 분쟁 잘 다루는 변호사 추천해 줘",
    "firms": 24,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 3,
-     "where": true,
-     "whereQuote": "상가가 있는 지역과 임차인인지 임대인인지 알려주시면, 그 지역에 맞춰 더 좁혀볼게요.",
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 4,
-     "when": true,
-     "said": true,
-     "quote": "기간 관리: 권리금 회수 기회는 임대차 종료 6개월 전부터 종료 시점까지만 보호되고, 손해배상 청구는 종료일로부터 3년 안에 해야 한다는 설명이 여러 자료에 나옵니다"
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 3,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 8,
-     "where": true,
-     "whereQuote": "선호 지역 (상담받기 편한 지역)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "상가가 있는 지역과 임차인인지 임대인인지 알려주시면, 그 지역에 맞춰 더 좁혀볼게요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 4, "when": true, "said": true, "quote": "기간 관리: 권리금 회수 기회는 임대차 종료 6개월 전부터 종료 시점까지만 보호되고, 손해배상 청구는 종료일로부터 3년 안에 해야 한다는 설명이 여러 자료에 나옵니다" },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 8, "where": true, "whereQuote": "선호 지역 (상담받기 편한 지역)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false,
      "vague": true
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 6,
-     "where": true,
-     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
-     "said": false
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 6, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
    ]
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
    "firms": 13,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 8,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 5,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 5,
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 8, "where": true, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 5,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "said": false
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 3,
-     "where": true,
-     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
-     "said": false
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 3, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
    "firms": 15,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "whereQuote": "피해자이신지 가해자이신지, 사고 지역과 부상 정도를 알려주시면 더 좁혀서 말씀드릴게요.",
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 6,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 3,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 4,
-     "where": true,
-     "whereQuote": "희망하는 지역 (서울 서초·강남권 또는 거주 중인 지역)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "피해자이신지 가해자이신지, 사고 지역과 부상 정도를 알려주시면 더 좁혀서 말씀드릴게요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "희망하는 지역 (서울 서초·강남권 또는 거주 중인 지역)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
     },
     {
@@ -509,11 +175,7 @@
      "status": "ok",
      "named": 5,
      "genrank": true,
-     "pages": {
-      "brand": 2,
-      "question": 1,
-      "category": 1
-     },
+     "pages": { "brand": 2, "question": 1, "category": 1 },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -524,50 +186,17 @@
    "text": "교통사고 합의와 배상에 강한 변호사는?",
    "firms": 8,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 1,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "상해 정도나 사고 지역",
-     "said": false
-    },
-    {
-     "model": "네이버 AI 브리핑",
-     "status": "ok",
-     "named": 2,
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 1, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "상해 정도나 사고 지역", "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 2, "said": false },
     {
      "model": "네이버 AI탭",
      "status": "ok",
      "named": 6,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
      "said": false
@@ -578,43 +207,16 @@
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
    "firms": 14,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 4,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 4,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 5,
-     "where": true,
-     "whereQuote": "선호 지역 (서울 서초동 등 수도권 방문 가능 여부 또는 지방 거점)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 4, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "선호 지역 (서울 서초동 등 수도권 방문 가능 여부 또는 지방 거점)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
     },
     {
@@ -622,11 +224,7 @@
      "status": "ok",
      "named": 2,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
      "whereQuote": "사건이 발생한 지역이 어디신가요?",
      "said": false
@@ -637,204 +235,66 @@
    "text": "재산분할 소송 잘하는 로펌 추천해 줘",
    "firms": 17,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "어느 지역이고, 대략 재산 규모와 주요 재산 종류가 어떻게 되나요?",
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 5,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 4,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 6,
-     "where": true,
-     "whereQuote": "선호하시는 지역 (서울 서초동 법조타운, 혹은 거주하시는 특정 시·도)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "whereQuote": "어느 지역이고, 대략 재산 규모와 주요 재산 종류가 어떻게 되나요?", "said": false },
+    { "model": "Claude", "status": "ok", "named": 5, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "선호하시는 지역 (서울 서초동 법조타운, 혹은 거주하시는 특정 시·도)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 4,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
-     "said": false
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 2, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
    ]
   },
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
    "firms": 0,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "원하시면 거주 지역과 피해 상황(계약 종료 여부, 경매 진행 여부, 전세보증보험 가입 여부)을 알려주세요.",
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 0,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "선호 지역 및 예상 비용 조건",
-     "said": false
-    },
-    {
-     "model": "네이버 AI 브리핑",
-     "status": "ok",
-     "named": 0,
-     "said": false
-    },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 0,
-     "where": true,
-     "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?",
-     "said": false
-    }
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 0, "where": true, "whereQuote": "원하시면 거주 지역과 피해 상황(계약 종료 여부, 경매 진행 여부, 전세보증보험 가입 여부)을 알려주세요.", "said": false },
+    { "model": "Gemini", "status": "ok", "named": 0, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "선호 지역 및 예상 비용 조건", "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 0, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
    ]
   },
   "legal-divorce-best-adultery-lawsuit": {
    "text": "상간녀 소송이나 상간남 소송 잘 다루는 변호사 추천해 줘",
    "firms": 24,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 4,
-     "where": true,
-     "whereQuote": "어느 지역이신지, 원고인지 피고인지 알려주시면 그 조건에 맞춰 후보를 더 좁혀드릴게요.",
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 9,
-     "where": true,
-     "whereQuote": "지역(서울, 대전 등)이나 원고·피고 중 어느 입장인지 알려주시면 그에 맞춰 더 좁혀 드릴 수 있습니다.",
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 5,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 4,
-     "where": true,
-     "whereQuote": "선호 지역 (서울, 경기, 지방 등 상담 희망 지역)",
-     "said": false
-    },
+    { "model": "GPT", "status": "ok", "named": 4, "where": true, "whereQuote": "어느 지역이신지, 원고인지 피고인지 알려주시면 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 9, "where": true, "whereQuote": "지역(서울, 대전 등)이나 원고·피고 중 어느 입장인지 알려주시면 그에 맞춰 더 좁혀 드릴 수 있습니다.", "said": false },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "선호 지역 (서울, 경기, 지방 등 상담 희망 지역)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 0,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "said": false
     },
-    {
-     "model": "네이버 AI탭",
-     "status": "ok",
-     "named": 9,
-     "where": true,
-     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
-     "said": false,
-     "vague": true
-    }
+    { "model": "네이버 AI탭", "status": "ok", "named": 9, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": false, "vague": true }
    ]
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
    "firms": 19,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 4,
-     "where": true,
-     "said": false
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 8,
-     "said": false
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 7,
-     "said": false
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 5,
-     "where": true,
-     "whereQuote": "대략적인 청구 금액 및 거주 지역",
-     "said": true,
-     "quote": "보험금 청구권은 사고 발생일로부터 3년이 지나면 소멸하므로, 소송 전 시효가 임박하지 않았는지 먼저 체크해야 합니다"
-    },
+    { "model": "GPT", "status": "ok", "named": 4, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 8, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 7, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "대략적인 청구 금액 및 거주 지역", "said": true, "quote": "보험금 청구권은 사고 발생일로부터 3년이 지나면 소멸하므로, 소송 전 시효가 임박하지 않았는지 먼저 체크해야 합니다" },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 3,
      "genrank": true,
-     "pages": {
-      "brand": 1,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
     },
     {
@@ -842,11 +302,7 @@
      "status": "ok",
      "named": 2,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
      "said": false
@@ -857,48 +313,16 @@
    "text": "경정청구로 세금 환급 잘 받아주는 세무사 추천해 줘",
    "firms": 13,
    "answers": [
-    {
-     "model": "GPT",
-     "status": "ok",
-     "named": 2,
-     "where": true,
-     "whereQuote": "유형과 지역을 알려주시면 후보를 더 좁혀드릴게요.",
-     "said": true,
-     "quote": "일반적으로 법정신고기한이 지난 뒤 5년 이내 신고분이 대상이므로 오래된 연도부터 기한을 확인하세요"
-    },
-    {
-     "model": "Claude",
-     "status": "ok",
-     "named": 1,
-     "said": true,
-     "quote": "원칙적으로 법정신고기한이 지난 후 5년 이내에 청구해야 합니다"
-    },
-    {
-     "model": "Gemini",
-     "status": "ok",
-     "named": 5,
-     "said": true,
-     "quote": "경정청구는 과거 5년 동안 납부한 세금 중 \"내가 몰라서 못 받았거나 과다하게 낸 세금\"을 돌려받는 제도이기 때문에, 단순히 세금을 잘 신고하는 것을 넘어 조세특례제한법상의 감면·공제 요건(고용증대…"
-    },
-    {
-     "model": "구글 AI 개요",
-     "status": "ok",
-     "named": 3,
-     "where": true,
-     "whereQuote": "선호 지역 또는 비대면 진행 여부",
-     "said": true,
-     "quote": "참고로 경정청구는 원칙적으로 법정신고기한으로부터 5년 이내에 청구할 수 있으며, 접수 후 처리까지는 보통 1.5~2개월 정도 걸립니다"
-    },
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "유형과 지역을 알려주시면 후보를 더 좁혀드릴게요.", "said": true, "quote": "일반적으로 법정신고기한이 지난 뒤 5년 이내 신고분이 대상이므로 오래된 연도부터 기한을 확인하세요" },
+    { "model": "Claude", "status": "ok", "named": 1, "said": true, "quote": "원칙적으로 법정신고기한이 지난 후 5년 이내에 청구해야 합니다" },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": true, "quote": "경정청구는 과거 5년 동안 납부한 세금 중 \"내가 몰라서 못 받았거나 과다하게 낸 세금\"을 돌려받는 제도이기 때문에, 단순히 세금을 잘 신고하는 것을 넘어 조세특례제한법상의 감면·공제 요건(고용증대…" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 3, "where": true, "whereQuote": "선호 지역 또는 비대면 진행 여부", "said": true, "quote": "참고로 경정청구는 원칙적으로 법정신고기한으로부터 5년 이내에 청구할 수 있으며, 접수 후 처리까지는 보통 1.5~2개월 정도 걸립니다" },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
      "named": 2,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "said": true,
      "quote": "경정청구는 법정 신고기한이 지난 날로부터 최대 5년 이내에 신청할 수 있으며, 홈택스를 통해 직접 진행할 수도 있습니다"
     },
@@ -907,11 +331,7 @@
      "status": "ok",
      "named": 2,
      "genrank": true,
-     "pages": {
-      "brand": 0,
-      "question": 1,
-      "category": 0
-     },
+     "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
      "whereQuote": "어느 지역에서 활동하는 세무사를 찾으시나요?",
      "said": true,

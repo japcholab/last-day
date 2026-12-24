@@ -12,7 +12,9 @@ const SURFACES = [[/^gpt/i, 'GPT'], [/^claude/i, 'Claude'], [/^gemini/i, 'Gemini
 export const surfaceOf = (name) => SURFACES.find(([re]) => re.test(name))?.[1] || name;
 const orderOf = (name) => { const i = SURFACES.findIndex(([, label]) => label === name); return i < 0 ? SURFACES.length : i; };
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-export function writeJson(path, value) { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, `${JSON.stringify(value, null, 1)}\n`); }
+/** 답 한 편, 이름 하나를 한 줄로 적어 저장한 파일을 사람이 읽을 수 있게 한다. */
+const LINE_MAX = 400; const oneLine = (json) => json.replace(/\{\n\s+([^{}[\]]+?)\n\s+\}/g, (all, body) => { const line = `{ ${body.replace(/\n\s+/g, ' ')} }`; return line.length > LINE_MAX ? all : line; });
+export function writeJson(path, value) { mkdirSync(join(path, '..'), { recursive: true }); writeFileSync(path, `${oneLine(JSON.stringify(value, null, 1))}\n`); }
 
 /** 표시용 인용: 꾸밈 기호와 각주 번호를 빼고 짧게 자른다. */
 export function tidyQuote(sentence, keep) {
