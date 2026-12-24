@@ -46,7 +46,7 @@ const frame = (parts, v, { h1, one, sheet, go, body }) => `${head(parts)}
 export function questionPage(q, { v, site, og, counted, firms, fields }) {
   const root = '../../'; const { all } = q; const ask = q.asked; const trap = q.trap ? ` ${q.trap}` : ''; const field = fields.find((f) => f.category === q.category);
   const known = firms.filter((f) => f.matters.some((m) => m.slug === q.slug)); // 다른 일에서도 이름이 나온 로펌
-  const more = known.length ? `<p class="lead">다른 일에서도 이름이 나온 곳은 일마다 마지막 날을 볼 수 있어요.</p><p class="ask-links">${known.map((f) => `<a href="${root}firm/${f.slug}/">${v.escapeHtml(f.name)}</a>`).join('')}</p>` : '';
+  const more = known.length ? `<p class="lead">다른 질문에서도 이름이 나온 곳은 일마다 마지막 날을 볼 수 있어요.</p><p class="ask-links">${known.map((f) => `<a href="${root}firm/${f.slug}/">${v.escapeHtml(f.name)}</a>`).join('')}</p>` : '';
   const count = all.said ? `${v.only(all.said, all.total)} 말했어요` : '한 편도 말하지 않았어요';
   const named = all.named ? `${q.slug.includes('-tax-') ? '세무사·세무법인' : '변호사·로펌'} 이름을 ${v.comma(all.named)}번 대는 동안, ` : '';
   const title = `${q.name} ${q.period} 기한, AI 답 ${all.total}편 중 ${count} | 마지막 날`;
@@ -60,7 +60,7 @@ export function questionPage(q, { v, site, og, counted, firms, fields }) {
 ${q.names.length ? `<section class="block">${v.namesBlock(q, more)}</section>\n` : ''}<section class="block"><h2>주마다 몇&nbsp;편이 말했을까요?</h2>${v.weekBars(q)}</section>
 <section class="block"><h2>날짜를 물어봤을까요?</h2><p class="lead">답 ${all.total}편 중 ${v.askedLine(all)}</p><p class="src"><a href="${v.genrank(q.slug)}">GenRank.com 답에서 확인하기</a> · ${v.spanLabel}</p></section>
 <section class="block"><h2>법에 적힌 기한</h2><p class="lead">${q.from}부터 <b>${q.period}</b>이에요. 첫날은 빼고 세요.${trap}</p><p class="src"><a href="${q.lawUrl}">${q.law}</a> · 국가법령정보센터 원문</p></section>
-<section class="block"><h2>다른 질문</h2>${field ? `<p class="ask-links"><a href="${root}c/${field.id}/">${field.name} ${field.matters.length}가지 모아 보기</a></p>` : ''}<ul class="others">${counted.filter((c) => c.slug !== q.slug).map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span>${c.period}</span></li>`).join('')}</ul></section>`,
+<section class="block"><h2>다른 질문</h2>${field ? `<p class="ask-links"><a href="${root}c/${field.id}/">${field.name} 모아 보기</a></p>` : ''}<ul class="others">${counted.filter((c) => c.slug !== q.slug).map((c) => `<li><a href="${root}q/${c.slug}/">${c.name}</a><span>${c.period}</span></li>`).join('')}</ul></section>`,
   });
 }
 
@@ -76,30 +76,30 @@ export function firmPage(firm, { v, site, og, firms, items, spoken }) {
   const root = '../../'; const { matters } = firm; const name = v.escapeHtml(firm.name); const [first] = matters; const n = matters.length;
   const mine = (m) => `${root}${m.caseId}/?firm=${encodeURIComponent(m.as)}`; // 이 이름을 골라 둔 채 내 날짜를 넣는 쪽
   const talk = matters.find((m) => m.caseId); const call = talk && spoken(items.get(talk.caseId), firm);
-  return frame({ title: `${firm.name}에 전화하기 전에 볼 마지막 날 ${n}가지 | 마지막 날`, desc: `AI가 ${firm.name}의 이름을 댄 일과 법에 정해진 기한이에요. ${some(matters)}. 전화해서 할 말까지 적어 드려요. ${v.weekLabel}, 출처 GenRank.com.`, url: `${site}/firm/${encodeURIComponent(firm.slug)}/`, og, root, ld: answerLd(`${firm.name}에 맡기려면 언제까지 움직여야 하나요?`, `무슨 일이냐에 따라 달라요. ${everyLimit(matters)}.`) }, v, {
+  return frame({ title: `${firm.name}에 전화하기 전에 볼 기한, ${spread(matters).short} | 마지막 날`, desc: `AI가 ${firm.name}의 이름을 댄 일과 법에 정해진 기한이에요. ${some(matters)}. 전화해서 할 말까지 적어 드려요. ${v.weekLabel}, 출처 GenRank.com.`, url: `${site}/firm/${encodeURIComponent(firm.slug)}/`, og, root, ld: answerLd(`${firm.name}에 맡기려면 언제까지 움직여야 하나요?`, `무슨 일이냐에 따라 달라요. ${everyLimit(matters)}.`) }, v, {
     h1: `${name}에<br>전화하기 전에`,
-    one: `이번 주 AI가 이 이름을 댄 일은 <b>${n}가지</b>예요. ${spread(matters).long}`,
-    sheet: bigSheet(spread(matters).one ? ['법정 기한', `${n}가지 모두`] : ['가장 짧은 기한', `${n}가지 중`], first.period, '안에 움직이세요', `${first.name}, ${first.from}부터 세요`),
+    one: `이번 주 AI가 질문 <b>${n}개</b>의 답에서 이 이름을 댔어요. ${spread(matters).long}`,
+    sheet: bigSheet(spread(matters).one ? ['법정 기한', `질문 ${n}개 모두`] : ['가장 짧은 기한', `질문 ${n}개 중`], first.period, '안에 움직이세요', `${first.name}, ${first.from}부터 세요`),
     go: '<a class="btn go" href="#matters">무슨 일인지 고르기</a>',
     body: `<section class="block" id="matters"><h2>무슨 일로 추천받았나요?</h2><p class="lead">${matters.every((m) => m.caseId) ? '일을 누르면 내 마지막 날과 전화해서 할 말이 나와요.' : '일을 누르면 마지막 날을 세거나 AI가 한 말을 볼 수 있어요.'}</p><ul class="pairs">${matters.map((m) => pair({ href: m.caseId ? mine(m) : `${root}q/${m.slug}/`, name: m.name, small: `${m.from}부터 ${m.period}`, to: v.genrank(m.slug), label: `${m.name} 질문에 AI ${m.by}곳이 이 이름을 댐. GenRank.com에서 답 보기`, value: `AI ${m.by}곳` })).join('')}</ul><p class="src">오른쪽은 그 일에 이 이름을 댄 AI의 수예요. 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.weekLabel}</p></section>
 ${call ? `<section class="block"><h2>전화하면 날짜부터 말하세요</h2><p class="lead">${call.when}에 있었던 일이라면 이렇게 말해요.</p><blockquote class="script">${call.lines.map((line) => `<span>${v.escapeHtml(line)}</span>`).join(' ')}</blockquote><a class="btn go" href="${mine(talk)}">내 날짜로 바꾸기</a></section>\n` : ''}<section class="block"><h2>AI는 언제까지인지 말했을까요?</h2><p class="lead">이 이름이 나온 질문 ${n}개에 AI가 이번 주에 한 답 ${sum(matters, 'total')}편 중 기한을 말한 답은 ${sum(matters, 'said') ? `<b>${sum(matters, 'said')}편</b>이에요` : '<b>없었어요</b>'}.</p></section>
 <section class="block"><h2>어떤 곳인지 보기</h2><p class="lead">AI 답에 나온 이름이고, 검증된 추천은 아니에요. 이 쪽은 이름이 적힌 로펌이 만들거나 부탁한 쪽이 아니에요. 저희가 GenRank.com의 답을 세어 만들었어요.</p><a class="btn ghost go" href="${v.brandPage(firm.slug)}">GenRank.com에서 이 이름 보기</a>${firm.also.map((x) => `<p class="src">‘${v.escapeHtml(x.name)}’ 이름으로 적힌 답도 함께 셌어요. <a href="${v.brandPage(x.slug)}">GenRank.com에서 보기</a></p>`).join('')}</section>
-${firms.length > 1 ? `<section class="block"><h2>다른 이름</h2><details class="more"><summary>이름 ${firms.length - 1}곳 보기</summary><ul class="others">${firms.filter((f) => f !== firm).map((f) => `<li><a href="${root}firm/${f.slug}/">${v.escapeHtml(f.name)}</a><span>일 ${f.matters.length}가지</span></li>`).join('')}</ul></details></section>` : ''}`,
+${firms.length > 1 ? `<section class="block"><h2>다른 이름</h2><details class="more"><summary>이름 ${firms.length - 1}곳 보기</summary><ul class="others">${firms.filter((f) => f !== firm).map((f) => `<li><a href="${root}firm/${f.slug}/">${v.escapeHtml(f.name)}</a><span>질문 ${f.matters.length}개</span></li>`).join('')}</ul></details></section>` : ''}`,
   });
 }
 
 /** 분야 하나: 같은 분야라도 무슨 일이냐에 따라 기한이 90일에서 10년까지 벌어진다. */
 export function fieldPage(field, { v, site, og, firms, fields }) {
-  const root = '../../'; const { name, matters, said, total } = field; const [first] = matters; const n = matters.length; const { one, short, long } = spread(matters);
+  const root = '../../'; const { name, matters, said, total } = field; const [first] = matters; const { one, short, long } = spread(matters);
   const here = firms.filter((f) => f.matters.some((m) => m.category === field.category)); const laws = [...new Map(matters.map((m) => [m.law, m])).values()];
-  return frame({ title: `${name}의 마지막 날 ${n}가지, ${short} | 마지막 날`, desc: `${matters.map((m) => `${m.name} ${m.period}`).join(', ')}. 언제부터 세는지와 법 조문을 모았어요. AI 답 ${total}편 중 이 기한을 말한 답은 ${said}편이었어요. 출처 GenRank.com.`, url: `${site}/c/${field.id}/`, og, root, ld: answerLd(`${name}은 언제까지 움직여야 하나요?`, `무슨 일이냐에 따라 달라요. ${everyLimit(matters)}.`) }, v, {
+  return frame({ title: `${name}의 마지막 날, ${short} | 마지막 날`, desc: `${matters.map((m) => `${m.name} ${m.period}`).join(', ')}. 언제부터 세는지와 법 조문을 모았어요. AI 답 ${total}편 중 이 기한을 말한 답은 ${said}편이었어요. 출처 GenRank.com.`, url: `${site}/c/${field.id}/`, og, root, ld: answerLd(`${name}은 언제까지 움직여야 하나요?`, `무슨 일이냐에 따라 달라요. ${everyLimit(matters)}.`) }, v, {
     h1: `${name},<br>${short}`,
     one: `${long} 변호사를 추천한 AI 답 ${total}편 중 <b>${said}편</b>이 이 기한을 말했어요.`,
     sheet: bigSheet([name, one ? '법정 기한' : '가장 짧은 기한'], first.period, '안에 움직이세요', `${first.name}, ${first.from}부터 세요`),
     go: '<a class="btn go" href="#matters">무슨 일인지 고르기</a>',
     body: `<section class="block" id="matters"><h2>언제부터 셀까요?</h2><ul class="pairs">${matters.map((m) => pair({ href: `${root}q/${m.slug}/`, name: m.name, small: `${m.from}부터 ${m.period}`, to: v.genrank(m.slug), label: `${m.name}, 답 ${m.all.total}편 중 ${m.all.said}편이 기한을 말함. GenRank.com에서 답 보기`, value: `${m.all.total}편 중 ${m.all.said}편` })).join('')}</ul><p class="src">오른쪽은 기한을 말한 AI 답의 수예요. 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.spanLabel} 측정</p></section>
 <section class="block"><h2>법에는 이렇게 적혀 있어요</h2><ul class="others">${laws.map((m) => `<li><a href="${m.lawUrl}">${m.law}</a><span>${m.period}</span></li>`).join('')}</ul><p class="src">누르면 국가법령정보센터 원문이 열려요.</p></section>
-<section class="block"><h2>AI가 댄 이름</h2>${here.length ? `<p class="lead">이 분야와 다른 일에서도 이름이 나온 로펌이에요. 누르면 일마다 마지막 날을 볼 수 있어요.</p><details class="more"><summary>이름 ${here.length}곳 보기</summary><ul class="pairs">${here.map((f) => pair({ href: `${root}firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details>` : ''}<a class="btn ghost go" href="${v.categoryPage(field.category)}">GenRank.com에서 이 분야 보기</a><p class="src">순위가 아니라 가나다순이고, 검증된 추천은 아니에요. ${v.weekLabel}</p></section>
+<section class="block"><h2>AI가 댄 이름</h2>${here.length ? `<p class="lead">이 분야에서 이름이 나온 로펌 가운데 질문 둘 이상에 나온 곳이에요. 누르면 일마다 마지막 날을 볼 수 있어요.</p><details class="more"><summary>이름 ${here.length}곳 보기</summary><ul class="pairs">${here.map((f) => pair({ href: `${root}firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `질문 ${f.matters.length}개` })).join('')}</ul></details>` : ''}<a class="btn ghost go" href="${v.categoryPage(field.category)}">GenRank.com에서 이 분야 보기</a><p class="src">순위가 아니라 가나다순이고, 검증된 추천은 아니에요. ${v.weekLabel}</p></section>
 ${fields.length > 1 ? `<section class="block"><h2>다른 분야</h2><ul class="others">${fields.filter((f) => f !== field).map((f) => `<li><a href="${root}c/${f.id}/">${f.name}</a><span>${spread(f.matters).short}</span></li>`).join('')}</ul></section>` : ''}`,
   });
 }

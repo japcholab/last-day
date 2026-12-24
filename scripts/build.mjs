@@ -47,7 +47,7 @@ const takenOn = (last, item) => { if (item.days) return addDays(last, -item.days
 const sampleWall = (item) => { const shown = item ? [...SAMPLES.slice(0, 2), SAMPLES.at(-1)] : SAMPLES; const as = item || THREE_YEARS; return albumWall(sortAlbum(shown.map((s) => ({ ...s, day: takenOn(addDays(today, s.ago), as) })), today, as), as); };
 /** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
 const PHOTO_INPUT = '<input type="file" id="photo" accept="image/*" multiple>';
-const firmList = () => (firms.length ? `<section class="block no-print" id="firms"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 둘 이상의 일에서 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
+const firmList = () => (firms.length ? `<section class="block no-print" id="firms"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 질문 둘 이상에 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `질문 ${f.matters.length}개` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. */
 function page(item, { day = null } = {}) {
   const isHome = !item; const home = isHome && !day; item ??= CASES[0]; const at = day || today;
@@ -84,7 +84,7 @@ ${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩
 <label class="btn ghost photo" for="photo">${isHome ? '' : PHOTO_INPUT}날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p>${isHome ? '' : `<a class="line" href="${root}">밤 12시에 끝나는 기한 보기</a>`}</section></div></main>
 <div class="paper">
 ${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => sections[name]).join('\n')}
-${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name} ${f.matters.length}가지</a>`).join('')}</p>` : ''}</section>
+${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name}</a>`).join('')}</p>` : ''}</section>
 <section class="block no-print"><h2>다른 날에 끝나는 기한</h2><ul class="days">${v.nextDays(today, root)}</ul></section>
 </div>
 ${footer(v)}

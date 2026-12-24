@@ -1,6 +1,6 @@
 // 로펌 이름마다(/firm/…), 분야마다(/c/…) 여는 쪽의 재료. 이름은 GenRank.com 답의 entities에서, 기한은 법 조문에서 온다.
 import { createHash } from 'node:crypto';
-const LEAST = 2; // 한 가지 일에서만 나온 이름은 질문 쪽에서 이미 볼 수 있어 쪽을 따로 만들지 않는다.
+const LEAST = 2; // 질문 하나에서만 나온 이름은 질문 쪽에서 이미 볼 수 있어 쪽을 따로 만들지 않는다.
 const OFFICE = /법무법인|법률사무소|세무법인|노무법인/; const PERSON = /(변호사|세무사|노무사)$/;
 /** 사람 이름으로 된 쪽은 만들지 않는다. 괄호 속 소속을 떼고도 로펌이나 사무소 이름이어야 한다. */
 export const isOffice = (name) => { const bare = name.replace(/\([^)]*\)/g, '').trim(); return OFFICE.test(bare) && !PERSON.test(bare); };
@@ -11,7 +11,7 @@ const UNIT_DAYS = { 일: 1, 개월: 365 / 12, 년: 365 };
 /** 기한이 짧은 일부터 놓을 때만 쓰는 어림 날수. 실제 날짜는 dates.ts가 센다. */
 export const periodDays = (period) => { const [, n, unit] = period.match(/^(\d+)(일|개월|년)$/); return Number(n) * UNIT_DAYS[unit]; };
 const shortFirst = (list) => [...list].sort((a, b) => periodDays(a.period) - periodDays(b.period));
-/** 이번 주 AI 답이 둘 이상의 일에서 이름을 댄 로펌. 순위를 매기지 않게 가나다순으로 둔다. */
+/** 이번 주 AI가 질문 둘 이상에 이름을 댄 로펌. 순위를 매기지 않게 가나다순으로 둔다. */
 export function firmsOf(counted) {
   const found = new Map();
   for (const c of counted) for (const n of (c.names || []).filter((x) => isOffice(x.name) && SAFE_SLUG.test(x.slug))) {

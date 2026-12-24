@@ -23,9 +23,9 @@ const { law, ais } = MEASURED;
 for (const c of COUNTED) { const { all } = MEASURED.questions[c.slug]; card(`q-${c.slug}`, c.name, c.period, `AI 답 ${all.total}편 중<br><b>기한을 말한 답은 ${all.said}편</b>`, '안에 움직이세요', ''); }
 for (const a of AIS) { const x = ais.find((y) => y.model === a.model); if (x) card(`ai-${a.id}`, `${a.model} 답에 기한이 있었을까요?`, String(x.law.said), `변호사를 추천한 답 ${x.law.total}편 중<br><b>2년 이상인 기한을 말한 답은 ${x.law.said}편</b>`, `${x.law.total}편 중`, ''); }
 const shortest = (f) => (spread(f.matters).one ? '안에 움직이세요' : '가장 짧은 기한');
-for (const f of fieldsOf(COUNTED)) card(`c-${f.id}`, `${f.name}의 마지막 날 ${f.matters.length}가지`, f.matters[0].period, `기한은 ${spread(f.matters).short}<br><b>AI 답 ${f.total}편 중 ${f.said}편이 말했어요</b>`, shortest(f), '');
+for (const f of fieldsOf(COUNTED)) card(`c-${f.id}`, `${f.name}의 마지막 날`, f.matters[0].period, `기한은 ${spread(f.matters).short}<br><b>AI 답 ${f.total}편 중 ${f.said}편이 말했어요</b>`, shortest(f), '');
 card('firm', '추천받은 곳에 전화하기 전에', '언제', '이름은 들었어도<br><b>마지막 날은 일마다 달라요</b>', '까지인지 보세요', weekLabel); // 새 주에 처음 나와 아직 그림이 없는 이름
-for (const f of firmsOf(COUNTED)) card(ogName(f), `${f.name}에 전화하기 전에`, f.matters[0].period, `AI가 이름을 댄 일 ${f.matters.length}가지<br><b>기한은 ${spread(f.matters).short}</b>`, shortest(f), weekLabel);
+for (const f of firmsOf(COUNTED)) card(ogName(f), `${f.name}에 전화하기 전에`, f.matters[0].period, `질문 ${f.matters.length}개의 답에 나온 이름이에요<br><b>기한은 ${spread(f.matters).short}</b>`, shortest(f), weekLabel);
 for (let d = 1; d <= 31; d += 1) card(`day-${d}`, `${d}일 밤 12시에 끝나는 기한`, String(d), `변호사를 추천한 AI 답 ${law.total}편 중<br><b>‘언제’를 물은 답은 ${law.when}편</b>`, '밤 12시까지', '');
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('http://localhost:4173/', { waitUntil: 'load' });
