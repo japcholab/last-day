@@ -28,7 +28,7 @@ npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 
 ## 찾은 것: '어디'는 228편, '언제'는 19편
 
-법정 기한이 2년 이상인 변호사 질문 11개에 AI 6곳이 8주 동안(2026년 11월 1일~12월 20일 주) 한 답 526편을 셌습니다.
+법정 기한이 2년 이상인 변호사 질문 11개에 AI 6곳이 8주 동안(2026년 11월 1일~12월 20일 주) 한 답 526편을 셌습니다. 새 주의 답을 받으면 화면의 수는 바뀝니다.
 
 | 526편 가운데 | 답의 수 |
 |---|---|
@@ -75,6 +75,34 @@ for (const week of await completedWeeks(client, count)) {
 }
 ```
 
+## 휴대폰 화면
+
+노란 벽지에 걸린 종이 일력 한 장입니다. 쇠못, 절취선, 남은 장의 두께까지 그림 없이 CSS로 그렸습니다.
+
+```css
+:root{--wall:#e9b52e;--paper:#fdfdfb;--ink:#17150f;--red:#c4161c;--blue:#17469e}
+body{background:var(--wall);font:400 16px/1.7 "IBM Plex Sans KR"}
+h1,h2,h3{font-family:"Noto Serif KR";font-weight:900;letter-spacing:-.045em;line-height:1.28}
+main{max-width:480px;padding:0 24px}
+.ends a{min-height:56px;border-bottom:1px solid var(--edge)}
+@media (min-width:900px){.top{grid-template-columns:1fr 400px}.block{grid-template-columns:300px 1fr}}
+```
+
+폭 320~430px 여섯 가지에서 화면 6가지를 쟀습니다. 36칸 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상, 머리글과 제목의 왼쪽 끝 차이 0px입니다. 요소마다 잰 값은 [docs/phone.md](docs/phone.md)에 있습니다. 넓은 화면에서는 구역마다 제목을 왼쪽에 세우고 내용을 오른쪽에 둡니다.
+
+## 따로 열리는 주소
+
+`scripts/build.mjs`가 완성된 HTML로 만들고, 쪽마다 그 내용에 맞는 제목, 설명(meta description), 공유 그림(og:image)을 답니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 70개가 넘게 있고 날짜 쪽이 매일 늘어납니다(`tests/pages.test.js`가 확인).
+
+| 주소 | 제목의 예 |
+|---|---|
+| [/q/{질문}/](https://japcholab.github.io/last-day/q/legal-personal-injury-best-traffic-accident/) 16개 | 교통사고 로펌 3년 기한, AI 답 48편 중 한 편도 말하지 않았어요 |
+| [/ai/{AI}/](https://japcholab.github.io/last-day/ai/claude/) 6개 | Claude에게 변호사를 물으면 기한도 알려 줄까요? 88편 중 22편 |
+| [/{일}/](https://japcholab.github.io/last-day/wage/) 9개 | 못 받은 월급, 마지막 날은 언제일까요? |
+| [/d/{날짜}/](https://japcholab.github.io/last-day/d/2026-12-28/) 날짜마다 | 2026년 12월 28일 밤 12시에 끝나는 법정 기한 |
+
+AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 둡니다. 12월 22일에 공개했으니 12월 27일 주부터, 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
+
 ## 빈 결과, 느린 응답, 오류
 
 키를 숨기려고 브라우저는 API를 부르지 않습니다. 새벽 작업이 API의 성공이나 오류를 [data/status.json](https://japcholab.github.io/last-day/data/status.json)에 남기면 화면이 읽어 이유를 적습니다.
@@ -91,36 +119,7 @@ for (const week of await completedWeeks(client, count)) {
 
 처리는 `src/source-status.js`, 말은 `src/states.js`, 시험은 `tests/source-status.test.js`, 화면은 [docs/states.png](docs/states.png)입니다.
 
-## 따로 열리는 주소
-
-`scripts/build.mjs`가 완성된 HTML로 만들고, 쪽마다 그 내용에 맞는 제목, 설명(meta description), 공유 그림(og:image)을 답니다. [sitemap.xml](https://japcholab.github.io/last-day/sitemap.xml)에 70개가 넘게 있고 날짜 쪽이 매일 늘어납니다(`tests/pages.test.js`가 확인).
-
-| 주소 | 제목의 예 |
-|---|---|
-| [/q/{질문}/](https://japcholab.github.io/last-day/q/legal-personal-injury-best-traffic-accident/) 16개 | 교통사고 로펌 3년 기한, AI 답 48편 중 한 편도 말하지 않았어요 |
-| [/ai/{AI}/](https://japcholab.github.io/last-day/ai/claude/) 6개 | Claude에게 변호사를 물으면 기한도 알려 줄까요? 88편 중 22편 |
-| [/{일}/](https://japcholab.github.io/last-day/wage/) 9개 | 못 받은 월급, 마지막 날은 언제일까요? |
-| [/d/{날짜}/](https://japcholab.github.io/last-day/d/2026-12-28/) 날짜마다 | 2026년 12월 28일 밤 12시에 끝나는 법정 기한 |
-
-AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 둡니다. 12월 22일에 공개했으니 12월 27일 주부터, 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
-
-## 휴대폰 화면
-
-노란 벽지에 걸린 종이 일력 한 장입니다. 쇠못, 절취선, 남은 장의 두께까지 그림 없이 CSS로 그렸습니다.
-
-```css
-:root{--wall:#e9b52e;--paper:#fdfdfb;--ink:#17150f;--red:#c4161c;--blue:#17469e}
-body{background:var(--wall);font:400 16px/1.7 "IBM Plex Sans KR"}
-h1,h2,h3{font-family:"Noto Serif KR";font-weight:900;letter-spacing:-.045em;line-height:1.28}
-main{max-width:480px;padding:0 24px}
-.ends a{min-height:56px;border-bottom:1px solid var(--edge)}
-@media (min-width:900px){.top{grid-template-columns:1fr 400px;gap:0 64px}}
-```
-
-폭 320~430px 여섯 가지에서 화면 6가지를 쟀습니다. 36칸 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상, 머리글과 제목의 왼쪽 끝 차이 0px입니다. 요소마다 잰 값은 [docs/phone.md](docs/phone.md)에 있습니다.
-
 ## 그 밖에
 
-- 급여 명세서나 계약서 사진이면 찍은 날 대신 원래 월급날, 계약이 끝난 날로 고쳐 넣게 안내합니다.
 - 날짜는 민법 제157조·제160조·제161조로 세고, 조문은 국가법령정보센터 원문을 확인했습니다. 법률 자문이 아니며 132로 안내합니다.
 - 잡초랩이 기획하고 Claude Code로 코드와 문구를 썼습니다.
