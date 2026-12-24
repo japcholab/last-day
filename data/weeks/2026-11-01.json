@@ -1,6 +1,6 @@
 {
  "week": "2026-11-01",
- "countedAt": "2026-12-23T03:20:48.310Z",
+ "countedAt": "2026-12-24T16:53:09.246Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -108,7 +108,7 @@
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
-   "firms": 22,
+   "firms": 21,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 1, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 8, "where": true, "said": false },

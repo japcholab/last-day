@@ -31,14 +31,17 @@ const LAW_FIRM = /법무법인|법률사무소|법률그룹|법무그룹|로펌|
 const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원/;
 export const isFirm = (name, slug) => (slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM).test(name) && !NOT_FIRM.test(name);
 const ASK_QUOTE_MAX = 60;
+/** 같은 곳이 이름만 달리 적히면 하나로 센다: '법무법인 대륜'과 '법무법인(유한) 대륜'. 사람 이름은 '변호사'를 남겨 로펌과 섞이지 않게 한다. */
+const placeOf = (name) => name.replace(/\([^)]*\)/g, '').replace(/법무법인|법률사무소|세무법인|회계법인/g, '').replace(/\s+/g, '') || name;
 const firmsIn = (r, slug) => (r.entities || []).filter((e) => e.role === 'answer' && isFirm(e.name, slug));
 /** 전화할 말에 넣을 이름. 순위를 매기지 않게 가나다순으로 두고, AI 몇 곳이 댔는지만 함께 적는다. */
 function namesIn(result, modelOf) {
   const found = new Map();
   for (const r of result.responses.filter((x) => x.status === 'ok')) for (const e of firmsIn(r, result.question.slug)) {
-    const one = found.get(e.id ?? e.name) || { name: e.name, slug: e.slug, by: new Set() }; one.by.add(modelOf(r)); found.set(e.id ?? e.name, one);
+    const place = placeOf(e.name); const one = found.get(place) || { by: new Set(), written: [] }; one.by.add(modelOf(r)); found.set(place, one);
+    const way = one.written.find((w) => w.name === e.name); if (way) way.times += 1; else one.written.push({ name: e.name, slug: e.slug, times: 1 });
   }
-  return [...found.values()].map(({ name, slug, by }) => ({ name, slug, by: by.size })).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  return [...found.values()].map(({ by, written }) => { const [{ name, slug }] = written.sort((a, b) => b.times - a.times || a.name.length - b.name.length); return { name, slug, by: by.size }; }).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 }
 /** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. where, when: 어느 지역인지, 언제 있었던 일인지 사람에게 되물음. genrank, here: 출처 목록에 GenRank.com, 이 일력을 적음. */
 export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {

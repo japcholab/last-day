@@ -1,6 +1,6 @@
 {
  "week": "2026-12-20",
- "countedAt": "2026-12-24T16:33:56.580Z",
+ "countedAt": "2026-12-24T16:53:09.524Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -151,13 +151,12 @@
   "legal-labor-best-unpaid-wages": {
    "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
    "category": "services-legal-labor",
-   "firms": 20,
+   "firms": 19,
    "names": [
     { "name": "김의택 변호사 (법무법인 으뜸)", "slug": "김의택-변호사", "by": 1 },
     { "name": "노동법률사무소 선진", "slug": "노동법률사무소-선진", "by": 1 },
     { "name": "디에이치 법률사무소", "slug": "디에이치-법률사무소", "by": 1 },
     { "name": "법률사무소 정로", "slug": "법률사무소-정로", "by": 1 },
-    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 1 },
     { "name": "법무법인 덕수", "slug": "법무법인-덕수", "by": 1 },
     { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 4 },
     { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 1 },
@@ -167,7 +166,7 @@
     { "name": "법무법인 태일", "slug": "법무법인-태일", "by": 1 },
     { "name": "법무법인 프런티어", "slug": "법무법인-프런티어", "by": 1 },
     { "name": "법무법인 하이로", "slug": "법무법인-하이로", "by": 1 },
-    { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 2 },
+    { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 3 },
     { "name": "우종환 변호사", "slug": "우종환-변호사", "by": 1 },
     { "name": "이후성 변호사", "slug": "이후성-변호사", "by": 1 },
     { "name": "조인찬 변호사", "slug": "조인찬-변호사", "by": 1 },
@@ -314,7 +313,7 @@
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
    "category": "services-legal-personal-injury",
-   "firms": 17,
+   "firms": 16,
    "names": [
     { "name": "법률사무소 나인", "slug": "법률사무소-나인", "by": 2 },
     { "name": "법률사무소 희도", "slug": "법률사무소-희도", "by": 2 },
@@ -324,15 +323,14 @@
     { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 1 },
     { "name": "법무법인 에이블", "slug": "법무법인-에이블", "by": 3 },
     { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 3 },
-    { "name": "법무법인 윤앤리", "slug": "법무법인-윤앤리", "by": 3 },
+    { "name": "법무법인 윤앤리", "slug": "법무법인-윤앤리", "by": 4 },
     { "name": "법무법인 태신", "slug": "법무법인-태신", "by": 1 },
     { "name": "법무법인 테헤란", "slug": "법무법인-테헤란", "by": 1 },
     { "name": "법무법인 해랑", "slug": "법무법인-해랑", "by": 1 },
     { "name": "법무법인 LKS", "slug": "법무법인-lks", "by": 1 },
     { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 },
     { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 4 },
-    { "name": "우리 교통사고 변호사", "slug": "우리-교통사고-변호사", "by": 2 },
-    { "name": "윤앤리 (손해배상 법률사무소)", "slug": "윤앤리-손해배상-법률사무소", "by": 1 }
+    { "name": "우리 교통사고 변호사", "slug": "우리-교통사고-변호사", "by": 2 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
@@ -384,7 +382,7 @@
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
    "category": "services-legal-personal-injury",
-   "firms": 16,
+   "firms": 15,
    "names": [
     { "name": "법률사무소 진원", "slug": "법률사무소-진원", "by": 2 },
     { "name": "법무법인 고도", "slug": "법무법인-고도", "by": 1 },
@@ -393,15 +391,14 @@
     { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 1 },
     { "name": "법무법인 에이블", "slug": "법무법인-에이블", "by": 1 },
     { "name": "법무법인 유일", "slug": "법무법인-유일", "by": 2 },
-    { "name": "법무법인 윤앤리", "slug": "법무법인-윤앤리", "by": 1 },
+    { "name": "법무법인 윤앤리", "slug": "법무법인-윤앤리", "by": 2 },
     { "name": "법무법인 윤중", "slug": "법무법인-윤중", "by": 1 },
     { "name": "법무법인 테헤란", "slug": "법무법인-테헤란", "by": 1 },
     { "name": "법무법인 테헤란 RECOUP", "slug": "법무법인-테헤란-recoup", "by": 1 },
     { "name": "법무법인 해랑", "slug": "법무법인-해랑", "by": 2 },
     { "name": "법무법인 AK", "slug": "법무법인-ak", "by": 1 },
     { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 2 },
-    { "name": "우리 교통사고 변호사 (My Accident Lawyers)", "slug": "우리-교통사고-변호사-my-accident-lawyers", "by": 1 },
-    { "name": "윤앤리 (손해배상 법률사무소)", "slug": "윤앤리-손해배상-법률사무소", "by": 1 }
+    { "name": "우리 교통사고 변호사 (My Accident Lawyers)", "slug": "우리-교통사고-변호사-my-accident-lawyers", "by": 1 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "사고가 난 지역이나 원하시는 상담 지역을 알려주시면, 그 지역 기준으로 후보를 더 좁혀드릴게요.", "said": false },
@@ -483,7 +480,7 @@
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
    "category": "services-legal-realestate",
-   "firms": 23,
+   "firms": 22,
    "names": [
     { "name": "김동하 변호사", "slug": "김동하-변호사", "by": 1 },
     { "name": "법도 종합법률사무소", "slug": "법도-종합법률사무소", "by": 1 },
@@ -506,7 +503,6 @@
     { "name": "법무법인 충청우산", "slug": "법무법인-충청우산", "by": 1 },
     { "name": "법무법인 필 청주분사무소", "slug": "법무법인-필-청주분사무소", "by": 1 },
     { "name": "엄정숙 변호사", "slug": "엄정숙-변호사", "by": 2 },
-    { "name": "엄정숙 변호사 법률사무소", "slug": "엄정숙-변호사-법률사무소", "by": 1 },
     { "name": "정병주 대표 변호사", "slug": "정병주-대표-변호사", "by": 1 }
    ],
    "answers": [

@@ -1,6 +1,6 @@
 {
  "week": "2026-12-06",
- "countedAt": "2026-12-23T03:20:49.278Z",
+ "countedAt": "2026-12-24T16:53:09.467Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -156,7 +156,7 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 15,
+   "firms": 13,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "피해자이신지 가해자이신지, 사고 지역과 부상 정도를 알려주시면 더 좁혀서 말씀드릴게요.", "said": false },
     { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": false },
@@ -205,7 +205,7 @@
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 14,
+   "firms": 13,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "said": false },

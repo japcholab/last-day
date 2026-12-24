@@ -1,6 +1,6 @@
 {
  "week": "2026-11-08",
- "countedAt": "2026-12-23T03:20:48.497Z",
+ "countedAt": "2026-12-24T16:53:09.318Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -60,7 +60,7 @@
   },
   "legal-labor-best-unpaid-wages": {
    "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
-   "firms": 12,
+   "firms": 11,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "where": true, "whereQuote": "지역을 알려주시면 더 가까운 곳으로 추려드릴게요.", "when": true, "said": true, "quote": "임금채권 소멸시효는 원칙적으로 3년이라, 오래된 체불액이 있으면 서둘러 확인하는 게 좋습니다" },
     { "model": "Claude", "status": "ok", "named": 5, "when": true, "said": true, "quote": "소멸시효: 임금채권의 소멸시효는 3년(근로기준법 제49조)입니다" },
@@ -144,7 +144,7 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
-   "firms": 9,
+   "firms": 8,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 2, "said": false },

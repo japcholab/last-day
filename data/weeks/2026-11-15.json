@@ -1,6 +1,6 @@
 {
  "week": "2026-11-15",
- "countedAt": "2026-12-23T03:20:48.666Z",
+ "countedAt": "2026-12-24T16:53:09.365Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -18,7 +18,7 @@
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
-   "firms": 21,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하는 경우가 있으니, 날짜가 임박했다면 후보를 오래 비교하기보다 바로 상담하세요" },
     { "model": "Claude", "status": "ok", "named": 7, "said": true, "quote": "기한은 부당해고 또는 부당노동행위가 있은 날부터 3개월 이내입니다" },
@@ -116,7 +116,7 @@
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
-   "firms": 18,
+   "firms": 16,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "지역과 사고 유형(수술·오진·분만·치과 등)을 알려주시면, 그 조건에 맞춰 후보를 더 좁혀볼게요.", "said": false },
     { "model": "Claude", "status": "ok", "named": 8, "where": true, "whereQuote": "특정 사건이나 지역(예: 서울, 지방)을 알려주시면 그 조건에 맞는 로펌을 더 좁혀 찾아드릴 수 있습니다.", "said": false },
@@ -130,7 +130,7 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 20,
+   "firms": 18,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 3, "where": true, "said": false },
@@ -172,7 +172,7 @@
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 14,
+   "firms": 13,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "said": false },
