@@ -112,7 +112,7 @@ export function tornText(item, base, r) {
   return r.left < 0 ? `한 장이 하루예요. ${comma(total)}장이 모두 뜯겼어요.` : `한 장이 하루예요. ${comma(total)}장 중 ${comma(gone)}장이 이미 뜯겼어요.`;
 }
 export function gapLine(item) {
-  const who = item.said === 0 ? '<b>한 곳도</b> 언제까지인지 말하지 않았어요.' : item.said === item.total ? `<b>${item.total}곳 모두</b> 언제까지인지 말했어요.` : `<b>${item.said}곳만</b> 언제까지인지 말했어요.`;
+  const who = item.said === 0 ? '<b>한 곳도</b> 언제까지인지 말하지 않았어요.' : item.said === item.total ? `<b>${item.total}곳 모두</b> 언제까지인지 말했어요.` : `<b>${only(item.said, item.total, '곳')}</b> 언제까지인지 말했어요.`;
   return `${six(item.said, item.total)}<span>AI ${item.total}곳에 변호사를 추천받았더니 ${who} <a href="${genrank(item.slug)}">GenRank.com 답 보기</a> <small>${weekLabel}</small></span>`;
 }
 /** 고른 일의 결과: 남은 장수, 언제까지 움직일지, 달력과 내 일. 첫 화면에는 일을 고른 뒤에만 넣는다. */
@@ -180,8 +180,10 @@ function pastWeeks(item) {
   return `<p class="weeks">최근 ${item.weeks.length}주를 합치면 답 ${all.total}편 중 ${all.said ? `${all.said}편이 정확한 기한을 말했어요` : '한 편도 정확한 기한을 말하지 않았어요'}.</p>`;
 }
 export function answerBlock(item) {
-  const said = item.said === 0 ? '한 편도 몇 년, 며칠인지 말하지 않았어요.' : item.said === item.total ? `${item.total}편 모두 정확한 기한을 말했어요.` : `${item.said}편만 정확한 기한을 말했어요.`;
+  const said = item.said === 0 ? '한 편도 몇 년, 며칠인지 말하지 않았어요.' : item.said === item.total ? `${item.total}편 모두 정확한 기한을 말했어요.` : `${only(item.said, item.total)} 정확한 기한을 말했어요.`;
   return `${item.ask ? `<p class="ask">“${item.ask}”</p>` : ''}
+/** 여섯 편 중 다섯 편을 '5편만'이라고 적지 않는다. */
+export const only = (said, total, unit = '편') => `${said}${unit}${said > total / 2 ? '이' : '만'}`;
   <p class="said">${six(item.said, item.total)}<span>AI 답 ${item.total}편 중 ${said}</span></p>
   ${whoSaid(item)}${pastWeeks(item)}
   <p class="src"><a href="${genrank(item.slug)}">GenRank.com에서 답 전체 읽기</a> · ${weekLabel}</p>`;

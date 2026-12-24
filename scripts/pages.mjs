@@ -49,7 +49,7 @@ export function questionPage(q, { v, site, og, counted, firms, fields }) {
   const root = '../../'; const { all } = q; const ask = q.asked; const trap = q.trap ? ` ${q.trap}` : ''; const field = fields.find((f) => f.category === q.category);
   const known = firms.filter((f) => f.matters.some((m) => m.slug === q.slug)); // 다른 일에서도 이름이 나온 로펌
   const more = known.length ? `<p class="lead">다른 일에서도 이름이 나온 곳은 일마다 마지막 날을 볼 수 있어요.</p><p class="ask-links">${known.map((f) => `<a href="${root}firm/${f.slug}/">${v.escapeHtml(f.name)}</a>`).join('')}</p>` : '';
-  const count = all.said ? `${all.said}편${all.said > all.total / 2 ? '이' : '만'} 말했어요` : '한 편도 말하지 않았어요';
+  const count = all.said ? `${v.only(all.said, all.total)} 말했어요` : '한 편도 말하지 않았어요';
   const named = all.named ? `${q.slug.includes('-tax-') ? '세무사·세무법인' : '변호사·로펌'} 이름을 ${v.comma(all.named)}번 대는 동안, ` : '';
   const title = `${q.name} ${q.period} 기한, AI 답 ${all.total}편 중 ${count} | 마지막 날`;
   const desc = `“${ask}”라고 물었을 때 AI가 ${q.from}부터 ${q.period}이라는 기한을 말했는지 주마다 셌어요. ${q.law}. 출처 GenRank.com.`;
