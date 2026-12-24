@@ -4,7 +4,7 @@ import { MEASURED } from './measured.js';
 import { comma, endingOn, longDate, nextWorkingDay, periodName, shortDate, solve, weekdayName } from './core.js';
 import { addDays, diffDays, parts, weekday } from './dates.js';
 import { isOffDay } from './holidays.js';
-import { apiError, checkFailed, emptyAnswer, noDeadline, nothingEnds, oldWeek, slowAnswer, vagueAnswer } from './states.js';
+import { apiError, checkFailed, emptyAnswer, movedOver, noDeadline, oldWeek, slowAnswer, vagueAnswer } from './states.js';
 
 export { comma };
 export const genrank = (slug) => `https://www.genrank.com/ko-kr/q/${slug}`;
@@ -29,7 +29,9 @@ export function leftText(r) {
 }
 export function adviceText(r) {
   if (r.left < 0) return '포기하기 전에 132에 물어보세요. 그사이 날짜가 멈춘 일이 있었을 수 있어요.';
-  if (r.leftWork <= 0) return '남은 평일이 없어요. 지금 바로 전화하세요.';
+  if (r.left === 0) return '오늘 밤 12시에 끝나요. 지금 바로 전화하세요.';
+  if (r.leftWork === 0) return '쉬는 날에 끝나는 기한이라, 오늘이 마지막 평일이에요. 지금 바로 전화하세요.';
+  if (r.moved) return `<strong>${shortDate(r.last)}</strong>까지 움직이세요. 쉬는 날에 끝날 기한이라 법이 그날 밤 12시까지 봐 줘요.`;
   if (r.off) return `<strong>${shortDate(r.work)}</strong>까지 움직이세요. 쉬는 날에 끝나면 법은 ${shortDate(nextWorkingDay(r.last))}까지 봐 주지만, 기다리지 마세요.`;
   return `<strong>${shortDate(r.last)}</strong>까지 움직이세요.`;
 }
@@ -59,23 +61,34 @@ export const endings = (day) => endingOn(CASES, day).sort((a, b) => toldRate(a.i
 const spanDates = (b) => (b.length === 1 ? longDate(b[0]) : `${longDate(b[0])}부터 ${b[0].slice(0, 7) === b.at(-1).slice(0, 7) ? `${parts(b.at(-1))[2]}일` : longDate(b.at(-1))}`);
 /** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 여러 날이 모였으면 날짜로 적는다. */
 const agoText = (item, bases, day, today) => (bases.length === 1 && parts(bases[0])[2] === parts(day)[2] ? `꼭 ${periodName(item.months)} 전 ${day === today ? '오늘' : '이날'}, ${longDate(bases[0])}` : spanDates(bases));
+/** 쉬는 날에 끝날 기한은 다음 평일 밤으로 넘어간다(민법 제161조). 그래서 쉬는 날 장에는 그 평일에 끝나는 일을 적는다. */
+export const dueDay = nextWorkingDay;
+const nightOf = (day, today) => (isOffDay(day) ? weekdayName(dueDay(day)) : day === today ? '오늘' : '이날');
+/** 첫 화면의 제목. 쉬는 날에 열면 오늘 밤이 아니라 다음 평일 밤이다. */
+export const homeTitle = (today) => `${nightOf(today, today)} 밤 12시에<br>끝나는 기한이 있어요`;
+const DAY_WORDS = ['', '하루', '이틀', '사흘', '나흘', '닷새', '엿새', '이레', '여드레', '아흐레', '열흘'];
+/** 그 평일 밤에 며칠 치가 함께 끝나는지: 앞에 이어진 쉬는 날을 거슬러 센다. */
+function gathered(due) { let days = 1; for (let d = addDays(due, -1); isOffDay(d); d = addDays(d, -1)) days += 1; return days; }
+const HOUR_MIN = 60; const DAY_MIN = 24 * HOUR_MIN; const MINUTE_MS = 60_000;
+/** 그날 밤 12시까지 남은 시간. 하루가 넘게 남으면 분은 적지 않는다. */
+export function clockText(until, now) {
+  const [y, m, d] = parts(until); const left = Math.ceil((new Date(y, m - 1, d + 1) - now) / MINUTE_MS); const days = Math.floor(left / DAY_MIN); const hours = Math.floor((left % DAY_MIN) / HOUR_MIN); const minutes = days ? 0 : left % HOUR_MIN;
+  return `${days ? `${days}일 ` : ''}${hours ? `${hours}시간 ` : ''}${minutes ? `${minutes}분 ` : ''}남았어요`;
+}
 /** 그날 장을 남에게 보낼 때와 검색 결과에 쓰는 한 줄. */
 export function dayLine(day) {
-  const list = endings(day); if (!list.length) return `${longDate(day)}은 쉬는 날이라 끝나는 기한이 없어요.`;
-  const [first, ...rest] = list; return `${spanDates(first.bases)}에 ${first.item.short}, ${md(day)} 밤 12시에 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
+  const due = dueDay(day); const [first, ...rest] = endings(due); const off = due !== day;
+  return `${off ? `${md(day)}은 쉬는 날이에요. ` : ''}${spanDates(first.bases)}에 ${first.item.short}, ${off ? `${shortDate(due)} 밤 12시에 한꺼번에` : `${md(day)} 밤 12시에`} 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
 }
 export const dayDesc = (day) => `${dayLine(day)} 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.`;
 const NEXT_DAYS = 7;
 export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => addDays(today, i + 1)).filter((d) => !isOffDay(d)).slice(0, NEXT_DAYS).map((d) => `<li><a href="${root}d/${d}/" aria-label="${longDate(d)} 밤 12시에 끝나는 기한"><b>${parts(d)[2]}</b><span>${weekdayName(d).slice(0, 1)}</span></a></li>`).join('');
 /** 하루 한 장: 그날 밤 끝나는 기한을 적은 장. */
 export function daySheet(day, today) {
-  const [y, m, d] = parts(day); const list = endings(day);
-  const when = day === today ? '오늘' : '이날';
-  const row = ({ item, bases }) => `<li><a href="${genrank(item.slug)}" aria-label="${item.row}, AI 답 ${answersOf(item).total}편 중 ${answersOf(item).said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, day, today)}</small>${item.row}</span><span class="told">${answersOf(item).total}편 중 <b>${answersOf(item).said}편</b></span></a></li>`;
-  const body = list.length
-    ? `<p class="tonight"><span>${when} 밤 12시에 ${day < today ? '끝났어요' : '끝나요'}</span><small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`
-    : `<p class="tonight">${nothingEnds}</p><p class="rest">${shortDate(nextWorkingDay(day))}로 넘어가 한꺼번에 끝나요.</p>`;
-  return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}">
+  const [y, m, d] = parts(day); const due = dueDay(day); const list = endings(due); const days = gathered(due);
+  const row = ({ item, bases }) => `<li><a href="${genrank(item.slug)}" aria-label="${item.row}, AI 답 ${answersOf(item).total}편 중 ${answersOf(item).said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, due, today)}</small>${item.row}</span><span class="told">${answersOf(item).total}편 중 <b>${answersOf(item).said}편</b></span></a></li>`;
+  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}<p class="by"><small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
+  return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}" data-until="${due}">
   <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
   ${body}</div>`;
 }

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'; import { cpSync, mkdtempSync,
 import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from './expect.js';
 import { LAWYER_SLUGS } from '../src/questions.js';
-const WAGE = 'legal-labor-best-unpaid-wages'; const WEEKDAY = '2026-12-23'; // 쉬는 날에는 끝나는 기한이 없어 평일로 정해 둔다.
+const WAGE = 'legal-labor-best-unpaid-wages'; const WEEKDAY = '2026-12-23'; // 언제 돌려도 같은 장을 견주게 날짜를 정해 둔다.
 /** 센 답을 바꿔 임시 폴더에 쪽을 만든다. 저장해 둔 답과 dist는 건드리지 않는다. */
 async function buildWith(change) {
   const dir = mkdtempSync(join(tmpdir(), 'last-day-')); const weeks = join(dir, 'data', 'weeks'); cpSync('data/weeks', weeks, { recursive: true });

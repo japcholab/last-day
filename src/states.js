@@ -13,7 +13,7 @@ export const oldWeek = (week) => `새 주의 답을 아직 못 읽어서 ${week}
 export const emptyAnswer = '이번 주 답이 비어 있었어요';
 export const vagueAnswer = '기한이 있다고만 했어요';
 export const noDeadline = '기한 말이 없어요';
-export const nothingEnds = '쉬는 날이라 끝나는 기한이 없어요';
+export const movedOver = (days) => `쉬는 날 몫까지 ${days} 치가 한꺼번에 끝나요.`;
 
 export const offline = '인터넷이 끊겼어요. 날짜 계산과 내 일은 그대로 쓸 수 있어요.';
 export const cannotSave = '이 브라우저에는 저장할 수 없어요. 달력에 넣어 두세요.';

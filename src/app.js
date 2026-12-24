@@ -1,12 +1,12 @@
 import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
 import { CASES } from './cases.js';
 import { LENGTHS } from './questions.js';
-import { findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
+import { exampleOf, findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, dayLine, daySheet, lawBlock, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
+import { answerBlock, callBlock, callLines, clockText, dayLine, daySheet, homeTitle, lawBlock, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -15,10 +15,11 @@ const TEAR_MS = 460;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let today = todayKey();
 let item = CASES.find((c) => c.id === document.body.dataset.case) || CASES[0];
-let base = item.example;
+let base = exampleOf(item, today);
 let isExample = true;
 let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine': 내 일의 마지막 날
 let day = document.body.dataset.day || today;
+const isHome = mode === 'day' && !document.body.dataset.day; // 첫 화면. 제목이 오늘에 맞춰 바뀐다.
 
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => CASES.some((c) => c.id === x.id) && isDayKey(x.base)); } catch { return []; } },
@@ -34,6 +35,7 @@ function say(text) { const t = toast; t.textContent = text; t.classList.add('sho
 function draw(tear) {
   const r = solve(item, base, today); const mine = mode === 'mine';
   const next = mine ? { key: r.last, html: sheet(item, r) } : { key: `day-${day}`, html: daySheet(day, today) };
+  const h1 = $('h1'); if (isHome && h1.innerHTML !== homeTitle(today)) h1.innerHTML = homeTitle(today);
   const pad = $('#pad');
   const old = pad.querySelector('.sheet:not(.torn)');
   if (old && old.dataset.key !== next.key && tear && !still) {
@@ -66,7 +68,7 @@ function drawMine() {
   if (!list.length) box?.remove(); else if (!box) intro.insertAdjacentHTML('beforeend', '<section id="mine" aria-label="내 일"><ul></ul></section>');
   if (list.length) $('#mine ul').innerHTML = list.map((x, i) => {
     const c = CASES.find((k) => k.id === x.id); const r = solve(c, x.base, today); const torn = x.seen - r.left;
-    return `<li><button type="button" data-open="${i}"><span class="mini">${Number(r.last.slice(8))}</span><span><b>${c.name}</b>${r.left < 0 ? '마지막 날이 지났어요' : `${r.left}장 남았어요`}${torn > 0 ? ` · 지난번보다 ${torn}장 줄었어요` : ''}</span><span class="done">${c.steps.length}단계 중 ${(x.done || []).length}</span></button></li>`;
+    return `<li><button type="button" data-open="${i}"><span class="mini">${Number(r.last.slice(8))}</span><span><b>${c.name}</b>${r.left < 0 ? '마지막 날이 지났어요' : r.left ? `${r.left}장 남았어요` : '오늘이 마지막 날이에요'}${torn > 0 ? ` · 지난번보다 ${torn}장 줄었어요` : ''}</span><span class="done">${c.steps.length}단계 중 ${(x.done || []).length}</span></button></li>`;
   }).join('');
   $('#mine-count').textContent = `내 일 ${list.length}`; $('#mine-count').hidden = !list.length;
 }
@@ -78,13 +80,12 @@ const tear = () => { day = addDays(day, 1); draw(true); };
 $('#tear').addEventListener('click', tear);
 enableSwipe($('#pad'), () => mode === 'day', tear);
 
-/** 오늘 장에는 밤 12시까지 남은 시간을 적는다. 12시가 지나면 장이 저절로 뜯긴다. */
-const MINUTE = 60_000; const CLOCK_MS = 10_000;
+/** 오늘 장에는 그 일들이 끝나는 밤 12시까지 남은 시간을 적는다. 12시가 지나면 장이 저절로 뜯긴다. */
+const CLOCK_MS = 10_000;
 function drawClock() {
-  const tonight = mode === 'day' && day === today && $('#pad .sheet:not(.torn) .ends') && $('#pad .sheet:not(.torn) .tonight'); if (!tonight) return;
-  if (!tonight.nextElementSibling.matches('.clock')) tonight.insertAdjacentHTML('afterend', '<p class="clock"></p>');
-  const box = tonight.nextElementSibling; const now = new Date(); const minutes = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / MINUTE); const hours = Math.floor(minutes / 60);
-  box.textContent = `${hours ? `${hours}시간 ` : ''}${minutes % 60 ? `${minutes % 60}분 ` : ''}남았어요`;
+  const by = mode === 'day' && day === today && $('#pad .sheet:not(.torn) .by'); if (!by) return;
+  if (!by.querySelector('.clock')) by.insertAdjacentHTML('afterbegin', '<b class="clock"></b>');
+  by.querySelector('.clock').textContent = clockText(by.closest('.sheet').dataset.until, new Date());
 }
 setInterval(() => {
   const now = todayKey(); if (now === today) { drawClock(); return; }
@@ -124,7 +125,7 @@ $('#date').addEventListener('change', (e) => {
   if (e.target.value > today) { e.target.value = base; say(futureDay); return; }
   base = e.target.value; isExample = false; goMine();
 });
-$('#case').addEventListener('change', (e) => { item = CASES.find((c) => c.id === e.target.value); if (isExample) { base = item.example; $('#date').value = base; } goMine(); });
+$('#case').addEventListener('change', (e) => { item = CASES.find((c) => c.id === e.target.value); if (isExample) { base = exampleOf(item, today); $('#date').value = base; } goMine(); });
 
 const icsDate = (k) => k.replaceAll('-', '');
 function makeCalendar() {

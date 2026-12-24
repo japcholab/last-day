@@ -1,4 +1,4 @@
-import { addDays, diffDays, endOfMonthsPeriod, parts, weekday } from './dates.js';
+import { addDays, dayKey, daysInMonth, diffDays, endOfMonthsPeriod, parts, shiftMonth, weekday } from './dates.js';
 import { HOLIDAY_YEARS, isOffDay, nextWorkingDay } from './holidays.js';
 
 const WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -9,11 +9,20 @@ export const comma = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 
 /** 법으로 정해진 마지막 날(last)과, 그날이 쉬는 날이면 그 전에 움직여야 할 평일(work). */
 export function solve(item, base, today) {
-  const last = endOfMonthsPeriod(base, item.months);
-  let work = last;
+  const end = endOfMonthsPeriod(base, item.months);
+  let work = end;
   // 법은 쉬는 날이면 다음 평일까지로 보지만, 여기서는 일부러 더 이른 평일을 알려 준다.
   while (Number(work.slice(0, 4)) <= HOLIDAY_YEARS.last && isOffDay(work)) work = addDays(work, -1);
-  return { last, work, total: diffDays(base, last), left: diffDays(today, last), leftWork: diffDays(today, work), off: work !== last };
+  // 그 평일마저 지났으면 아직 끝난 것이 아니다. 법이 봐 주는 다음 평일이 마지막 날이 된다(민법 제161조).
+  const moved = work !== end && work < today; const last = moved ? nextWorkingDay(end) : end; if (moved) work = last;
+  return { last, work, total: diffDays(base, last), left: diffDays(today, last), leftWork: diffDays(today, work), off: work !== last, moved };
+}
+const EXAMPLE_LEFT = 7;
+/** 처음에 보기로 적어 두는 날짜. 마지막 날이 이레 안으로 다가오면 한 달씩 뒤로 옮긴다. 보기가 지난 날이 되면 "지났어요"부터 보이기 때문이다. */
+export function exampleOf(item, today) {
+  const [y, m, d] = parts(item.example); let base = item.example;
+  for (let k = 1; solve(item, base, today).left < EXAMPLE_LEFT; k += 1) { const t = shiftMonth(y, m, k); base = dayKey(t.year, t.month, Math.min(d, daysInMonth(t.year, t.month))); }
+  return base;
 }
 
 /** 그날 밤 12시에 끝나는 기한. 쉬는 날에 끝날 기한은 다음 평일로 넘어가므로(민법 제161조) 평일 장에 모인다. */

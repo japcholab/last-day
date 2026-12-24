@@ -38,7 +38,7 @@ if (existsSync(join(DATA, 'status.json'))) { mkdirSync(`${OUT}/data`, { recursiv
 cpSync('src/style.css', `${OUT}/style.css`);
 try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.warn('공유 그림이 없어요. scripts/og.mjs를 먼저 실행하세요.'); }
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
-const { CASES, COUNTED } = await load('cases'); const { solve, longDate, periodName, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
+const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodName, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
 const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript } = await load('states');
 const v = await load('view'); const today = todayKey();
 /** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
@@ -46,11 +46,12 @@ const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(tod
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. */
 function page(item, { day = null } = {}) {
   const isHome = !item; const home = isHome && !day; item ??= CASES[0]; const at = day || today;
-  const root = home ? './' : day ? '../../' : '../'; const r = solve(item, item.example, today);
-  const title = home ? '마지막 날: 오늘 밤 12시에 끝나는 기한' : day ? `${longDate(day)} 밤 12시에 끝나는 법정 기한 | 마지막 날` : `${item.name}, 마지막 날은 언제일까요? | 마지막 날`;
+  const root = home ? './' : day ? '../../' : '../'; const base = exampleOf(item, today); const r = solve(item, base, today);
+  const due = day && v.dueDay(day); // 쉬는 날 쪽은 기한이 넘어간 다음 평일을 제목에 적는다.
+  const title = home ? '마지막 날: 밤 12시에 끝나는 법정 기한, 하루 한 장' : day ? (due === day ? `${longDate(day)} 밤 12시에 끝나는 법정 기한 | 마지막 날` : `${longDate(day)}은 쉬는 날, 기한은 ${v.monthDay(due)} 밤 12시에 끝나요 | 마지막 날`) : `${item.name}, 마지막 날은 언제일까요? | 마지막 날`;
   const desc = home ? '못 받은 월급, 권리금, 해고, 상속. 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요. AI가 변호사를 추천하면서 빠뜨린 날짜예요.' : day ? v.dayDesc(day) : `${item.right}은 ${periodName(item.months)} 안이에요(${item.law}). 날짜를 고르면 며칠 남았는지 보여 드려요. AI 답 ${item.total}편 중 기한을 정확히 말한 답은 ${item.said}편이었어요.`;
-  const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(day.slice(8))}` : item.id}.png`;
-  const h1 = home ? '오늘 밤 12시에<br>끝나는 기한이 있어요' : day ? `${v.monthDay(day)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
+  const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
+  const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
   const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 청구할 수 있나요?`, `${item.right}은 ${periodName(item.months)} 안이에요(${item.law}). ${item.trap}`);
   return `${head({ title, desc, url, og, root, ld })}
 <body data-case="${item.id}" data-mode="${isHome ? 'day' : 'mine'}"${day ? ` data-day="${day}"` : ''}><header><a href="${root}">마지막 날</a><a href="#mine" id="mine-count" hidden>내 일 보기</a></header>
@@ -62,7 +63,7 @@ function page(item, { day = null } = {}) {
 <p class="except" id="except"${isHome ? '' : ' hidden'}>그사이 소송을 냈거나 상대가 갚겠다고 했다면 더 늦게 끝날 수 있어요.</p>
 <div class="flips"><div id="flip"${isHome ? '' : ' hidden'}><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send"${isHome ? '' : ' hidden'}>이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="legend" id="legend"${isHome ? '' : ' hidden'}>AI가 기한을 자주 빠뜨린 일부터 적었어요. 며칠, 몇 년인지까지 말한 답만 셌고, 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.spanLabel} 측정</p></div>
-<div>${isHome ? '' : `<section id="result">${v.resultBlock(item, item.example, r, today)}</section>\n`}<section class="finder"><h2>내 일은 언제 끝날까요?</h2><div class="say"><span class="pick"><span id="date-text">${longDate(item.example)}</span><input type="date" id="date" min="2015-01-01" value="${item.example}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
+<div>${isHome ? '' : `<section id="result">${v.resultBlock(item, base, r, today)}</section>\n`}<section class="finder"><h2>내 일은 언제 끝날까요?</h2><div class="say"><span class="pick"><span id="date-text">${longDate(base)}</span><input type="date" id="date" min="2015-01-01" value="${base}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
 <label class="btn ghost photo" for="photo">날짜가 기억나지 않으면 사진으로 찾기</label></section></div></main>
 <div class="paper">
@@ -70,7 +71,7 @@ function page(item, { day = null } = {}) {
 ${isHome ? `<section class="block">${v.countedBlock(root)}</section>
 <section class="block" id="until">${v.untilAsked()}${v.readingBlock()}</section>` : ''}
 <section class="block"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>
-<section class="block"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, item.example, r)}</div></section>
+<section class="block"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, base, r)}</div></section>
 <section class="block"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>
 <section class="block"><h2>마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>
 <section class="block no-print"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>
@@ -89,7 +90,7 @@ for (const c of COUNTED) put(`q/${c.slug}/`, questionPage({ ...c, ...measured.qu
 const ais = AIS.map((a) => ({ ...a, ...measured.ais?.find((x) => x.model === a.model) })).filter((a) => a.long);
 for (const a of ais) put(`ai/${a.id}/`, aiPage(a, { v, site: SITE, og: `${SITE}/og/ai-${a.id}.png`, counted: COUNTED, ais, span: measured.span }));
 for (let d = FIRST_DAY; d <= addDays(today, DAYS_AHEAD); d = addDays(d, 1)) put(`d/${d}/`, page(null, { day: d }));
-// 쉬는 날에는 끝나는 기한이 없어 검색에 올리지 않는다.
+// 쉬는 날 쪽은 다음 평일 쪽과 내용이 같아 검색에 올리지 않는다.
 const listed = [...pages.keys()].filter((p) => !(p.startsWith('d/') && isOffDay(p.slice(2, 12))));
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>`);
 writeFileSync(`${OUT}/llms.txt`, llmsText({ site: SITE, cases: CASES, counted: COUNTED, questions: measured.questions, period: (c) => periodName(c.months), span: v.spanLabel }));

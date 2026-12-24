@@ -14,7 +14,7 @@ a{color:inherit;text-underline-offset:3px}
 button,select,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 main,header,footer{max-width:480px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:6px;font-size:15px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:2px;font-size:15px}
 header a{text-decoration:none;font-weight:700;display:flex;align-items:center;min-height:44px}
 h1,h2,h3{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.045em;line-height:1.28;text-wrap:balance}
 h1{font-size:31px;margin-top:14px}
@@ -34,7 +34,7 @@ h3{font-size:20px;margin-top:40px}
 .gap .six{display:grid;grid-template-columns:repeat(3,15px);margin-top:3px}
 .gap small{font-size:13px;color:#3b3420;white-space:nowrap}
 /* 일력: 이 서비스의 얼굴. 쇠못, 검은 띠, 절취선, 남은 장의 두께까지 그림 없이 CSS로 그린다. */
-.wall{margin:26px 0 0;position:relative;padding-top:10px}
+.wall{margin:20px 0 0;position:relative;padding-top:10px}
 .nail{position:absolute;left:50%;top:-2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);z-index:4}
 .bind{height:26px;background:var(--ink);position:relative;z-index:3}
 .bind::before,.bind::after{content:"";position:absolute;top:9px;width:26px;height:7px;background:#b9b6ab}
@@ -54,14 +54,15 @@ h3{font-size:20px;margin-top:40px}
 .torn{position:absolute;inset:0;z-index:2;transform-origin:12% 0;animation:tear 460ms cubic-bezier(.4,0,.8,.4) forwards}
 @keyframes tear{18%{transform:rotate(-2.4deg) translateY(6px)}82%{opacity:1}100%{transform:rotate(17deg) translate(46%,125%);opacity:0}}
 /* 하루 한 장: 날짜 숫자가 가장 크고, 그다음 '오늘 밤 12시', 그다음 끝나는 일. */
-.day{text-align:left;padding:14px 20px 12px}
+.day{text-align:left;padding:14px 20px 4px}
 .day-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--c);padding-bottom:10px}
 .day .sheet-day{font-size:min(35vw,150px);margin:4px 0 2px;line-height:.86}
 .day-side{display:grid;text-align:right;font:900 19px/1.45 "Noto Serif KR",serif;letter-spacing:-.03em}
 .day-side b{font-size:25px;letter-spacing:.02em}
-.tonight{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font:900 21px/1.35 "Noto Serif KR",serif;letter-spacing:-.04em;color:var(--red)}
-.rest{color:var(--ink);padding:6px 0 18px}
-.tonight small{font:400 13px/1.4 "IBM Plex Sans KR",sans-serif;letter-spacing:0;color:var(--soft);white-space:nowrap}
+.tonight{margin-top:11px;font:900 min(23px,6.3vw)/1.35 "Noto Serif KR",serif;letter-spacing:-.04em;color:var(--red)}
+.rest{color:var(--ink);font-size:14px;line-height:1.5}
+.by{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px}
+.by small{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap}
 .ends{list-style:none;padding:0;color:var(--ink)}
 .ends a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;font-weight:700;line-height:1.4;border-bottom:1px solid var(--edge)}
 .ends small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
@@ -148,7 +149,6 @@ textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14
 .done{white-space:nowrap}
 /* 남은 시간, 밀어 뜯기 */
 .clock{color:var(--red);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.day .clock{margin-top:2px}
 #pad{touch-action:pan-y}
 #pad:has(.held){background:var(--paper)}
 .sheet.held{cursor:grabbing;user-select:none;transform-origin:50% 0}

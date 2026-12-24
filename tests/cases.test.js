@@ -10,7 +10,7 @@ describe('사건별 마지막 날', () => {
   it('윤년 2월 29일 월급은 2월 28일에 끝난다', () => expect(solve(of('wage'), '2024-02-29', '2026-12-22').last).toBe('2027-02-28'));
   it('11월 30일 해고는 2월 말일에 끝난다', () => expect(solve(of('dismissal'), '2026-11-30', '2026-12-22').last).toBe('2027-02-28'));
   it('이혼 재산분할은 2년이다', () => expect(solve(of('divorce'), '2025-06-20', '2026-12-22').last).toBe('2027-06-20'));
-  it('지난 날짜는 음수로 센다', () => expect(solve(of('wage'), '2023-05-10', '2026-12-22').left).toBe(-226));
+  it('지난 날짜는 음수로 센다', () => { expect(solve(of('wage'), '2023-05-12', '2026-12-22').left).toBe(-224); expect(solve(of('wage'), '2023-05-10', '2026-12-22').left).toBe(-225); }); // 5월 10일은 일요일이라 11일부터 센다.
 });
 describe('법 조문', () => {
   it('조문 자리에는 기한이 적힌 법 문장이 나온다', () => CASES.forEach((c) => { expect([c.id, /(\d년|3개월|3월)/.test(c.text) && c.text.endsWith('다.')]).toEqual([c.id, true]); expect(c.text === c.ask || c.text === c.asked).toBe(false); }));
