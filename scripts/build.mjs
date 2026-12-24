@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
 import { DATA, panelOf, savedWeeks, tally } from './count.mjs';
 import { ACCIDENT_SLUGS, LAWYER_SLUGS, LONG_SLUGS, SHORT_SLUGS, SLUGS } from '../src/questions.js';
-import { aiPage, answerLd, appLd, head, footer, llmsText, questionPage } from './pages.mjs';
+import { aiPage, answerLd, appLd, head, footer, llmsText, questionPage } from './pages.mjs'; import { OWNER } from './notify.mjs';
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
@@ -94,7 +94,11 @@ for (const a of ais) put(`ai/${a.id}/`, aiPage(a, { v, site: SITE, og: `${SITE}/
 for (let d = FIRST_DAY; d <= addDays(today, DAYS_AHEAD); d = addDays(d, 1)) put(`d/${d}/`, page(null, { day: d }));
 // 쉬는 날 쪽은 다음 평일 쪽과 내용이 같아 검색에 올리지 않는다.
 const listed = [...pages.keys()].filter((p) => !(p.startsWith('d/') && isOffDay(p.slice(2, 12))));
-writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('')}</urlset>`);
+/** 쪽마다 바뀐 날: 일력과 일마다의 쪽은 매일, 질문과 AI 쪽은 새 답을 센 날, 날짜 쪽은 처음 올린 날과 새 답을 센 날 가운데 늦은 날. */
+const counted = todayKey(new Date(savedWeeks()[0].countedAt)); const later = (...days) => days.sort().at(-1);
+const changed = (p) => (p.startsWith('d/') ? later(FIRST_DAY, addDays(p.slice(2, 12), -DAYS_AHEAD), counted) : /^(q|ai)\//.test(p) ? counted : today);
+writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${SITE}/${p}</loc><lastmod>${changed(p)}</lastmod></url>`).join('')}</urlset>`);
 writeFileSync(`${OUT}/llms.txt`, llmsText({ site: SITE, cases: CASES, counted: COUNTED, questions: measured.questions, period: (c) => periodName(c.months), span: v.spanLabel }));
+writeFileSync(`${OUT}/${OWNER}.txt`, OWNER);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`쪽 ${pages.size}개(일 ${CASES.length}, 질문 ${COUNTED.length}, AI ${ais.length}, 날짜 ${[...pages.keys()].filter((p) => p.startsWith('d/')).length}), 답은 API로 받은 ${measured.week} 주`);

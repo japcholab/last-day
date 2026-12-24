@@ -22,7 +22,7 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve   # http://localhost:4173
-npm test                         # 132개
+npm test                         # 137개
 npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 ```
 
@@ -101,7 +101,7 @@ main{max-width:480px;padding:0 24px}
 | [/{일}/](https://japcholab.github.io/last-day/wage/) 9개 | 못 받은 월급, 마지막 날은 언제일까요? |
 | [/d/{날짜}/](https://japcholab.github.io/last-day/d/2026-12-28/) 날짜마다 | 2026년 12월 28일 밤 12시에 끝나는 법정 기한 |
 
-AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 둡니다. 12월 22일에 공개했으니 12월 27일 주부터, 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
+AI는 읽은 글로 답합니다. 그래서 질문과 답을 구조화 데이터(FAQPage)와 [llms.txt](https://japcholab.github.io/last-day/llms.txt)로도 두고, 매일 바뀐 쪽을 네이버와 Bing에 알립니다(`scripts/notify.mjs`). 12월 22일에 공개했으니 12월 27일 주부터, 이 일력을 출처로 적은 답이 생겼는지 매주 세어 첫 쪽에 적습니다(`src/cited.js`). GenRank.com으로 AI 답의 빈칸을 찾고, 채우고, 다시 재는 순서입니다.
 
 ## 빈 결과, 느린 응답, 오류
 
