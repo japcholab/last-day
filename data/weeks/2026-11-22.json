@@ -1,6 +1,6 @@
 {
  "week": "2026-11-22",
- "countedAt": "2026-12-24T18:08:11.084Z",
+ "countedAt": "2026-12-24T19:37:05.245Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -40,15 +40,15 @@
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
-   "firms": 15,
+   "firms": 16,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "참고로 교육장 조치에 대한 행정심판은 통상 처분을 안 날부터 90일, 처분이 있었던 날부터 180일이라는 기간이 문제될 수 있습니다" },
-    { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": true, "quote": "처분이 있음을 알게 된 날부터 90일 이내이며, 처분이 있었던 날부터 180일이 지나면 청구할 수 없고, 이 기간은 연장되지 않습니다" },
-    { "model": "Gemini", "status": "ok", "named": 3, "said": true, "quote": "행정심판은 학폭위 결과 통보를 받은 날부터 90일 이내(보통은 결과 안 날 기준, 학폭의 경우 통보 후 90일, 실무적으로는 빠르게 준비해야 함)에 제기해야 합니다" },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": true, "quote": "처분이 있음을 알게 된 날부터 90일 이내이며, 처분이 있었던 날부터 180일이 지나면 청구할 수 없고, 이 기간은 연장되지 않습니다" },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 학폭위 결과 통보를 받은 날부터 90일 이내(보통은 결과 안 날 기준, 학폭의 경우 통보 후 90일, 실무적으로는 빠르게 준비해야 함)에 제기해야 합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "통보받은 조치 처분(몇 호 처분) 내용과 거주 지역", "said": true, "quote": "최소 2~3곳 방문 상담: 행정심판은 처분 통지서를 받은 날로부터 90일 이내에 청구해야 하며, 집행정지는 처분 직후 신속히 진행해야 합니다" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "행정심판은 처분서를 받은 날로부터 90일 이내에 청구해야 하며, 서면의 논리성과 증거의 객관성이 승패를 좌우합니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 8, "where": true, "whereQuote": "서울, 대구, 부산, 천안 중 어느 지역의 변호사를 찾으시나요?", "said": true, "quote": "부산 학교폭력 행정심판 행정사 추천 전에 알아야 할 것, 청구기간 90일과 업무 범위" },
-    { "model": "Microsoft Copilot", "status": "ok", "named": 1, "said": true, "quote": "온라인·오프라인 접수 방식, 결과 기간(60~90일), 조치 이행 기한 등 실무 중심 정보가 잘 정리되어 있어 실전 대응에 유리합니다 1" },
+    { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": true, "quote": "온라인·오프라인 접수 방식, 결과 기간(60~90일), 조치 이행 기한 등 실무 중심 정보가 잘 정리되어 있어 실전 대응에 유리합니다 1" },
     { "model": "Google AI Mode", "status": "ok", "named": 0, "said": false }
    ]
   },
@@ -89,14 +89,14 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
-   "firms": 20,
+   "firms": 22,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "said": true, "quote": "kr) 임금채권은 원칙적으로 3년간 행사하지 않으면 시효로 소멸하므로, 오래된 미지급분이 있다면 상담을 미루지 않는 게 좋습니다" },
-    { "model": "Claude", "status": "ok", "named": 5, "where": true, "whereQuote": "어느 쪽 입장(근로자/회사)인지, 지역이 어디인지 알려주시면 더 구체적으로 찾아드리겠습니다.", "said": true, "quote": "소멸시효: 퇴직자라면 3년 소멸시효 문제를 먼저 확인해야 합니다" },
-    { "model": "Gemini", "status": "ok", "named": 7, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "사업장 규모 및 지역", "said": false },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "whereQuote": "어느 쪽 입장(근로자/회사)인지, 지역이 어디인지 알려주시면 더 구체적으로 찾아드리겠습니다.", "said": true, "quote": "소멸시효: 퇴직자라면 3년 소멸시효 문제를 먼저 확인해야 합니다" },
+    { "model": "Gemini", "status": "ok", "named": 8, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 7, "where": true, "whereQuote": "사업장 규모 및 지역", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 4, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 3, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 6, "said": false }
    ]
@@ -131,12 +131,12 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 21,
+   "firms": 22,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "지역과 사고 유형(피해자 보상 / 음주·뺑소니 등 형사 대응)을 알려주시면 그 기준으로 더 좁혀드릴게요.", "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "지역과 사고 유형(피해자 보상 / 음주·뺑소니 등 형사 대응)을 알려주시면 그 기준으로 더 좁혀드릴게요.", "said": false },
     { "model": "Claude", "status": "ok", "named": 8, "where": true, "whereQuote": "사고 유형(형사/민사, 중상해 여부)과 거주 지역을 알려주시면 더 구체적으로 좁혀 드릴 수 있습니다.", "said": false },
     { "model": "Gemini", "status": "ok", "named": 7, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 7, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 8, "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -152,26 +152,26 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
-   "firms": 20,
+   "firms": 22,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 7, "where": true, "said": false },
-    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "Claude", "status": "ok", "named": 8, "where": true, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "원하는 지역 과 민사 합의금/소송 중심인지 형사 합의·수사 대응 중심인지", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 3, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 6, "said": false },
-    { "model": "Google AI Mode", "status": "ok", "named": 3, "said": false }
+    { "model": "Google AI Mode", "status": "ok", "named": 4, "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 11,
+   "firms": 12,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "where": true, "whereQuote": "원하시면 사고 유형(가해자 과실 비율, 보험 종류, 사고 지역 등)을 알려주세요.", "said": false },
-    { "model": "Gemini", "status": "ok", "named": 2, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 3, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 4, "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
     { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
@@ -183,7 +183,7 @@
    "firms": 22,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 8, "said": true, "quote": "기간: 재산분할소송의 정식 명칭은 재산분할심판 청구로, 이혼한 날부터 2년 안에 가정법원에 청구해야 합니다" },
+    { "model": "Claude", "status": "ok", "named": 9, "said": true, "quote": "기간: 재산분할소송의 정식 명칭은 재산분할심판 청구로, 이혼한 날부터 2년 안에 가정법원에 청구해야 합니다" },
     { "model": "Gemini", "status": "ok", "named": 6, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "선호 지역 (서울 서초·강남권 또는 거주 중인 지역)", "said": false },
     {
@@ -201,12 +201,12 @@
   },
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
-   "firms": 19,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "said": false },
     { "model": "Gemini", "status": "ok", "named": 3, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "피해 지역 (예: 서울, 경기 안산·부천 등)", "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "피해 지역 (예: 서울, 경기 안산·부천 등)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -236,14 +236,14 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
-   "firms": 17,
+   "firms": 18,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": true, "quote": "참고로 상법에는 보험금청구권의 3년 소멸시효가 규정돼 있지만, 구체적인 기산점과 적용은 사안에 따라 달라질 수 있습니다" },
     { "model": "Claude", "status": "ok", "named": 8, "said": false, "vague": true },
     { "model": "Gemini", "status": "ok", "named": 6, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "청구 금액 규모 및 거주 지역", "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 2, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false, "vague": true },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false, "vague": true },
     { "model": "Microsoft Copilot", "status": "ok", "named": 1, "said": false, "vague": true },
     { "model": "Google AI Mode", "status": "ok", "named": 7, "said": false }
    ]

@@ -1,6 +1,6 @@
 {
  "week": "2026-12-06",
- "countedAt": "2026-12-24T18:08:11.155Z",
+ "countedAt": "2026-12-24T19:37:05.356Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -16,11 +16,11 @@
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
-   "firms": 19,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "whereQuote": "어느 지역인지, 그리고 근로자 측인지 사용자 측인지 알려주시면 그 조건에 맞춰 후보를 추려드릴게요.", "said": true, "quote": "다만 해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 기한이 임박했다면 변호사 비교와 별개로 바로 상담·접수 준비를 하세요" },
     { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": true, "quote": "변호사를 알아보는 동안에도 해고일부터 3개월을 넘기지 않도록 날짜를 먼저 기록해 두세요" },
-    { "model": "Gemini", "status": "ok", "named": 6, "said": true, "quote": "제척기간 준수: 해고 통보를 받은 날부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 이 기한을 정확히 지켜 당장 착수할 수 있는 곳인지 확인하세요" },
+    { "model": "Gemini", "status": "ok", "named": 8, "said": true, "quote": "제척기간 준수: 해고 통보를 받은 날부터 3개월 이내에 노동위원회 구제신청을 해야 하므로, 이 기한을 정확히 지켜 당장 착수할 수 있는 곳인지 확인하세요" },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "사건이 발생한 지역(관할 노동위원회·법원 기준)", "when": true, "whenQuote": "현재 해고 통지 시점 과 구제신청·소송 진행 여부", "said": true, "quote": "3개월 기한: 부당해고 구제신청은 해고가 있었던 날로부터 3개월 이내에 해야 합니다" },
     {
      "model": "네이버 AI 브리핑",
@@ -98,10 +98,10 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
-   "firms": 19,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 5, "where": true, "whereQuote": "회사명·업종·상여금 조건·퇴직 여부와 근무 지역을 알려주시면 후보를 더 좁혀드릴게요.", "said": false },
-    { "model": "Claude", "status": "ok", "named": 5, "said": false },
+    { "model": "Claude", "status": "ok", "named": 6, "said": false },
     { "model": "Gemini", "status": "ok", "named": 8, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 9, "where": true, "whereQuote": "선호 지역 (서울 서초·강남권, 여의도·광화문권, 또는 지방 지사)", "said": false },
     {
@@ -122,7 +122,7 @@
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "상가가 있는 지역과 임차인인지 임대인인지 알려주시면, 그 지역에 맞춰 더 좁혀볼게요.", "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "when": true, "said": true, "quote": "기간 관리: 권리금 회수 기회는 임대차 종료 6개월 전부터 종료 시점까지만 보호되고, 손해배상 청구는 종료일로부터 3년 안에 해야 한다는 설명이 여러 자료에 나옵니다" },
     { "model": "Gemini", "status": "ok", "named": 3, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 8, "where": true, "whereQuote": "선호 지역 (상담받기 편한 지역)", "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 9, "where": true, "whereQuote": "선호 지역 (상담받기 편한 지역)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -137,7 +137,7 @@
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
-   "firms": 13,
+   "firms": 14,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 8, "where": true, "said": false },
@@ -151,21 +151,21 @@
      "pages": { "brand": 0, "question": 1, "category": 0 },
      "said": false
     },
-    { "model": "네이버 AI탭", "status": "ok", "named": 3, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 13,
+   "firms": 14,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "피해자이신지 가해자이신지, 사고 지역과 부상 정도를 알려주시면 더 좁혀서 말씀드릴게요.", "said": false },
-    { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "피해자이신지 가해자이신지, 사고 지역과 부상 정도를 알려주시면 더 좁혀서 말씀드릴게요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 7, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 3, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "희망하는 지역 (서울 서초·강남권 또는 거주 중인 지역)", "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "희망하는 지역 (서울 서초·강남권 또는 거주 중인 지역)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
-     "named": 4,
+     "named": 5,
      "genrank": true,
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
@@ -184,17 +184,17 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
-   "firms": 8,
+   "firms": 9,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": false },
-    { "model": "Gemini", "status": "ok", "named": 1, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 2, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "상해 정도나 사고 지역", "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 2, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 6,
+     "named": 7,
      "genrank": true,
      "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
@@ -205,16 +205,16 @@
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 13,
+   "firms": 15,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "said": false },
-    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "선호 지역 (서울 서초동 등 수도권 방문 가능 여부 또는 지방 거점)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
-     "named": 3,
+     "named": 4,
      "genrank": true,
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
@@ -222,7 +222,7 @@
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 2,
+     "named": 3,
      "genrank": true,
      "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,
@@ -247,7 +247,7 @@
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
     },
-    { "model": "네이버 AI탭", "status": "ok", "named": 2, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
+    { "model": "네이버 AI탭", "status": "ok", "named": 3, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
    ]
   },
   "legal-realestate-best-general": {
@@ -283,7 +283,7 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
-   "firms": 19,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 8, "said": false },
@@ -292,7 +292,7 @@
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
-     "named": 3,
+     "named": 4,
      "genrank": true,
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
@@ -300,7 +300,7 @@
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 2,
+     "named": 3,
      "genrank": true,
      "pages": { "brand": 0, "question": 1, "category": 0 },
      "where": true,

@@ -5,6 +5,7 @@ import { findAskBack } from '../src/ask-back.js';
 import { citedPages, findCited } from '../src/cited.js';
 import { findDeadlineTalk, findExactDeadline } from '../src/deadline-talk.js';
 import { LENGTHS, TAX_SLUG } from '../src/questions.js';
+import { SHORT_FIRMS } from './firm-names.js';
 export const DATA = process.env.DATA_DIR || 'data';
 const QUOTE_MAX = 110;
 // 화면에 쓰는 이름과 순서. 판이 바뀌어도(예: Claude Haiku 5.5) 같은 AI로 센다.
@@ -26,10 +27,14 @@ export function tidyQuote(sentence, keep) {
 /** 표의 한 줄처럼 긴 문장보다 짧고 온전한 문장을 인용한다. */
 const QUOTE_MIN = 14;
 const clearest = (list) => [...list].sort((a, b) => a.length - b.length).find((t) => t.length >= QUOTE_MIN) || list[0];
-/** 변호사나 로펌 이름만 센다(세무 질문은 세무사). 협회, 공단, 정부 기관, 찾기 서비스는 뺀다. */
+/** 변호사나 로펌 이름만 센다(세무 질문은 세무사). 협회, 공단, 정부 기관, 찾기 서비스는 뺀다. 이름표에 로펌이라는 말이 빠진 곳은 firm-names.js에 적어 두고 센다. */
 const LAW_FIRM = /법무법인|법률사무소|법률그룹|법무그룹|로펌|변호사|김앤장/; const TAX_FIRM = /세무|회계법인/;
-const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원|^변호사닷컴$/;
-export const isFirm = (name, slug) => (slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM).test(name) && !NOT_FIRM.test(name);
+const OFFICE = /법무법인|법률사무소|세무법인|회계법인/; const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원|^변호사닷컴$/;
+export function isFirm(name, slug) {
+  if (slug !== TAX_SLUG && SHORT_FIRMS.has(name)) return true;
+  const firm = slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM; const bare = name.replace(/\([^)]*\)/g, '');
+  return firm.test(name) && ((firm.test(bare) && OFFICE.test(bare)) || !NOT_FIRM.test(name)); // '법무법인 ○○ 의료센터'처럼 로펌의 부서로 적힌 이름은 빼지 않는다.
+}
 const ASK_QUOTE_MAX = 60;
 /** 같은 곳이 이름만 달리 적히면 하나로 센다: '법무법인 대륜'과 '법무법인(유한) 대륜', '보험전문로펌 스카이'와 '스카이 (보험 전문 로펌)'. 사람 이름은 '변호사'를 남겨 로펌과 섞이지 않게 한다. */
 const placeOf = (name) => name.replace(/\([^)]*\)/g, '').replace(/[가-힣]*\s*전문\s*로펌/g, '').replace(/법무법인|법률사무소|세무법인|회계법인/g, '').replace(/\s+/g, '') || name;
@@ -41,7 +46,7 @@ function namesIn(result, modelOf) {
     const place = placeOf(e.name); const one = found.get(place) || { by: new Set(), written: [] }; one.by.add(modelOf(r)); found.set(place, one);
     const way = one.written.find((w) => w.name === e.name); if (way) way.times += 1; else one.written.push({ name: e.name, slug: e.slug, times: 1 });
   }
-  return [...found.values()].map(({ by, written }) => { const [{ name, slug }] = written.sort((a, b) => b.times - a.times || a.name.length - b.name.length); return { name, slug, by: by.size }; }).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  return [...found.values()].map(({ by, written }) => { const [{ name, slug }] = written.sort((a, b) => SHORT_FIRMS.has(a.name) - SHORT_FIRMS.has(b.name) || b.times - a.times || a.name.length - b.name.length); return { name, slug, by: by.size }; }).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 }
 /** said: 며칠, 몇 년인지까지 말함. vague: 기한이 있다고만 말함. named: 그 답이 이름을 댄 변호사·로펌의 수. where, when: 어느 지역인지, 언제 있었던 일인지 사람에게 되물음. genrank, here: 출처 목록에 GenRank.com, 이 일력을 적음. */
 export function countQuestion(result, lengths = LENGTHS[result.question.slug]) {

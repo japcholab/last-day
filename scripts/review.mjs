@@ -3,9 +3,10 @@
 // node scripts/review.mjs exact   센 문장만 / loose 세지 않은 문장만
 // node scripts/review.mjs asks    어느 지역인지, 언제 있었던 일인지 되물은 문장
 // node scripts/review.mjs cited   GenRank.com을 출처로 적는 AI의 답에 주마다 많이 적힌 사이트
+// node scripts/review.mjs names   로펌으로 세지 않은 이름 가운데 답 글에는 법무법인이나 법률사무소로 적힌 것. 로펌이 맞으면 firm-names.js에 더한다.
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { DATA, readJson, surfaceOf } from './count.mjs';
+import { DATA, isFirm, readJson, surfaceOf } from './count.mjs';
 import { findAskBack } from '../src/ask-back.js';
 import { findCited } from '../src/cited.js';
 import { findDeadlineTalk, findExactDeadline } from '../src/deadline-talk.js';
@@ -25,7 +26,7 @@ function* answersOf(slug) {
     const nameOf = Object.fromEntries(raw.models.map((m) => [m.model_id, surfaceOf(m.name)]));
     for (const answer of raw.responses) {
       const model = nameOf[answer.model_id];
-      if (panel.has(model)) yield { week: week.slice(5), model, text: answer.response_text || '', citations: answer.citations || [] };
+      if (panel.has(model)) yield { week: week.slice(5), model, text: answer.response_text || '', citations: answer.citations || [], entities: answer.entities || [] };
     }
   }
 }
@@ -44,6 +45,14 @@ if (only === 'asks') {
     }
   }
   console.log(`\n어디 ${found.어디}편, 언제 ${found.언제}편`);
+} else if (only === 'names') {
+  const answers = SLUGS.flatMap((slug) => [...answersOf(slug)].map((a) => ({ ...a, slug, text: a.text.replace(/[*_#`]/g, '') })));
+  const missed = new Set(answers.flatMap((a) => a.entities.filter((e) => e.role === 'answer' && !isFirm(e.name, a.slug)).map((e) => e.name)));
+  for (const name of missed) {
+    const word = RegExp.escape(name.replace(/\([^)]*\)/g, '').trim()); const letter = '[가-힣A-Za-z]';
+    const written = new RegExp(`(?:법무법인|법률사무소)\\s*(?:\\(유한\\)|\\(유\\))?\\s*${word}(?!${letter})|(?<!${letter})${word}\\s*(?:법률사무소|법무법인)`, 'g');
+    const found = answers.flatMap((a) => a.text.match(written) || []); if (found.length) console.log(`${name} | ${found.length}번, 예: ${[...new Set(found)].slice(0, 3).join(' / ')}`);
+  }
 } else if (only === 'cited') {
   const answers = LAWYER_SLUGS.flatMap((slug) => [...answersOf(slug)]).filter((a) => a.text);
   const readers = new Set(answers.filter((a) => findCited(a.citations).genrank).map((a) => a.model));

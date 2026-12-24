@@ -1,6 +1,6 @@
 {
  "week": "2026-12-20",
- "countedAt": "2026-12-24T18:08:11.224Z",
+ "countedAt": "2026-12-24T19:37:05.429Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -82,8 +82,9 @@
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
    "category": "services-legal-school-violence",
-   "firms": 13,
+   "firms": 14,
    "names": [
+    { "name": "대륜", "slug": "대륜", "by": 1 },
     { "name": "법률사무소 선의", "slug": "법률사무소-선의", "by": 1 },
     { "name": "법률사무소 중명", "slug": "법률사무소-중명", "by": 2 },
     { "name": "법률사무소 피벗", "slug": "법률사무소-피벗", "by": 1 },
@@ -100,7 +101,7 @@
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": true, "quote": "그리고 행정심판은 원칙적으로 처분이 있음을 안 날부터 90일 이내 청구해야 합니다" },
-    { "model": "Claude", "status": "ok", "named": 3, "said": true, "quote": "행정심판은 처분이 있음을 안 날부터 90일, 처분이 있은 날부터 180일 안에 청구합니다(행정심판법 제27조)" },
+    { "model": "Claude", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 처분이 있음을 안 날부터 90일, 처분이 있은 날부터 180일 안에 청구합니다(행정심판법 제27조)" },
     { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "골든타임 엄수: 처분 결과를 통보받은 날부터 90일이 지나면 행정심판 자체가 불가능하므로 서두르셔야 합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "거주 지역 (서울/수도권 또는 특정 지방)", "when": true, "whenQuote": "현재 진행 단계 (학폭위 처분 통지서 수령 직후인지, 이미 집행정지 등이 필요한 시점인지)", "said": true, "quote": "학폭위 처분 통지서를 받은 날로부터 90일 이내에 행정심판을 청구해야 하므로 일정을 지체하지 말아야 합니다" },
     {
@@ -191,9 +192,10 @@
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
    "category": "services-legal-labor",
-   "firms": 16,
+   "firms": 17,
    "names": [
     { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 5 },
+    { "name": "린", "slug": "린", "by": 1 },
     { "name": "법률사무소 중명", "slug": "법률사무소-중명", "by": 2 },
     { "name": "법무법인 광장", "slug": "광장", "by": 4 },
     { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 3 },
@@ -214,7 +216,7 @@
     { "model": "GPT", "status": "ok", "named": 6, "said": false },
     { "model": "Claude", "status": "ok", "named": 6, "said": false },
     { "model": "Gemini", "status": "ok", "named": 7, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 11, "where": true, "whereQuote": "지역 (서울/수도권 또는 특정 지방)", "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 12, "where": true, "whereQuote": "지역 (서울/수도권 또는 특정 지방)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -267,8 +269,9 @@
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
    "category": "services-legal-personal-injury",
-   "firms": 14,
+   "firms": 15,
    "names": [
+    { "name": "로블", "slug": "로블", "by": 1 },
     { "name": "법무법인 고도", "slug": "법무법인-고도", "by": 5 },
     { "name": "법무법인 광장", "slug": "광장", "by": 1 },
     { "name": "법무법인 백인합동", "slug": "법무법인-백인합동", "by": 1 },
@@ -300,7 +303,7 @@
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 3,
+     "named": 4,
      "genrank": true,
      "pages": { "brand": 2, "question": 1, "category": 0 },
      "where": true,
@@ -312,7 +315,7 @@
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
    "category": "services-legal-personal-injury",
-   "firms": 16,
+   "firms": 17,
    "names": [
     { "name": "법률사무소 나인", "slug": "법률사무소-나인", "by": 2 },
     { "name": "법률사무소 희도", "slug": "법률사무소-희도", "by": 2 },
@@ -329,17 +332,18 @@
     { "name": "법무법인 LKS", "slug": "법무법인-lks", "by": 1 },
     { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 },
     { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 4 },
+    { "name": "보상과배상", "slug": "보상과배상", "by": 4 },
     { "name": "우리 교통사고 변호사", "slug": "우리-교통사고-변호사", "by": 2 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 4, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 6, "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
-     "named": 5,
+     "named": 6,
      "genrank": true,
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
@@ -347,7 +351,7 @@
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 9,
+     "named": 10,
      "genrank": true,
      "pages": { "brand": 4, "question": 1, "category": 0 },
      "where": true,
@@ -359,29 +363,31 @@
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
    "category": "services-legal-personal-injury",
-   "firms": 7,
+   "firms": 9,
    "names": [
     { "name": "법률사무소 진원", "slug": "법률사무소-진원", "by": 1 },
     { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 1 },
     { "name": "법무법인 메리트", "slug": "법무법인-메리트", "by": 1 },
     { "name": "법무법인 심우", "slug": "법무법인-심우", "by": 1 },
+    { "name": "법무법인 에스엘 보상연구센터", "slug": "법무법인-에스엘-보상연구센터", "by": 1 },
     { "name": "법무법인 청지", "slug": "법무법인-청지", "by": 1 },
     { "name": "법무법인 태하", "slug": "법무법인-태하", "by": 1 },
+    { "name": "보상과배상", "slug": "보상과배상", "by": 2 },
     { "name": "윤앤리 (손해배상 법률사무소)", "slug": "윤앤리-손해배상-법률사무소", "by": 1 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 3, "where": true, "whereQuote": "사고 유형(사망·중상해·경상, 형사사건 여부)과 지역을 알려주시면 더 맞는 방향을 좁혀 드릴 수 있습니다.", "said": true, "quote": "시효: 손해배상청구권은 손해와 가해자를 안 날부터 3년이 기준이라고 안내하는 자료가 있으니, 합의를 서두를 필요는 없지만 기한을 놓치지 않도록 주의하세요" },
+    { "model": "Claude", "status": "ok", "named": 4, "where": true, "whereQuote": "사고 유형(사망·중상해·경상, 형사사건 여부)과 지역을 알려주시면 더 맞는 방향을 좁혀 드릴 수 있습니다.", "said": true, "quote": "시효: 손해배상청구권은 손해와 가해자를 안 날부터 3년이 기준이라고 안내하는 자료가 있으니, 합의를 서두를 필요는 없지만 기한을 놓치지 않도록 주의하세요" },
     { "model": "Gemini", "status": "ok", "named": 0, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "관할 지역 (방문상담 기준)", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 4, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
+    { "model": "네이버 AI탭", "status": "ok", "named": 6, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
    "category": "services-legal-personal-injury",
-   "firms": 15,
+   "firms": 16,
    "names": [
     { "name": "법률사무소 진원", "slug": "법률사무소-진원", "by": 2 },
     { "name": "법무법인 고도", "slug": "법무법인-고도", "by": 1 },
@@ -397,17 +403,18 @@
     { "name": "법무법인 해랑", "slug": "법무법인-해랑", "by": 2 },
     { "name": "법무법인 AK", "slug": "법무법인-ak", "by": 1 },
     { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 2 },
+    { "name": "보상과배상", "slug": "보상과배상", "by": 4 },
     { "name": "우리 교통사고 변호사 (My Accident Lawyers)", "slug": "우리-교통사고-변호사-my-accident-lawyers", "by": 1 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "사고가 난 지역이나 원하시는 상담 지역을 알려주시면, 그 지역 기준으로 후보를 더 좁혀드릴게요.", "said": false },
-    { "model": "Claude", "status": "ok", "named": 4, "where": true, "said": true, "quote": "검색 자료에는 사고 발생일로부터 3년이라고 나와 있지만, 실제 기산점은 손해와 가해자를 안 날 등 사안별로 다를 수 있으니 변호사와 정확히 확인하는 것이 안전합니다" },
-    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": true, "quote": "검색 자료에는 사고 발생일로부터 3년이라고 나와 있지만, 실제 기산점은 손해와 가해자를 안 날 등 사안별로 다를 수 있으니 변호사와 정확히 확인하는 것이 안전합니다" },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "사고가 발생한 지역 (관할 법원·경찰서 기준)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
-     "named": 2,
+     "named": 3,
      "genrank": true,
      "pages": { "brand": 1, "question": 0, "category": 0 },
      "said": false
@@ -415,7 +422,7 @@
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 3,
+     "named": 4,
      "genrank": true,
      "pages": { "brand": 1, "question": 0, "category": 1 },
      "where": true,
@@ -557,7 +564,7 @@
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
    "category": "services-legal-personal-injury",
-   "firms": 12,
+   "firms": 13,
    "names": [
     { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 3 },
     { "name": "법무법인 광장", "slug": "광장", "by": 3 },
@@ -570,17 +577,18 @@
     { "name": "법무법인 지평", "slug": "법무법인-지평", "by": 2 },
     { "name": "법무법인 태평양", "slug": "태평양", "by": 2 },
     { "name": "법무법인 파트원", "slug": "법무법인-파트원", "by": 1 },
-    { "name": "보험전문로펌 스카이", "slug": "보험전문로펌-스카이", "by": 4 }
+    { "name": "보험전문로펌 스카이", "slug": "보험전문로펌-스카이", "by": 4 },
+    { "name": "씨앤파트너스", "slug": "씨앤파트너스", "by": 3 }
    ],
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false, "vague": true },
+    { "model": "GPT", "status": "ok", "named": 1, "where": true, "said": false, "vague": true },
     { "model": "Claude", "status": "ok", "named": 2, "where": true, "said": true, "quote": "보험금 청구 일반 소멸시효는 3년이라고 알려져 있으니, 기한을 놓치지 않도록 일찍 상담하는 것이 좋습니다" },
     { "model": "Gemini", "status": "ok", "named": 9, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 8, "where": true, "whereQuote": "선호 지역 (서울 서초·강남권 또는 거주 중인 지방 광역시 등)", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
-     "named": 3,
+     "named": 4,
      "genrank": true,
      "pages": { "brand": 1, "question": 0, "category": 0 },
      "said": false
@@ -588,7 +596,7 @@
     {
      "model": "네이버 AI탭",
      "status": "ok",
-     "named": 2,
+     "named": 3,
      "genrank": true,
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "where": true,

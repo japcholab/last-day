@@ -1,6 +1,6 @@
 {
  "week": "2026-11-15",
- "countedAt": "2026-12-24T18:08:11.046Z",
+ "countedAt": "2026-12-24T19:37:05.185Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -13,30 +13,30 @@
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "상속포기나 한정승인은 고인이 사망한 날로부터 3개월 이내에 신청해야 합니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 3, "said": false, "vague": true },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
-    { "model": "Google AI Mode", "status": "ok", "named": 2, "when": true, "whenQuote": "현재 사망하신 지 3개월 이내이신가요, 아니면 3개월이 지난 시점인가요?", "said": true, "quote": "현재 사망하신 지 3개월 이내이신가요, 아니면 3개월이 지난 시점인가요" }
+    { "model": "Google AI Mode", "status": "ok", "named": 3, "when": true, "whenQuote": "현재 사망하신 지 3개월 이내이신가요, 아니면 3개월이 지난 시점인가요?", "said": true, "quote": "현재 사망하신 지 3개월 이내이신가요, 아니면 3개월이 지난 시점인가요" }
    ]
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
-   "firms": 20,
+   "firms": 21,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하는 경우가 있으니, 날짜가 임박했다면 후보를 오래 비교하기보다 바로 상담하세요" },
-    { "model": "Claude", "status": "ok", "named": 7, "said": true, "quote": "기한은 부당해고 또는 부당노동행위가 있은 날부터 3개월 이내입니다" },
+    { "model": "Claude", "status": "ok", "named": 8, "said": true, "quote": "기한은 부당해고 또는 부당노동행위가 있은 날부터 3개월 이내입니다" },
     { "model": "Gemini", "status": "ok", "named": 2, "said": true, "quote": "1단계 (노동위원회): 해고일로부터 3개월 이내에 신속하게 구제신청을 해야 하며, 입증 책임과 초심·재심 대응 전략이 매우 중요합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 3, "said": true, "quote": "기한 준수: 해고일로부터 3개월 이내에 노동위원회 구제신청을 해야 하며, 중앙노동위원회 재심 판정에 불복할 경우 판정서 송달 후 15일 이내에 행정소송을 제기해야 합니다" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": true, "quote": "부당해고에 직면했을 때 근로자는 해고일로부터 3개월 이내에 노동위원회에 부당해고 구제신청을 제기할 수 있으며, 이는 신속하고 경제적인 행정적 구제 절차입니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": true, "quote": "해고일 기준 3개월 기한 계산 2" },
-    { "model": "Google AI Mode", "status": "ok", "named": 1, "where": true, "whereQuote": "현재 거주하시거나 사업장이 있는 지역\\(예: 서울, 경기 등\\)", "when": true, "whenQuote": "해고 통보를 받은 지 얼마나 지났는지\\(구제신청은 3개월 이내 제기 필수\\)", "said": true, "quote": "해고 통보를 받은 지 얼마나 지났는지\\(구제신청은 3개월 이내 제기 필수\\)" }
+    { "model": "Google AI Mode", "status": "ok", "named": 2, "where": true, "whereQuote": "현재 거주하시거나 사업장이 있는 지역\\(예: 서울, 경기 등\\)", "when": true, "whenQuote": "해고 통보를 받은 지 얼마나 지났는지\\(구제신청은 3개월 이내 제기 필수\\)", "said": true, "quote": "해고 통보를 받은 지 얼마나 지났는지\\(구제신청은 3개월 이내 제기 필수\\)" }
    ]
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
-   "firms": 12,
+   "firms": 13,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "행정심판은 통상 처분을 안 날부터 90일 이내가 기준이므로, 통지서 받은 날짜를 확인해 변호사에게 바로 알리세요" },
-    { "model": "Claude", "status": "ok", "named": 4, "said": true, "quote": "법무법인 화온: 학폭 사건을 전담팀으로 맡고 90일 행정심판 청구기한 관리를 강조합니다" },
-    { "model": "Gemini", "status": "ok", "named": 2, "said": true, "quote": "행정심판은 처분이 있음을 알 날부터 90일 이내, 처분이 있었던 날부터 180일 이내에 청구해야 합니다" },
+    { "model": "Claude", "status": "ok", "named": 5, "said": true, "quote": "법무법인 화온: 학폭 사건을 전담팀으로 맡고 90일 행정심판 청구기한 관리를 강조합니다" },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 처분이 있음을 알 날부터 90일 이내, 처분이 있었던 날부터 180일 이내에 청구해야 합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 2, "where": true, "whereQuote": "거주하시거나 사건이 발생한 지역", "said": true, "quote": "행정심판은 처분 통지서를 받은 날로부터 90일 이내에 청구해야 하므로, 최소 2~3곳의 전문 변호사와 대면 또는 전화 상담을 진행해 사건의 승소 가능성과 구체적인 대응 전략을 비교해 보시는 것을 권…" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "행정심판은 처분서를 받은 날로부터 90일 이내에 청구해야 하며, 서면의 논리성과 증거의 객관성이 승패를 좌우합니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 0, "said": false },
@@ -81,12 +81,12 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
-   "firms": 20,
+   "firms": 23,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 1, "said": true, "quote": "임금채권은 원칙적으로 3년간 행사하지 않으면 시효로 소멸하므로, 오래된 미지급분이 있다면 상담을 미루지 않는 편이 좋습니다" },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "whereQuote": "사안(근로자/사업주, 청구 금액, 퇴직 여부, 지역)을 알려주시면 더 구체적으로 좁혀 드릴 수 있습니다.", "said": true, "quote": "로엘 자료는 퇴직일 기준 소멸시효 3년 도과 여부를 점검하라고 안내합니다" },
     { "model": "Gemini", "status": "ok", "named": 7, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 12, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 13, "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -95,7 +95,7 @@
      "pages": { "brand": 1, "question": 0, "category": 0 },
      "said": false
     },
-    { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false, "vague": true },
+    { "model": "네이버 AI탭", "status": "ok", "named": 9, "said": false, "vague": true },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 9, "said": false }
    ]
@@ -116,11 +116,11 @@
   },
   "legal-personal-injury-best-liability-compensation-5": {
    "text": "의료사고 소송 전문 로펌 어디야?",
-   "firms": 16,
+   "firms": 17,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "지역과 사고 유형(수술·오진·분만·치과 등)을 알려주시면, 그 조건에 맞춰 후보를 더 좁혀볼게요.", "said": false },
     { "model": "Claude", "status": "ok", "named": 8, "where": true, "whereQuote": "특정 사건이나 지역(예: 서울, 지방)을 알려주시면 그 조건에 맞는 로펌을 더 좁혀 찾아드릴 수 있습니다.", "said": false },
-    { "model": "Gemini", "status": "ok", "named": 6, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 7, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 3, "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
     { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
@@ -130,12 +130,12 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 18,
+   "firms": 19,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 5, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 6, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 7, "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -158,28 +158,28 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
-   "firms": 8,
+   "firms": 9,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 2, "where": true, "whereQuote": "원하시면 지역(서울, 경기 등)과 부상 정도(경상, 중상해, 사망, 대물만 등)를 알려 주세요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 3, "where": true, "whereQuote": "원하시면 지역(서울, 경기 등)과 부상 정도(경상, 중상해, 사망, 대물만 등)를 알려 주세요.", "said": false },
     { "model": "Gemini", "status": "ok", "named": 0, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "거주하시거나 사고가 발생한 지역은 어디인가요?", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 1, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 3, "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 13,
+   "firms": 14,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "said": false },
-    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 2, "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 2, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 3, "where": true, "whereQuote": "사고 지역이 부산인가요, 아니면 다른 지역인가요?", "said": false },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 3, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 4, "where": true, "whereQuote": "사고 지역이 부산인가요, 아니면 다른 지역인가요?", "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 3, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 3, "where": true, "whereQuote": "사고가 발생한 지역\\(관할\\)이 어디인가요?", "said": false }
    ]
@@ -235,14 +235,14 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
-   "firms": 23,
+   "firms": 25,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": true, "quote": "특히 보험금 청구권은 원칙적으로 3년의 소멸시효가 규정돼 있으니, 사고나 보험사 거절이 오래전 일이라면 상담 때 날짜부터 먼저 확인하세요" },
     { "model": "Claude", "status": "ok", "named": 7, "said": false, "vague": true },
     { "model": "Gemini", "status": "ok", "named": 5, "said": true, "quote": "보험금 청구권은 3년의 소멸시효가 적용되므로, 보험사의 지급 거절 통보를 받았다면 지체 없이 상담을 받고 시효를 중단시켜야 합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 7, "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 7, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 2, "said": false }
    ]

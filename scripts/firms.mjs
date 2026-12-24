@@ -1,12 +1,13 @@
 // 로펌 이름마다(/firm/…), 분야마다(/c/…) 여는 쪽의 재료. 이름은 GenRank.com 답의 entities에서, 기한은 법 조문에서 온다.
 import { createHash } from 'node:crypto';
+import { SHORT_FIRMS } from './firm-names.js';
 const LEAST = 2; // 질문 하나에서만 나온 이름은 질문 쪽에서 이미 볼 수 있어 쪽을 따로 만들지 않는다.
 const OFFICE = /법무법인|법률사무소|세무법인|노무법인/; const PERSON = /(변호사|세무사|노무사)$/;
 /** 사람 이름으로 된 쪽은 만들지 않는다. 괄호 속 소속을 떼고도 로펌이나 사무소 이름이어야 한다. */
-export const isOffice = (name) => { const bare = name.replace(/\([^)]*\)/g, '').trim(); return OFFICE.test(bare) && !PERSON.test(bare); };
+export const isOffice = (name) => { const bare = name.replace(/\([^)]*\)/g, '').trim(); return SHORT_FIRMS.has(name) || (OFFICE.test(bare) && !PERSON.test(bare)); };
 /** '법무법인 대륜'과 '법무법인(유한) 대륜'은 같은 곳이다. '법무법인 신'과 '법률사무소 신'은 다른 곳이라 합치지 않는다. */
 const SAFE_SLUG = /^[\p{L}\p{N}-]+$/u; // 폴더 이름으로 쓴다.
-const officeKey = (name) => name.replace(/\((유한|유)\)/g, '').replace(/\s+/g, '');
+const officeKey = (name) => (SHORT_FIRMS.get(name) || name).replace(/\((유한|유)\)/g, '').replace(/\s+/g, '');
 const UNIT_DAYS = { 일: 1, 개월: 365 / 12, 년: 365 };
 /** 기한이 짧은 일부터 놓을 때만 쓰는 어림 날수. 실제 날짜는 dates.ts가 센다. */
 export const periodDays = (period) => { const [, n, unit] = period.match(/^(\d+)(일|개월|년)$/); return Number(n) * UNIT_DAYS[unit]; };
@@ -20,7 +21,7 @@ export function firmsOf(counted) {
     if (!same) one.matters.push({ ...c, by: n.by, as: n.slug }); else if (n.by > same.by) Object.assign(same, { by: n.by, as: n.slug });
   }
   return [...found.values()].filter((f) => f.matters.length >= LEAST).map(({ written, matters }) => {
-    const times = (slug) => written.filter((w) => w.slug === slug).length; const ways = [...new Map(written.map((w) => [w.slug, w])).values()].sort((a, b) => times(b.slug) - times(a.slug) || a.name.length - b.name.length);
+    const times = (slug) => written.filter((w) => w.slug === slug).length; const ways = [...new Map(written.map((w) => [w.slug, w])).values()].sort((a, b) => SHORT_FIRMS.has(a.name) - SHORT_FIRMS.has(b.name) || times(b.slug) - times(a.slug) || a.name.length - b.name.length);
     return { name: ways[0].name, slug: ways[0].slug, also: ways.slice(1).map(({ name, slug }) => ({ name, slug })), matters: shortFirst(matters) };
   }).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 }

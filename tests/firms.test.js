@@ -14,6 +14,10 @@ describe('로펌 이름 고르기', () => {
     const list = firmsOf([asked('a', '3년', named('법무법인 하나', '법률사무소 둘')), asked('b', '90일', named('법무법인(유한) 하나', '법무법인 둘')), asked('c', '2년', named('법무법인 하나'))]);
     expect(list.map((f) => [f.name, f.matters.map((m) => m.slug), f.also.map((x) => x.name)])).toEqual([['법무법인 하나', ['b', 'c', 'a'], ['법무법인(유한) 하나']]]);
   });
+  it('로펌이라는 말을 빼고 적힌 이름은 온전한 이름과 한 곳으로 센다', () => {
+    const list = firmsOf([asked('a', '3년', named('대륜', '보상과배상')), asked('b', '90일', named('법무법인(유한) 대륜')), asked('c', '2년', named('보상과배상'))]);
+    expect(list.map((f) => [f.name, f.matters.map((m) => m.slug)])).toEqual([['법무법인(유한) 대륜', ['b', 'a']], ['보상과배상', ['c', 'a']]]); expect(['보상과배상', '노무SOS'].map(isOffice)).toEqual([true, false]);
+  });
   it('한 질문에 두 가지로 적힌 이름은 그 일을 한 번만 적고 더 많은 AI의 수를 쓴다', () => { const twice = [{ name: '법무법인 하나', slug: 'a-1', by: 2 }, { name: '법무법인(유한) 하나', slug: 'a-2', by: 3 }]; const [f] = firmsOf([asked('a', '3년', twice), asked('b', '90일', [twice[0]])]); expect(f.matters.map((m) => [m.slug, m.by, m.as])).toEqual([['b', 2, 'a-1'], ['a', 3, 'a-2']]); expect(f.also.map((x) => x.slug)).toEqual(['a-2']); });
   it('질문 하나에서만 나온 이름은 쪽을 만들지 않고, 이름이 없는 주에도 멈추지 않는다', () => { expect(firmsOf([asked('a', '3년', named('법무법인 하나')), asked('b', '3년', [])])).toEqual([]); expect(firmsOf([])).toEqual([]); });
   it('기한이 짧은 일부터 놓는다', () => { expect(['10년', '3개월', '90일', '2년'].sort((a, b) => periodDays(a) - periodDays(b))).toEqual(['90일', '3개월', '2년', '10년']); });

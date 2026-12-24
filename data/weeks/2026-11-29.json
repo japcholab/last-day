@@ -1,10 +1,10 @@
 {
  "week": "2026-11-29",
- "countedAt": "2026-12-24T18:08:11.125Z",
+ "countedAt": "2026-12-24T19:37:05.322Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
-   "firms": 25,
+   "firms": 26,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "where": true, "when": true, "said": true, "quote": "상속포기·한정승인은 보통 상속이 시작된 사실과 자신이 상속인이 된 사실을 안 날부터 3개월 안에 판단해야 하므로, 기한이 가까우면 후보를 비교하느라 지체하지 말고 먼저 상담을 잡으세요" },
     { "model": "Claude", "status": "ok", "named": 2, "when": true, "whenQuote": "구체적인 사정(상속인 범위, 채무 규모, 남은 기간)을 알려주시면 선택 방향을 함께 정리해 드릴게요.", "said": true, "quote": "상속포기와 한정승인 기한은 원칙적으로 상속개시가 있음을 안 날부터 3개월이며, 이 기간 안에 신고하지 않으면 원칙적으로 단순승인한 것으로 봅니다" },
@@ -19,17 +19,17 @@
      "said": true,
      "quote": "상속포기나 한정승인은 상속 개시 사실을 안 날로부터 3개월 이내에 가정법원에 신고해야 하는 등 기간 제한이 중요하므로, 초기 단계부터 전문적인 조력을 받는 것이 필수적입니다"
     },
-    { "model": "네이버 AI탭", "status": "ok", "named": 10, "said": true, "quote": "일반적으로 상속개시 사실을 안 날부터 3개월 이내에 신청해야 합니다" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 11, "said": true, "quote": "일반적으로 상속개시 사실을 안 날부터 3개월 이내에 신청해야 합니다" },
     { "model": "Microsoft Copilot", "status": "ok", "named": 0, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 2, "said": true, "quote": "상속을 안 날부터 3개월 이내" }
    ]
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
-   "firms": 18,
+   "firms": 19,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "부당해고 구제신청은 원칙적으로 해고 등이 있었던 날부터 3개월 이내이며, 노동위원회 절차는 상시 근로자 5명 이상인 사업장이 대상입니다" },
-    { "model": "Claude", "status": "ok", "named": 5, "where": true, "whereQuote": "원하시면 해고 사유, 근무 기간, 사업장 규모와 지역을 알려주세요.", "said": true, "quote": "구제신청은 해고일부터 3개월 이내에 노동위원회에 해야 합니다" },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "whereQuote": "원하시면 해고 사유, 근무 기간, 사업장 규모와 지역을 알려주세요.", "said": true, "quote": "구제신청은 해고일부터 3개월 이내에 노동위원회에 해야 합니다" },
     { "model": "Gemini", "status": "ok", "named": 3, "said": true, "quote": "제척기간 준수: 부당해고 구제신청은 해고가 발생한 날부터 3개월 이내에 해야 하므로 시간이 생명입니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 3, "where": true, "when": true, "said": true, "quote": "상담 시 해고 통보 시점(구제신청 기한 3개월 경과 여부), 근로자성·징계 절차 하자 등 핵심 쟁점, 수임료 및 진행 방식을 직접 비교해 보시는 것이 안전합니다" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "부당해고 구제신청은 해고일로부터 3개월 이내에 노동위원회에 제기해야 하는 기한이 있습니다" },
@@ -40,7 +40,7 @@
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
-   "firms": 16,
+   "firms": 17,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "when": true, "said": true, "quote": "일반적으로 행정심판은 처분이 있음을 안 날부터 90일, 처분이 있었던 날부터 180일 이내가 원칙이라, 통지서 받은 날짜부터 확인해 상담을 서두르는 게 좋습니다" },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "when": true, "said": true, "quote": "행정심판 청구 기한은 처분이 있음을 안 날부터 90일, 처분이 있은 날부터 180일입니다" },
@@ -48,7 +48,7 @@
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "원하시는 지역이나 상황을 알려주시면 더 구체적인 안내가 가능합니다:", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "제기 기간 처분이 있음을 안 날부터 90일 처분이 있음을 안 날부터 90일" },
     { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false, "vague": true },
-    { "model": "Microsoft Copilot", "status": "ok", "named": 1, "when": true, "said": false, "vague": true },
+    { "model": "Microsoft Copilot", "status": "ok", "named": 2, "when": true, "said": false, "vague": true },
     { "model": "Google AI Mode", "status": "ok", "named": 3, "said": true, "quote": "행정심판은 학폭위 결정이 나온 날로부터 청구 기간\\(보통 처분이 있음을 안 날부터 90일, 처분이 있던 날부터 180일 이내\\) 제약이 엄격하므로, 상담 시 가처분\\(집행정지 신청\\) 병행 여부 등…" }
    ]
   },
@@ -89,21 +89,21 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
-   "firms": 22,
+   "firms": 24,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 6, "where": true, "whereQuote": "근로자 측인지 회사 측인지, 지역과 대략적인 인원수를 알려주시면 후보를 더 좁혀드릴게요.", "said": true, "quote": "통상임금 법리는 2024년 12월 19일 대법원 전원합의체 판결로 바뀌었고, 임금채권은 원칙적으로 3년 시효가 적용되므로 청구 검토를 미루지 않는 편이 좋습니다" },
-    { "model": "Claude", "status": "ok", "named": 4, "said": true, "quote": "퇴직자라면 소멸시효(3년)를 먼저 점검하세요" },
+    { "model": "Claude", "status": "ok", "named": 5, "said": true, "quote": "퇴직자라면 소멸시효(3년)를 먼저 점검하세요" },
     { "model": "Gemini", "status": "ok", "named": 8, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 10, "where": true, "whereQuote": "사업장 지역 (수도권 또는 특정 지방)", "said": true, "quote": "소멸시효(3년) 보전 조치" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 6, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 9, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 4, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 8, "said": false }
    ]
   },
   "legal-realestate-best-general-4": {
    "text": "상가 권리금 분쟁 잘 다루는 변호사 추천해 줘",
-   "firms": 16,
+   "firms": 17,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 3, "where": true, "when": true, "said": false, "vague": true },
@@ -112,7 +112,7 @@
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
     { "model": "네이버 AI탭", "status": "ok", "named": 5, "where": true, "whereQuote": "사건이 발생한 지역은 어디인가요?", "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 0, "said": false },
-    { "model": "Google AI Mode", "status": "ok", "named": 1, "said": false }
+    { "model": "Google AI Mode", "status": "ok", "named": 2, "said": false }
    ]
   },
   "legal-personal-injury-best-liability-compensation-5": {
@@ -131,12 +131,12 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 15,
+   "firms": 16,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 3, "where": true, "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 4, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 6, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "상담받기 편하신 지역 (서울 서초/광화문, 지방 등)이 있으신가요?", "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "상담받기 편하신 지역 (서울 서초/광화문, 지방 등)이 있으신가요?", "said": false },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -159,23 +159,23 @@
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
-   "firms": 8,
+   "firms": 9,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
-    { "model": "Claude", "status": "ok", "named": 3, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 4, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 0, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "사고 지역과 부상 정도(경상·중상해·사망 등)", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 3, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 1, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 3, "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 16,
+   "firms": 17,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "지역과 사고 유형(보행자·차량 탑승·무보험·음주 등)을 알려주시면, 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "지역과 사고 유형(보행자·차량 탑승·무보험·음주 등)을 알려주시면, 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": false },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 5, "said": false },
     { "model": "구글 AI 개요", "status": "empty" },
@@ -194,12 +194,12 @@
   },
   "legal-divorce-best-property-division-3": {
    "text": "재산분할 소송 잘하는 로펌 추천해 줘",
-   "firms": 16,
+   "firms": 17,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 4, "where": true, "said": false },
     { "model": "Gemini", "status": "ok", "named": 8, "said": false },
-    { "model": "구글 AI 개요", "status": "ok", "named": 8, "where": true, "whereQuote": "선호하는 지역 (예: 서울 서초동 가정법원 인근, 지방 관할 법원 등)", "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 10, "where": true, "whereQuote": "선호하는 지역 (예: 서울 서초동 가정법원 인근, 지방 관할 법원 등)", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
     { "model": "네이버 AI탭", "status": "ok", "named": 2, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
@@ -236,14 +236,14 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
-   "firms": 24,
+   "firms": 25,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 1, "where": true, "said": false },
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 11, "said": false },
     { "model": "Gemini", "status": "ok", "named": 6, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 7, "where": true, "whereQuote": "청구 금액 규모 및 선호 지역", "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 3, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 6, "said": false }
    ]

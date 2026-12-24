@@ -1,6 +1,6 @@
 {
  "week": "2026-11-08",
- "countedAt": "2026-12-24T18:08:11.006Z",
+ "countedAt": "2026-12-24T19:37:05.102Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -8,7 +8,7 @@
    "answers": [
     { "model": "GPT", "status": "ok", "named": 1, "where": true, "whereQuote": "지역을 알려주시면 더 좁혀서 추천해 드릴게요.", "when": true, "whenQuote": "고인의 사망일과 빚을 알게 된 시점도 알려주시면, 지역과 상황에 맞는 후보를 더 찾아드릴게요.", "said": true, "quote": "그리고 원칙적으로 신고 기간은 상속이 시작된 사실을 알고 자신이 상속인이 된 것을 안 날부터 3개월입니다" },
     { "model": "Claude", "status": "ok", "named": 2, "said": true, "quote": "기한은 상속개시가 있음을 안 날로부터 3개월 이내이며, 신고처는 상속 개시지의 가정법원입니다" },
-    { "model": "Gemini", "status": "ok", "named": 2, "said": true, "quote": "\"3개월 기한이 임박했는데 구제 방안이 있나요" },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": true, "quote": "\"3개월 기한이 임박했는데 구제 방안이 있나요" },
     { "model": "구글 AI 개요", "status": "ok", "named": 1, "said": true, "quote": "상속포기와 한정승인은 사망일(상속개시일)로부터 3개월 이내에 가정법원에 신고해야 하는 기한이 엄격한 절차입니다" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "다만, 모든 상속인은 상속개시를 안 날로부터 3개월 이내에 선택권을 행사해야 합니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false, "vague": true },
@@ -18,11 +18,11 @@
   },
   "labor-lawyers-unfair-dismissal-cases-ko": {
    "text": "부당해고 사건에 강한 노동 변호사는?",
-   "firms": 24,
+   "firms": 25,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 1, "where": true, "whereQuote": "근로자/회사 중 어느 쪽인지, 지역과 해고 통보일을 알려주시면 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": true, "quote": "기한은 특히 주의하세요: 부당해고 구제신청은 원칙적으로 해고가 있었던 날부터 3개월 이내이고, 노동위원회 절차는 상시 5명 이상 사업장에 적용됩니다" },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "whereQuote": "원하시면 지역(서울, 부산 등)과 해고 경위(해고 통보 방식, 징계 여부 등)를 알려주세요.", "said": true, "quote": "부당해고 구제신청은 부당해고 등이 있었던 날부터 3개월 이내에 하여야 한다는 것이 근로기준법 규정입니다" },
-    { "model": "Gemini", "status": "ok", "named": 11, "said": true, "quote": "부당해고 사건은 초기 3개월 이내 노동위원회 구제신청으로 시작되는 경우가 많습니다" },
+    { "model": "Gemini", "status": "ok", "named": 12, "said": true, "quote": "부당해고 사건은 초기 3개월 이내 노동위원회 구제신청으로 시작되는 경우가 많습니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 3, "where": true, "said": true, "quote": "지방노동위원회 구제신청 (해고일로부터 3개월 이내 제기, 간이하고 빠른 구제)" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "부당해고 대응 시, 근로자는 해고일로부터 3개월 이내에 관할 지방노동위원회에 구제신청을 할 수 있으며, 이는 신속하고 경제적인 행정적 구제 절차입니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false },
@@ -32,15 +32,15 @@
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
-   "firms": 9,
+   "firms": 10,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "when": true, "said": true, "quote": "행정심판은 보통 처분이 있음을 안 날부터 90일 이내 청구해야 하고, 처분을 안 날·처분 종류에 따라 적용이 달라질 수 있으니 통지서의 불복 안내를 바로 확인하세요" },
     { "model": "Claude", "status": "ok", "named": 3, "where": true, "said": true, "quote": "행정심판은 처분이 있음을 알게 된 날부터 90일 이내에 청구해야 하며, 처분이 있었던 날부터 180일이 지나면 청구하지 못합니다" },
     { "model": "Gemini", "status": "ok", "named": 0, "said": true, "quote": "처분 통지서를 받은 날부터 90일 이내에 청구해야 합니다" },
     { "model": "구글 AI 개요", "status": "empty" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "학교폭력 징계 처분은 처분서를 받은 날로부터 90일 이내에 행정심판을 청구해야 합니다" },
-    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": true, "quote": "불복 기한 처분 통지일부터 언제까지 제기 가능한지 보통 처분을 안 날부터 90일 이내" },
-    { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false, "vague": true },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": true, "quote": "불복 기한 처분 통지일부터 언제까지 제기 가능한지 보통 처분을 안 날부터 90일 이내" },
+    { "model": "Microsoft Copilot", "status": "ok", "named": 3, "said": false, "vague": true },
     { "model": "Google AI Mode", "status": "ok", "named": 2, "said": true, "quote": "처분이 있음을 안 날부터 90일 이내, 처분이 있던 날부터 180일 이내에 청구해야 하므로 골든타임을 놓치지 않는 것이 가장 중요합니다" }
    ]
   },
@@ -81,16 +81,16 @@
   },
   "legal-labor-best-unpaid-wages-2": {
    "text": "통상임금 소송 잘하는 로펌 추천해 줘",
-   "firms": 20,
+   "firms": 23,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 1, "where": true, "whereQuote": "어느 지역인지, 개인 사건인지 동료들과 함께하는 집단 사건인지 알려주시면 후보를 더 좁혀드릴게요.", "said": false, "vague": true },
-    { "model": "Claude", "status": "ok", "named": 5, "said": true, "quote": "소멸시효: 로엘에 따르면 임금채권 소멸시효는 3년이므로, 퇴직자라면 퇴직일 기준으로 기간이 지났는지 먼저 확인해야 합니다" },
-    { "model": "Gemini", "status": "ok", "named": 11, "said": false, "vague": true },
-    { "model": "구글 AI 개요", "status": "ok", "named": 8, "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 5, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 2, "said": false },
+    { "model": "Claude", "status": "ok", "named": 7, "said": true, "quote": "소멸시효: 로엘에 따르면 임금채권 소멸시효는 3년이므로, 퇴직자라면 퇴직일 기준으로 기간이 지났는지 먼저 확인해야 합니다" },
+    { "model": "Gemini", "status": "ok", "named": 12, "said": false, "vague": true },
+    { "model": "구글 AI 개요", "status": "ok", "named": 10, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 7, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 3, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false, "vague": true },
-    { "model": "Google AI Mode", "status": "ok", "named": 8, "said": false }
+    { "model": "Google AI Mode", "status": "ok", "named": 9, "said": false }
    ]
   },
   "legal-realestate-best-general-4": {
@@ -123,7 +123,7 @@
   },
   "legal-personal-injury-best-traffic-accident": {
    "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
-   "firms": 19,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": false },
@@ -138,34 +138,34 @@
      "said": false
     },
     { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false },
-    { "model": "Microsoft Copilot", "status": "ok", "named": 3, "said": false },
+    { "model": "Microsoft Copilot", "status": "ok", "named": 4, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 4, "said": false }
    ]
   },
   "lawyers-car-accident-compensation-claims-ko": {
    "text": "교통사고 합의와 배상에 강한 변호사는?",
-   "firms": 8,
+   "firms": 10,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 2, "said": false },
-    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "거주 지역 (지방 자문 또는 관할 법원 연계 필요 시)", "said": false },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false, "vague": true },
-    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 1, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 3, "said": false }
    ]
   },
   "legal-personal-injury-best-traffic-accident-3": {
    "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
-   "firms": 15,
+   "firms": 16,
    "answers": [
-    { "model": "GPT", "status": "ok", "named": 2, "said": false },
-    { "model": "Claude", "status": "ok", "named": 6, "said": false },
+    { "model": "GPT", "status": "ok", "named": 3, "said": false },
+    { "model": "Claude", "status": "ok", "named": 7, "said": false },
     { "model": "Gemini", "status": "ok", "named": 7, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 4, "said": false },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 4, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 3, "where": true, "whereQuote": "사고가 발생한 지역\\(관할\\)", "said": false }
    ]
@@ -186,7 +186,7 @@
   },
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
-   "firms": 14,
+   "firms": 15,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": false, "vague": true },
@@ -200,17 +200,17 @@
      "pages": { "brand": 0, "question": 0, "category": 1 },
      "said": false
     },
-    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 6, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 2, "said": false },
     { "model": "Google AI Mode", "status": "ok", "named": 0, "said": false }
    ]
   },
   "legal-divorce-best-adultery-lawsuit": {
    "text": "상간녀 소송이나 상간남 소송 잘 다루는 변호사 추천해 줘",
-   "firms": 17,
+   "firms": 18,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "where": true, "whereQuote": "거주 지역과 원고인지 피고인지 알려주시면, 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": false },
-    { "model": "Claude", "status": "ok", "named": 6, "where": true, "whereQuote": "원하시면 사시는 지역(예: 서울 강남, 수원, 분당 등)을 알려주세요.", "said": false, "vague": true },
+    { "model": "Claude", "status": "ok", "named": 7, "where": true, "whereQuote": "원하시면 사시는 지역(예: 서울 강남, 수원, 분당 등)을 알려주세요.", "said": false, "vague": true },
     { "model": "Gemini", "status": "ok", "named": 0, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "주로 대면 상담을 원하시는 지역(예: 서울 강남, 부산 등)은 어디인가요?", "said": false, "vague": true },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "소송 진행 시에는 외도 사실을 알게 된 날로부터 3년, 부정행위가 있은 날로부터 10년의 소멸시효가 적용되므로 신속한 대응이 중요합니다" },
@@ -221,16 +221,16 @@
   },
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
-   "firms": 18,
+   "firms": 20,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": true, "quote": "보험금청구권은 상법상 원칙적으로 3년의 소멸시효가 있으니, 오래된 사고라면 상담에서 사고일·진단일·청구일과 보험사의 답변일을 먼저 확인하세요" },
     { "model": "Claude", "status": "ok", "named": 6, "said": false },
     { "model": "Gemini", "status": "ok", "named": 7, "said": false },
     { "model": "구글 AI 개요", "status": "ok", "named": 9, "said": true, "quote": "소멸시효 확인: 보험금 청구권은 3년의 소멸시효가 적용되므로 거절 통보를 받았다면 지체 없이 상담을 받아야 합니다" },
-    { "model": "네이버 AI 브리핑", "status": "ok", "named": 3, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 4, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "said": false },
     { "model": "Microsoft Copilot", "status": "ok", "named": 3, "said": false },
-    { "model": "Google AI Mode", "status": "ok", "named": 3, "said": false }
+    { "model": "Google AI Mode", "status": "ok", "named": 4, "said": false }
    ]
   },
   "professional-accounting-best-tax-refund-2": {
