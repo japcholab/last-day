@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from './expect.js';
 import { CASES } from '../dist/js/cases.js'; import { endingOn, exampleOf, isOffDay, nextWorkingDay, solve } from '../dist/js/core.js'; import { addDays } from '../dist/js/dates.js';
-import { adviceText, clockText, dayLine, daySheet, homeTitle, leftText } from '../dist/js/view.js';
+import { adviceText, clockText, dayLine, daySheet, homeTitle, leftText, yearEndText } from '../dist/js/view.js';
 const THURSDAY = '2026-12-24'; const CHRISTMAS = '2026-12-25'; const SATURDAY = '2026-12-26'; const MONDAY = '2026-12-28'; // 성탄절이 금요일이라 나흘 치가 월요일에 모인다.
 const rows = (html) => html.match(/<ul class="ends">.*<\/ul>/s)?.[0] ?? '';
 const page = (path) => readFileSync(`dist/${path}index.html`, 'utf8'); const h1 = (html) => html.match(/<h1>(.*?)<\/h1>/)[1];
@@ -15,6 +15,13 @@ describe('쉬는 날의 첫 장', () => {
   it('남은 시간은 그 평일 밤 12시까지 센다', () => { const until = (day) => daySheet(day, day).match(/data-until="([^"]+)"/)[1]; expect([until(THURSDAY), until(SATURDAY)]).toEqual([THURSDAY, MONDAY]); expect(clockText(MONDAY, new Date(2026, 11, 26, 1, 10))).toBe('2일 22시간 남았어요'); expect(clockText(THURSDAY, new Date(2026, 11, 24, 0, 0))).toBe('24시간 남았어요'); expect(clockText(MONDAY, new Date(2026, 11, 27, 0, 0))).toBe('2일 남았어요'); expect(clockText(THURSDAY, new Date(2026, 11, 24, 12, 0))).toBe('12시간 남았어요'); expect(clockText(THURSDAY, new Date(2026, 11, 24, 23, 40))).toBe('20분 남았어요'); });
   it('지난 쉬는 날의 장은 끝났다고 적는다', () => { expect(daySheet(SATURDAY, MONDAY).includes('끝났어요')).toBe(false); expect(daySheet(SATURDAY, '2026-12-29').includes('<p class="tonight">월요일 밤 12시에 끝났어요</p>')).toBe(true); });
   it('쉬는 날 장을 보내면 언제로 넘어갔는지 적히고, 그 쪽의 제목도 같은 날이다', () => { expect(dayLine(SATURDAY).startsWith('12월 26일은 쉬는 날이에요. 2023년 12월 25~28일에 ')).toBe(true); expect(dayLine(SATURDAY).includes('12월 28일 월요일 밤 12시에 한꺼번에 끝나요.')).toBe(true); expect(h1(page(`d/${SATURDAY}/`))).toBe('12월 28일 밤<br>12시에 끝나요'); expect(h1(page(`d/${MONDAY}/`))).toBe('12월 28일 밤<br>12시에 끝나요'); });
+});
+describe('한 해의 마지막 장', () => {
+  const LAST = '2026-12-31'; const plainText = (html) => html.replace(/<[^>]+>/g, '');
+  it('12월에는 3년 전에 생긴 일이 언제 모두 끝나는지 적고, 해가 바뀌면 적지 않는다', () => { expect(plainText(yearEndText(SATURDAY))).toBe('2023년에 생긴 일이면 서두르세요. 3년인 기한은 12월 31일 밤 12시에 모두 끝나요.'); expect(plainText(yearEndText(LAST)).includes('오늘 밤 12시에 모두 끝나요.')).toBe(true); expect([yearEndText('2026-11-30'), yearEndText('2027-01-01')]).toEqual(['', '']); });
+  it('12월 31일이 쉬는 날인 해에는 다음 평일을 적는다', () => { expect(isOffDay('2028-12-31')).toBe(true); expect(plainText(yearEndText('2028-12-20')).includes('1월 2일 밤 12시에')).toBe(true); });
+  it('그해 마지막 장에만 마지막이라고 적고, 보내는 글도 그렇게 시작한다', () => { const line = '2023년에 생긴 3년 기한은 이 장이 마지막이에요.'; expect(daySheet(LAST, SATURDAY).includes(line)).toBe(true); expect(daySheet('2026-12-30', SATURDAY).includes('이 장이 마지막')).toBe(false); expect(dayLine(LAST).startsWith('2023년에 생긴 3년짜리 기한은 12월 31일 밤 12시에 모두 끝나요.')).toBe(true); });
+  it('2023년에 생긴 3년짜리 일은 정말 12월 31일을 넘지 않는다', () => { for (const item of CASES.filter((c) => c.months === 36)) for (const base of ['2023-01-01', '2023-12-28', '2023-12-30', '2023-12-31']) expect([item.id, base, solve(item, base, '2023-12-31').last <= LAST]).toEqual([item.id, base, true]); });
 });
 /** 오늘부터 이만큼 뒤까지 날마다 본다. */
 const daysFrom = (first, count) => Array.from({ length: count }, (_, i) => addDays(first, i)); const wage = CASES.find((c) => c.id === 'wage'); const plain = (html) => html.replace(/<[^>]+>/g, '');

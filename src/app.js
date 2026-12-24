@@ -6,7 +6,7 @@ import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, PARTS, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
+import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, PARTS, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -49,6 +49,7 @@ function draw(tear) {
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : item.start;
+  const year = $('#year'); if (year && !yearEndText(today)) year.remove(); else if (year) year.innerHTML = yearEndText(today);
   $('#answer').innerHTML = answerBlock(item);
   if (!item.names.includes(firm)) firm = undefined;
   $('#call').innerHTML = callBlock(item, base, r, firm);

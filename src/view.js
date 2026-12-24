@@ -67,6 +67,16 @@ export const dueDay = nextWorkingDay;
 const nightOf = (day, today) => (isOffDay(day) ? weekdayName(dueDay(day)) : day === today ? '오늘' : '이날');
 /** 첫 화면의 제목. 쉬는 날에 열면 오늘 밤이 아니라 다음 평일 밤이다. */
 export const homeTitle = (today) => `${nightOf(today, today)} 밤 12시에<br>끝나는 기한이 있어요`;
+const LONGEST_YEARS = 3; const DECEMBER = 12;
+/** 그해 12월 31일에 끝날 기한이 실제로 끝나는 날. 그날이 쉬는 날이면 다음 해 첫 평일이 된다. */
+const yearsEnd = (year) => dueDay(`${year}-12-31`);
+/** 12월에만 적는 한 줄: 3년 전 해에 생긴 일은 그해 마지막 장과 함께 모두 끝난다. */
+export function yearEndText(today) {
+  const [y, m] = parts(today); if (m !== DECEMBER) return '';
+  return `<b>${y - LONGEST_YEARS}년</b>에 생긴 일이면 서두르세요. ${LONGEST_YEARS}년인 기한은 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 모두 끝나요.`;
+}
+/** 이 장과 함께 모두 끝나는 해. 없으면 undefined. */
+const closing = (due) => { const [y] = parts(due); const year = [y, y - 1].find((x) => yearsEnd(x) === due); return year && year - LONGEST_YEARS; };
 const DAY_WORDS = ['', '하루', '이틀', '사흘', '나흘', '닷새', '엿새', '이레', '여드레', '아흐레', '열흘'];
 /** 그 평일 밤에 며칠 치가 함께 끝나는지: 앞에 이어진 쉬는 날을 거슬러 센다. */
 function gathered(due) { let days = 1; for (let d = addDays(due, -1); isOffDay(d); d = addDays(d, -1)) days += 1; return days; }
@@ -80,7 +90,8 @@ export function clockText(until, now) {
 const daysLeft = (until, today) => (until === today ? '오늘까지예요' : `${diffDays(today, until)}일 남았어요`);
 /** 그날 장을 남에게 보낼 때와 검색 결과에 쓰는 한 줄. */
 export function dayLine(day) {
-  const due = dueDay(day); const [first, ...rest] = endings(due); const off = due !== day;
+  const due = dueDay(day); const [first, ...rest] = endings(due); const off = due !== day; const year = closing(day);
+  if (year) return `${year}년에 생긴 ${LONGEST_YEARS}년짜리 기한은 ${md(day)} 밤 12시에 모두 끝나요. ${[first, ...rest].filter((x) => x.item.months === LONGEST_YEARS * 12).slice(0, SHOW).map((x) => x.item.name).join(', ')}도 이날이 마지막이에요.`;
   return `${off ? `${md(day)}은 쉬는 날이에요. ` : ''}${spanDates(first.bases)}에 ${first.item.short}, ${off ? `${shortDate(due)} 밤 12시에 한꺼번에` : `${md(day)} 밤 12시에`} 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
 }
 export const dayDesc = (day) => `${dayLine(day)} 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.`;
@@ -90,7 +101,7 @@ export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => ad
 export function daySheet(day, today) {
   const [y, m, d] = parts(day); const due = dueDay(day); const list = endings(due); const days = gathered(due);
   const row = ({ item, bases }) => `<li><a href="${genrank(item.slug)}" aria-label="${item.row}, AI 답 ${answersOf(item).total}편 중 ${answersOf(item).said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, due, today)}</small>${item.row}</span><span class="told">${answersOf(item).total}편 중 <b>${answersOf(item).said}편</b></span></a></li>`;
-  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}<p class="by">${day === today ? `<b class="clock">${daysLeft(due, today)}</b>` : ''}<small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
+  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}${closing(due) ? `<p class="rest">${closing(due)}년에 생긴 ${LONGEST_YEARS}년 기한은 이 장이 마지막이에요.</p>` : ''}<p class="by">${day === today ? `<b class="clock">${daysLeft(due, today)}</b>` : ''}<small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
   return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}" data-until="${due}">
   <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
   ${body}</div>`;
