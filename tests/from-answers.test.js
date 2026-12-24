@@ -17,7 +17,7 @@ const orderOf = (sheet) => [...sheet.matchAll(/genrank\.com\/ko-kr\/q\/([^"]+)"/
 const answers = (questions, slugs) => slugs.flatMap((slug) => questions[slug].answers);
 describe('화면은 GenRank.com API 답으로 만든다', () => {
   it('월급 질문의 답이 모두 기한을 말했다고 바꾸면, 첫 장에서 맨 뒤로 가고 수와 문장이 바뀐다', async () => {
-    const now = await buildWith(() => {}); const told = await buildWith((q) => answers(q, [WAGE]).forEach((a) => { a.said = true; a.quote = '바꿔 넣은 답: 3년 안에 청구하세요.'; }));
+    const now = await buildWith(() => {}); const told = await buildWith((q) => answers(q, [WAGE]).forEach((a) => Object.assign(a, { status: 'ok', said: true, quote: '바꿔 넣은 답: 3년 안에 청구하세요.' })));
     expect(orderOf(now.sheet).at(-1) === WAGE).toBe(false); expect(orderOf(told.sheet).at(-1)).toBe(WAGE);
     expect(now.wage.includes('바꿔 넣은 답')).toBe(false); expect(told.wage.includes('바꿔 넣은 답: 3년 안에 청구하세요.')).toBe(true); expect(told.question.includes('기한은 <b>한 편도 말하지 않았어요</b>')).toBe(false);
   });
