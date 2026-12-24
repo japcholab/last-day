@@ -8,7 +8,7 @@ import { aiPage, answerLd, appLd, fieldPage, firmPage, head, footer, llmsText, m
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
-for (const n of ['ais', 'album', 'app', 'ask-back', 'cases', 'core', 'deadline-talk', 'questions', 'photo', 'source-status', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
+for (const n of ['ais', 'album', 'app', 'ask-back', 'cases', 'core', 'deadline-talk', 'fit', 'questions', 'photo', 'source-status', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
 const WEEKS_SHOWN = 12;
 const DAYS_AHEAD = 60; const FIRST_DAY = '2026-12-22'; // 날짜마다 여는 쪽: 처음 공개한 날부터 오늘 뒤 60일까지. 보낸 주소가 나중에도 열리게 지난 날도 남긴다.
 /** 화면의 수는 모두 여기에서 만든다: GenRank.com API로 받은 답을 센 data/weeks를 읽어 더한다. */
@@ -44,6 +44,7 @@ const v = await load('view'); const today = todayKey(); const firms = firmsOf(CO
 /** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
 const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(today, ago).split('-'); return `${Number(y) - 3}-${m}-${m === '02' && d === '29' ? '28' : d}`; }; return albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: back(s.ago) })), today)); };
 /** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
+const PHOTO_INPUT = '<input type="file" id="photo" accept="image/*" multiple>';
 const firmList = () => (firms.length ? `<section class="block no-print"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 둘 이상의 일에서 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. */
 function page(item, { day = null } = {}) {
@@ -59,7 +60,7 @@ function page(item, { day = null } = {}) {
     told: `<section class="block" data-part="told">${v.countedBlock(root)}</section>`,
     until: `<section class="block" id="until" data-part="until">${v.untilAsked()}${v.readingBlock()}</section>`,
     answer: `<section class="block" data-part="answer"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>`,
-    call: `<section class="block" data-part="call"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, base, r)}</div></section>`,
+    call: `<section class="block" data-part="call"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, base, r, undefined, v.missingText(!isHome, false))}</div></section>`,
     steps: `<section class="block" data-part="steps"><h2>마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>`,
     law: `<section class="block" data-part="law"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>`,
     paste: `<section class="block no-print" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
@@ -70,14 +71,14 @@ function page(item, { day = null } = {}) {
 <main class="top"><div><h1>${h1}</h1>
 <p class="one">${isHome ? v.claim : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
 </div>
-<div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today) : v.sheet(item, r)}</div><div id="stack" aria-hidden="true" style="height:${isHome ? 30 : v.thickness(r.left)}px"></div></div>
-<label class="btn photo" id="album-open"${isHome ? '' : ' hidden'}><input type="file" id="photo" accept="image/*" multiple>내 사진첩에서 끝나는 날 찾기</label>
-<p class="except" id="except"${isHome ? '' : ' hidden'}>${v.mayStopText}</p>
-<div class="flips"><div id="flip"${isHome ? '' : ' hidden'}><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send"${isHome ? '' : ' hidden'}>이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
-<p class="legend" id="legend"${isHome ? '' : ' hidden'}>AI가 기한을 자주 빠뜨린 일부터 적었어요. 며칠, 몇 년인지까지 말한 답만 셌고, 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.basis} ${v.spanLabel} 측정</p></div>
-<div>${isHome ? '' : `<section id="result">${v.resultBlock(item, base, r, today)}</section>\n`}<section class="finder"><h2>내 일은 언제 끝날까요?</h2>${v.yearEndText(today, item) && `<p class="start" id="year">${v.yearEndText(today, item)}</p>`}<div class="say"><span class="pick"><span id="date-text">${longDate(base)}</span><input type="date" id="date" min="2015-01-01" value="${base}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
+<div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today) : v.periodSheet(item)}</div><div id="stack" aria-hidden="true" style="height:30px"></div></div>
+${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩에서 끝나는 날 찾기</label>
+<p class="except" id="except">${v.mayStopText}</p>
+<div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
+<p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. 며칠, 몇 년인지까지 말한 답만 셌고, 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.basis} ${v.spanLabel} 측정</p>` : ''}</div>
+<div><section class="finder"><h2>내 일은 언제 끝날까요?</h2>${v.yearEndText(today, item) && `<p class="start" id="year">${v.yearEndText(today, item)}</p>`}<div class="say"><span class="pick"><span id="date-text">${longDate(base)}</span><input type="date" id="date" min="2015-01-01" value="${base}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
-<label class="btn ghost photo" for="photo">날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p></section></div></main>
+<label class="btn ghost photo" for="photo">${isHome ? '' : PHOTO_INPUT}날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p>${isHome ? '' : `<a class="line" href="${root}">밤 12시에 끝나는 기한 보기</a>`}</section></div></main>
 <div class="paper">
 ${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => parts[name]).join('\n')}
 ${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name} ${f.matters.length}가지</a>`).join('')}</p>` : ''}</section>

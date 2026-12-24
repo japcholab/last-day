@@ -4,9 +4,9 @@ import { LENGTHS } from './questions.js';
 import { exampleOf, findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
-import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
+import { cannotCopy, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, notUsualText, PARTS, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
+import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, periodSheet, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -16,7 +16,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let today = todayKey();
 let item = CASES.find((c) => c.id === document.body.dataset.case) || CASES[0];
 let base = exampleOf(item, today);
-let isExample = true;
+let isExample = true; // 날짜를 아직 고르지 않아 예로 든 날이 적혀 있다.
+let isPicked = document.body.dataset.mode === 'mine'; // 무슨 일인지 골랐다. 일마다 여는 쪽은 처음부터 정해져 있다.
+const isReady = () => isPicked && !isExample; // 둘 다 골라야 내 마지막 날을 센다. 그 전에는 예로 든 날짜를 내 것처럼 보이지 않는다.
+const missing = () => missingText(isPicked, !isExample);
 const firmBy = (slug) => namesFor(item).find((n) => n.slug === slug);
 let firm = firmBy(new URLSearchParams(location.search).get('firm')); // 추천받은 곳. AI가 이번 주에 댄 이름에서 고르고, 로펌 쪽(/firm/…)에서 넘어오면 골라 둔다.
 let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine': 내 일의 마지막 날
@@ -36,7 +39,7 @@ function say(text) { const t = toast; t.textContent = text; t.classList.add('sho
 
 function draw(tear) {
   const r = solve(item, base, today); const mine = mode === 'mine';
-  const next = mine ? { key: r.last, html: sheet(item, r) } : { key: `day-${day}`, html: daySheet(day, today) };
+  const ready = mine && isReady(); const next = ready ? { key: r.last, html: sheet(item, r) } : mine ? { key: `period-${item.id}`, html: periodSheet(item) } : { key: `day-${day}`, html: daySheet(day, today) };
   const h1 = $('h1'); if (isHome && h1.innerHTML !== homeTitle(today)) h1.innerHTML = homeTitle(today);
   const pad = $('#pad');
   const old = pad.querySelector('.sheet:not(.torn)');
@@ -44,16 +47,16 @@ function draw(tear) {
     old.classList.add('torn'); setTimeout(() => old.remove(), TEAR_MS);
     pad.insertAdjacentHTML('afterbegin', next.html);
   } else if (old) old.outerHTML = next.html;
-  document.body.classList.toggle('past', mine && r.left < 0);
-  drawResult(mine, r); if (document.body.dataset.mode === 'day') arrange(PARTS[mode]); $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#album-open').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
-  $('#stack').style.height = `${mine ? thickness(r.left) : 30}px`;
+  document.body.classList.toggle('past', ready && r.left < 0); drawResult(ready, r);
+  if (document.body.dataset.mode === 'day') { arrange(PARTS[mode]); for (const id of ['flip', 'legend', 'except', 'send', 'album-open']) $(`#${id}`).hidden = mine; $('#to-today').hidden = mine ? false : day === today; }
+  drawClock(); $('#stack').style.height = `${ready ? thickness(r.left) : 30}px`;
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
-  $('#start').textContent = isExample ? startText(item) : item.start;
+  $('#start').textContent = isExample ? startText(item) : isPicked ? item.start : '다른 일이었다면 눌러 바꾸고, 맞으면 아래를 눌러 주세요.';
   const year = $('#year'); if (year) { year.innerHTML = yearEndText(today, item); year.hidden = !year.innerHTML; }
   $('#answer').innerHTML = answerBlock(item);
   firm = firmBy(firm?.slug);
-  $('#call').innerHTML = callBlock(item, base, r, firm);
+  $('#call').innerHTML = callBlock(item, base, r, firm, missing());
   $('#law').innerHTML = lawBlock(item);
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
   $('#tel').href = `tel:${item.tel[0]}`;
@@ -83,10 +86,12 @@ function drawMine() {
 }
 function touchSeen() { const l = store.read(); if (l.length) store.write(l.map((x) => ({ ...x, seen: solve(CASES.find((c) => c.id === x.id), x.base, today).left }))); }
 
-function goMine() { mode = 'mine'; toast.classList.remove('show'); draw(true); $('.wall').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
-$('#find').addEventListener('click', goMine);
+const goTo = (part) => part.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+/** 날짜와 일을 모두 골랐으면 내 마지막 날로 넘긴다. 하나라도 남았으면 고르는 자리에 머문다. */
+function settle() { if (isReady()) { mode = 'mine'; toast.classList.remove('show'); } draw(true); if (isReady()) goTo($('.wall')); }
+$('#find').addEventListener('click', () => { isPicked = true; isExample = false; settle(); }); // 적힌 문장이 맞다고 누른 것이다.
 const tear = () => { day = addDays(day, 1); draw(true); };
-$('#tear').addEventListener('click', tear);
+$('#tear')?.addEventListener('click', tear);
 enableSwipe($('#pad'), () => mode === 'day', tear);
 
 /** 오늘 장에는 그 일들이 끝나는 밤 12시까지 남은 시간을 적는다. 12시가 지나면 장이 저절로 뜯긴다. */
@@ -103,7 +108,7 @@ setInterval(() => {
 }, CLOCK_MS);
 
 /** 그날 일이 있던 사람에게 그날 장을 보낸다. 날짜마다 주소가 따로 있다. */
-$('#send').addEventListener('click', async () => {
+$('#send')?.addEventListener('click', async () => {
   const known = await fetch(`${root}d/${day}/`, { method: 'HEAD' }).then((x) => x.ok, () => false);
   const url = new URL(known ? `${root}d/${day}/` : root, location.href).href; const text = dayLine(day);
   if (navigator.share) { try { await navigator.share({ title: '마지막 날', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
@@ -112,8 +117,8 @@ $('#send').addEventListener('click', async () => {
 
 /** 날짜가 기억나지 않으면 그날 찍은 사진이 알려 준다. 한 장이면 바로 세고, 여러 장이면 끝나는 순서로 벽에 건다. */
 const usePhotoDay = (day, from) => {
-  base = day; isExample = false; $('#date').value = base; goMine();
-  say(`${from === 'name' ? '파일 이름에 적힌 날은' : '사진을 찍은 날은'} ${longDate(base)}이에요. 무슨 일이었는지 골라 주세요.`);
+  base = day; isExample = false; $('#date').value = base; settle(); if (!isReady()) goTo($('.finder'));
+  say(`${from === 'name' ? '파일 이름에 적힌 날은' : '사진을 찍은 날은'} ${longDate(base)}이에요.${isReady() ? '' : ' 무슨 일이었는지 골라 주세요.'}`);
 };
 let thumbs = [];
 $('#photo').addEventListener('change', async (e) => {
@@ -127,14 +132,14 @@ $('#photo').addEventListener('change', async (e) => {
   $('#album').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 });
 $('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from); });
-$('#to-today').addEventListener('click', () => { mode = 'day'; day = today; draw(true); });
+$('#to-today')?.addEventListener('click', () => { mode = 'day'; day = today; draw(true); });
 
 $('#date').addEventListener('change', (e) => {
   if (!isDayKey(e.target.value)) return;
   if (e.target.value > today) { e.target.value = base; say(futureDay); return; }
-  base = e.target.value; isExample = false; goMine();
+  base = e.target.value; isExample = false; settle();
 });
-$('#case').addEventListener('change', (e) => { item = CASES.find((c) => c.id === e.target.value); if (isExample) { base = exampleOf(item, today); $('#date').value = base; } goMine(); });
+$('#case').addEventListener('change', (e) => { item = CASES.find((c) => c.id === e.target.value); isPicked = true; if (isExample) { base = exampleOf(item, today); $('#date').value = base; } settle(); });
 
 const icsDate = (k) => k.replaceAll('-', '');
 function makeCalendar() {
@@ -154,19 +159,20 @@ function toggleKeep() {
 }
 column.addEventListener('click', (e) => { if (e.target.id === 'cal') makeCalendar(); else if (e.target.id === 'keep') toggleKeep(); });
 $('#call').addEventListener('click', async (e) => {
-  if (e.target.id !== 'copy-call') return;
+  if (e.target.id === 'to-date') goTo($('.finder')); if (e.target.id !== 'copy-call') return;
   try { await navigator.clipboard.writeText(callLines(item, base, solve(item, base, today), firm).join(' ')); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); }
 });
 $('#call').addEventListener('change', (e) => {
   if (e.target.id !== 'firm') return;
-  firm = firmBy(e.target.value); $('#firm-text').textContent = firm?.name || PICK_FIRM; $('#call-text').innerHTML = callText(item, base, solve(item, base, today), firm);
+  firm = firmBy(e.target.value); $('#firm-text').textContent = firm?.name || PICK_FIRM; $('#call-text').innerHTML = callText(item, base, solve(item, base, today), firm, missing());
 });
 $('#steps').addEventListener('change', () => {
+  if (!isReady()) { say(notPicked); return; }
   const done = [...document.querySelectorAll('[data-step]:checked')].map((x) => Number(x.dataset.step)); const list = store.read(); const i = list.findIndex((x) => x.id === item.id && x.base === base);
   if (i < 0) list.push({ id: item.id, base, seen: solve(item, base, today).left, done }); else list[i].done = done;
   if (store.write(list)) { drawMine(); const keep = $('#keep'); if (keep) keep.textContent = '내 일에서 빼기'; }
 });
-intro.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const x = store.read()[Number(b.dataset.open)]; item = CASES.find((c) => c.id === x.id); base = x.base; isExample = false; $('#case').value = item.id; $('#date').value = base; goMine(); });
+intro.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const x = store.read()[Number(b.dataset.open)]; item = CASES.find((c) => c.id === x.id); base = x.base; isPicked = true; isExample = false; $('#case').value = item.id; $('#date').value = base; settle(); });
 $('#paper').addEventListener('click', () => window.print());
 
 $('#check').addEventListener('click', () => {
@@ -184,7 +190,7 @@ window.addEventListener('offline', () => say(offline));
 const saved = store.read();
 $('#date').max = today; $('#date').value = base; $('#case').value = item.id;
 /** 새 측정을 확인하는 동안의 안내. 할 말이 있을 때만 칸을 만든다. */
-function showSource(text) { $('#stale')?.remove(); if (!text) return; $('#legend').insertAdjacentHTML('afterend', '<p class="stale" id="stale"></p>'); $('#stale').textContent = text; }
+function showSource(text) { $('#stale')?.remove(); if (!text) return; ($('#legend') || $('.wall')).insertAdjacentHTML('afterend', '<p class="stale" id="stale"></p>'); $('#stale').textContent = text; }
 const readStatus = () => fetch(`${root}data/status.json`, { cache: 'no-store', signal: AbortSignal.timeout(GIVE_UP_MS) });
 watchSource({ read: readStatus, show: showSource, text: sourceText, stale: staleText(today) });
 draw(false); drawMine(); if (saved.length) touchSeen(); if (firm) say(`${firm.name}에 전화할 말을 준비했어요. 날짜를 골라 주세요.`);

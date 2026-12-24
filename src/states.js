@@ -20,5 +20,6 @@ export const cannotSave = '이 브라우저에는 저장할 수 없어요. 달�
 export const cannotCopy = '복사하지 못했어요. 글자를 길게 눌러 복사해 주세요.';
 export const futureDay = '아직 오지 않은 날이에요. 일이 일어난 날을 골라 주세요.';
 export const shortPaste = 'AI에게 받은 답을 통째로 붙여 넣어 주세요.';
+export const notPicked = '날짜와 일을 고르면 한 일까지 저장해 드려요.';
 export const photoWithoutDay = '이 사진에는 찍은 날이 남아 있지 않아요. 날짜를 눌러 직접 골라 주세요.';
-export const noScript = '날짜를 바꾸려면 자바스크립트를 켜 주세요. 오늘 밤 끝나는 기한과 AI가 한 말은 그대로 볼 수 있어요.';
+export const noScript = '날짜를 바꾸려면 자바스크립트를 켜 주세요. 법에 정해진 기한과 AI가 한 말은 그대로 볼 수 있어요.';

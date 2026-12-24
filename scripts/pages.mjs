@@ -1,5 +1,5 @@
 // 질문(/q/…), 로펌 이름(/firm/…), 분야(/c/…), AI(/ai/…)마다 따로 열리는 쪽. 화면 글이 첫 HTML에 모두 들어 있다.
-import { spread } from './firms.mjs';
+import { ems } from '../src/fit.js'; import { spread } from './firms.mjs';
 export const REVISED = '2026-12-25'; // 질문, 이름, 분야 쪽의 글을 마지막으로 고친 날. 글을 고치면 함께 바꾼다.
 const FONTS = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap';
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -36,8 +36,6 @@ ${fields.map((f) => `- [${f.name}](${site}/c/${f.id}/): ${f.matters.map((m) => `
 }
 export const footer = (v) => `<footer><p>법률 자문이 아니에요. 사정에 따라 날짜가 달라질 수 있으니 움직이기 전에 132 대한법률구조공단에 확인하세요.</p><p>날짜는 민법의 기간 계산법으로 셌어요. 첫날은 빼요. 쉬는 날에 끝나면 법은 다음 평일 밤까지 봐 주지만, 내 일에는 그 전 평일을 먼저 적어요.</p><p>AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${v.weekLabel}. 기한을 말했는지는 저희가 셌고 GenRank.com의 발표가 아니에요.</p></footer>`;
 
-/** 큰 글자가 종이 폭을 넘지 않게 글자 폭을 어림해 CSS에 넘긴다. '3개월'은 '3년'보다 작게 적힌다. */
-const ems = (text) => [...text].reduce((sum, c) => sum + (/\d/.test(c) ? 0.58 : c === ' ' ? 0.25 : 0.9), 0).toFixed(2);
 const bigSheet = (top, big, week, note) => `<div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div class="sheet ink word"><p class="sheet-top"><span>${top[0]}</span><span>${top[1]}</span></p><p class="sheet-day" style="--ems:${ems(big)}">${big}</p><p class="sheet-week">${week}</p><p class="sheet-note">${note}</p></div><div id="stack" aria-hidden="true" style="height:30px"></div></div>`;
 const frame = (parts, v, { h1, one, sheet, go, body }) => `${head(parts)}
 <body class="read"><header><a href="${parts.root}">마지막 날</a></header>

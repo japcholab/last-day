@@ -141,6 +141,7 @@ blockquote{margin-top:14px;font:600 17px/1.75 "Noto Serif KR",serif;letter-spaci
 textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14px;border:2px solid var(--ink);background:#fff;border-radius:0;resize:vertical}
 #paste-out{margin-top:16px}
 .line{margin-top:10px;background:none;border:0;border-bottom:2px solid var(--ink);padding:4px 0;font-weight:700;cursor:pointer;min-height:44px}
+a.line{display:inline-flex;align-items:center;text-decoration:none}
 /* 한 줄에 주소 둘: 왼쪽은 이 일력, 오른쪽은 GenRank.com */
 .pairs{list-style:none;padding:0;margin-top:12px}
 .pairs li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--edge)}
@@ -196,6 +197,7 @@ textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14
 /* 질문마다, AI마다 여는 쪽 */
 .word .sheet-day{font-size:min(38vw,170px,calc((min(100vw,448px) - 92px)/var(--ems)));line-height:1.05;letter-spacing:-.07em;font-family:"Abril Fatface","Noto Serif KR",serif;font-weight:900;white-space:nowrap}
 .word .sheet-week{letter-spacing:0;text-indent:0}
+.word .sheet-top{gap:10px;font-size:min(22px,5.5vw);white-space:nowrap}
 .go{display:flex;align-items:center;justify-content:center;margin-top:22px;text-decoration:none}
 .found{margin-top:12px;font:600 19px/1.7 "Noto Serif KR",serif;letter-spacing:-.03em}
 .found b{font-weight:900}

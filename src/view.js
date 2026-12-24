@@ -2,6 +2,7 @@ import { CASES, COUNTED, fromOf, SHORT_COUNT, WEEK } from './cases.js';
 import { AIS } from './ais.js';
 import { MEASURED } from './measured.js';
 import { comma, endingOn, longDate, nextWorkingDay, periodOf, shortDate, solve, weekdayName } from './core.js';
+import { ems } from './fit.js';
 import { addDays, diffDays, parts, weekday } from './dates.js';
 import { isOffDay } from './holidays.js';
 import { apiError, checkFailed, emptyAnswer, movedOver, noDeadline, oldWeek, slowAnswer, vagueAnswer } from './states.js';
@@ -50,6 +51,7 @@ export function heardLine(item) {
   const t = answersOf(item);
   return `AI 답 ${t.total}편 중 이 기한을 말한 답은 ${t.said ? `${t.said}편이에요` : '없어요'}`;
 }
+const heardLink = (item) => `<a class="heard" href="${genrank(item.slug)}" aria-label="${heardLine(item)}. ${spanLabel} 측정. GenRank.com에서 답 보기">${heardLine(item)}<small>GenRank.com, ${spanLabel} 측정</small></a>`;
 export function sheet(item, r) {
   const [y, m, d] = parts(r.last);
   return `<div class="sheet ${inkOf(r.last)}" data-key="${r.last}">
@@ -57,7 +59,18 @@ export function sheet(item, r) {
   <p class="sheet-day" aria-label="${longDate(r.last)}">${d}</p>
   <p class="sheet-week">${weekdayName(r.last)}</p>
   <p class="sheet-note">${item.right}</p>
-  <a class="heard" href="${genrank(item.slug)}" aria-label="${heardLine(item)}. ${spanLabel} 측정. GenRank.com에서 답 보기">${heardLine(item)}<small>GenRank.com, ${spanLabel} 측정</small></a>
+  ${heardLink(item)}
+</div>`;
+}
+/** 날짜를 고르기 전의 장. 예로 든 날짜로 센 마지막 날은 내 것으로 읽히므로, 법이 정한 기한과 언제부터 세는지만 적는다. */
+export function periodSheet(item) {
+  const big = periodOf(item);
+  return `<div class="sheet ${isUrgent(item) ? 'red' : 'ink'} word" data-key="period-${item.id}">
+  <p class="sheet-top"><span>${item.name}</span><span>법정 기한</span></p>
+  <p class="sheet-day" style="--ems:${ems(big)}">${big}</p>
+  <p class="sheet-week">안에 움직이세요</p>
+  <p class="sheet-note">${fromOf(item)}부터 세요</p>
+  ${heardLink(item)}
 </div>`;
 }
 const SHOW = 3;
@@ -117,7 +130,7 @@ export function daySheet(day, today) {
 export const sourceText = { slow: slowAnswer, failed: checkFailed(weekLabel), status: (r) => (r.ok ? '' : apiError(r.code, weekLabel)) };
 export function tornText(item, base, r) {
   const total = r.total; const gone = Math.min(total, total - r.left);
-  return r.left < 0 ? `한 장이 하루예요. ${comma(total)}장이 모두 뜯겼어요.` : `한 장이 하루예요. ${comma(total)}장 중 ${comma(gone)}장이 이미 뜯겼어요.`;
+  return `한 장이 하루예요. ${longDate(base)}부터 ${r.left < 0 ? `${comma(total)}장이 모두` : `${comma(total)}장 중 ${comma(gone)}장이`} 뜯겼어요.`;
 }
 export function gapLine(item) {
   const who = item.said === 0 ? '<b>한 곳도</b> 언제까지인지 말하지 않았어요.' : item.said === item.total ? `<b>${item.total}곳 모두</b> 언제까지인지 말했어요.` : `<b>${only(item.said, item.total, '곳')}</b> 언제까지인지 말했어요.`;
@@ -141,18 +154,20 @@ export function callLines(item, base, r, firm) {
 export const brandPage = (slug) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`; export const categoryPage = (slug = 'services-legal') => `https://www.genrank.com/ko-kr/c/${slug}`;
 /** 소리 내어 부를 이름: 괄호 속 소속이나 '(유한)'은 빼고, 사람 이름이면 그 사무실로 부른다. */
 const spoken = (name) => name.replace(/\s*\([^)]*\)/g, '').trim().replace(/변호사$/, '변호사님 사무실');
-/** 추천받은 곳을 고르면 바뀌는 부분: 전화할 말, 그 이름의 GenRank.com 쪽. */
-export function callText(item, base, r, firm) {
-  return `<blockquote class="script">${callLines(item, base, r, firm).map((line) => `<span>${escapeHtml(line)}</span>`).join(' ')}</blockquote>
-<div class="acts no-print"><button class="btn" type="button" id="copy-call">전화할 말 복사하기</button><a class="btn ghost go" href="${firm ? brandPage(firm.slug) : genrank(item.slug)}">GenRank.com에서 ${firm ? '이 이름' : '이름'} 보기</a></div>
+/** 아직 고르지 않은 것. 둘 다 골랐으면 빈 글자다. */
+export const missingText = (hasMatter, hasDate) => (hasMatter ? (hasDate ? '' : '날짜를') : hasDate ? '무슨 일인지' : '날짜와 일을');
+/** 추천받은 곳을 고르면 바뀌는 부분: 전화할 말, 그 이름의 GenRank.com 쪽. 고르지 않은 것(missing)이 있으면 예로 든 말이라고 먼저 적고 복사하지 못하게 한다. */
+export function callText(item, base, r, firm, missing = '') {
+  return `${missing && `<p class="src">예로 든 말이에요. ${missing} 고르면 바뀌어요.</p>`}<blockquote class="script">${callLines(item, base, r, firm).map((line) => `<span>${escapeHtml(line)}</span>`).join(' ')}</blockquote>
+<div class="acts no-print">${missing ? `<button class="btn" type="button" id="to-date">내 ${missing.startsWith('날짜') ? '날짜' : '일'}로 바꾸기</button>` : '<button class="btn" type="button" id="copy-call">전화할 말 복사하기</button>'}<a class="btn ghost go" href="${firm ? brandPage(firm.slug) : genrank(item.slug)}">GenRank.com에서 ${firm ? '이 이름' : '이름'} 보기</a></div>
 <p class="src">${weekLabel}. AI ${firm ? `${firm.by}곳이 댄` : '답에 나온'} 이름이고, 검증된 추천은 아니에요.</p>`;
 }
 /** 이름은 GenRank.com의 답(entities)에서, 날짜는 이 일력에서 와서 전화 한 통으로 이어진다. */
-export function callBlock(item, base, r, firm) {
+export function callBlock(item, base, r, firm, missing = '') {
   const heard = item.names || []; const names = firm && !heard.includes(firm) ? [firm, ...heard] : heard; // 같은 일을 다르게 물은 질문에서 나온 이름으로 넘어오면 맨 앞에 더한다.
   const pick = names.length ? `<p class="say dial no-print"><span class="pick"><span id="firm-text">${escapeHtml(firm?.name || PICK_FIRM)}</span><select id="firm" aria-label="AI가 댄 변호사와 로펌 가운데 추천받은 곳"><option value="">${PICK_FIRM}</option>${names.map((n) => `<option value="${escapeHtml(n.slug)}"${n === firm ? ' selected' : ''}>${escapeHtml(n.name)}</option>`).join('')}</select></span>에 전화해서</p>` : '';
   return `<p class="lead">이번 주 이 일로 변호사를 추천해 달라고 하자, AI ${item.total}곳이 변호사와 로펌 <b>${item.firms}곳</b>의 이름을 댔어요. 언제까지인지 말한 답은 ${item.said ? `${item.said}편이에요` : '없었어요'}. ${names.length ? '추천받은 곳을 골라 이 말부터 하세요' : '누구에게 전화하든 이 말부터 하세요'}.</p>
-${pick}<div id="call-text">${callText(item, base, r, firm)}</div>`;
+${pick}<div id="call-text">${callText(item, base, r, firm, missing)}</div>`;
 }
 /** 질문 쪽에 적는 이름: 순위가 아니라 가나다순이고, 누르면 GenRank.com의 그 이름 쪽이 열린다. */
 export function namesBlock(q, more = '') {
