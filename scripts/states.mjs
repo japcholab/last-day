@@ -1,4 +1,4 @@
-// README에 넣을 화면 캡처 세 장: 첫 화면(first), 휴대폰 화면 넷(phone), 오류·빈 결과 여섯(states). 오류는 실제 화면에 정해 둔 응답을 넣어 찍는다. 실행 방법은 og.mjs와 같다.
+// README에 넣을 화면 캡처 세 장: 첫 화면(first), 휴대폰 화면 다섯(phone), 오류·빈 결과 여섯(states). 오류는 실제 화면에 정해 둔 응답을 넣어 찍는다. 실행 방법은 og.mjs와 같다.
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 const URL_HOME = 'http://localhost:4173/'; mkdirSync('docs', { recursive: true }); const b = await chromium.launch();
@@ -24,15 +24,24 @@ const shots = await Promise.all([
   toastShot((p) => p.setInputFiles('#photo', { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('no date') })),
   toastShot((p) => p.evaluate(() => dispatchEvent(new Event('offline')))),
 ]);
-const row = (width, height, items) => `<div style="display:grid;grid-template-columns:repeat(${items.length > 4 ? 3 : 4},${width}px);gap:20px;padding:0 10px;font:700 19px 'Malgun Gothic',sans-serif">${items.map(([t, img]) => `<figure style="margin:0"><figcaption style="padding:12px 0">${t}</figcaption><img width="${width}" height="${height}" src="data:image/png;base64,${img}"></figure>`).join('')}</div>`;
-const sheetOf = async (file, width, height, items) => { const page = await b.newPage({ viewport: { width: items.length > 4 ? width * 3 + 60 : width * 4 + 80, height: (height + 52) * (items.length > 4 ? 2 : 1) + (items.length > 4 ? 30 : 10) } }); await page.setContent(row(width, height, items)); await page.screenshot({ path: `docs/${file}.png` }); };
-const phone = async (path, prepare = async () => {}) => { const p = await open({ isMobile: true, hasTouch: true }); await p.goto(URL_HOME + path); await p.evaluate(() => document.fonts.ready); await prepare(p); return p; };
-const mine = async (p) => { await p.click('#find'); await p.waitForTimeout(900); };
-const album = async (p) => { await p.evaluate(() => document.querySelector('#album').scrollIntoView()); await p.waitForTimeout(200); };
-/** 이번 주에 가장 많은 AI가 댄 이름을 골라 전화할 말을 찍는다. */
-const call = async (p) => { await mine(p); const slug = await p.evaluate(async () => { const { CASES } = await import('./js/cases.js'); return CASES.find((c) => c.id === document.querySelector('#case').value).names.reduce((a, n) => (n.by > a.by ? n : a)).slug; }); await p.selectOption('#firm', slug); await p.evaluate(() => scrollTo(0, document.querySelector('#call').parentElement.getBoundingClientRect().top + scrollY - 24)); await p.waitForTimeout(200); };
-const first = await phone(''); await first.screenshot({ path: 'docs/first.png' });
-const views = await Promise.all([['첫 화면', ''], ['사진첩 벽 (고르기 전)', '', album], ['내 마지막 날', '', mine], ['전화할 말', '', call]].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
-await sheetOf('phone', 390, 844, views);
-await sheetOf('states', 390, 270, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));
+const GAP = 20; const CAPTION = 52;
+/** 화면 여러 장을 이름과 함께 한 장의 그림으로 잇는다. */
+const sheetOf = async (file, width, height, columns, items) => {
+  const page = await b.newPage({ viewport: { width: (width + GAP) * columns, height: (height + CAPTION) * Math.ceil(items.length / columns) + 10 } });
+  await page.setContent(`<div style="display:grid;grid-template-columns:repeat(${columns},${width}px);gap:0 ${GAP}px;padding:0 2px;font:700 19px 'Malgun Gothic',sans-serif">${items.map(([t, img]) => `<figure style="margin:0"><figcaption style="padding:12px 0">${t}</figcaption><img width="${width}" height="${height}" src="data:image/png;base64,${img}"></figure>`).join('')}</div>`); await page.screenshot({ path: `docs/${file}.png` });
+};
+const phone = async (path = '') => { const p = await open({ isMobile: true, hasTouch: true }); await p.goto(URL_HOME + path); await p.evaluate(() => document.fonts.ready); await p.addStyleTag({ content: '#toast{display:none!important}' }); return p; };
+const scrolled = async (p, selector, above) => { await p.evaluate(([s, gap]) => scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY - gap), [selector, above]); await p.waitForTimeout(200); return p.screenshot(); };
+/** 가장 많은 질문에 이름이 나온 로펌에서 못 받은 월급을 누르고 날짜를 고른 쪽. */
+const FIRM = await (await phone()).evaluate(() => [...document.querySelectorAll('#firms li')].map((li) => [li.querySelector('a').getAttribute('href'), Number(li.querySelector('.tallied').textContent.match(/\d+/)[0])]).sort((x, y) => y[1] - x[1])[0][0]);
+const counted = async () => { const p = await phone(FIRM); await p.click('#matters a[href*="/wage/"]'); await p.waitForSelector('#date'); await p.evaluate(() => document.fonts.ready); await p.addStyleTag({ content: '#toast{display:none!important}' }); await p.fill('#date', '2024-01-10'); await p.waitForTimeout(900); return p; };
+const views = await Promise.all([
+  ['첫 화면', async () => { const p = await phone(); await p.screenshot({ path: 'docs/first.png' }); return p.screenshot(); }],
+  ['사진첩 벽 (고르기 전)', async () => scrolled(await phone(), '#album h2', 0)],
+  ['추천받은 이름으로 찾기', async () => (await phone(FIRM)).screenshot()],
+  ['내 마지막 날', async () => scrolled(await counted(), '.wall', 0)],
+  ['전화할 말', async () => scrolled(await counted(), 'section:has(#call) h2', 26)],
+].map(async ([name, take]) => [name, (await take()).toString('base64')]));
+await sheetOf('phone', 390, 844, 5, views);
+await sheetOf('states', 390, 270, 3, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));
 await b.close();

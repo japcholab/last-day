@@ -41,5 +41,8 @@ describe('AI마다 센 값', () => {
 });
 describe('화면에 적는 상태', () => {
   it('느림, 실패, 한도 초과, 새 오류마다 다른 말을 한다', () => { const week = '12월 20일 주'; const all = [sourceText.slow, sourceText.failed, sourceText.status({ ok: false, code: 'QUOTA_EXCEEDED' }), sourceText.status({ ok: false, code: 'UNAVAILABLE' }), sourceText.status({ ok: false, code: 'NEW' })]; expect(new Set(all).size).toBe(5); expect(sourceText.status({ ok: true })).toBe(''); expect(states.oldWeek(week).includes(week)).toBe(true); });
-  it('README의 표에 적은 말이 화면의 말과 같다', () => { const readme = readFileSync('README.md', 'utf8'); const head = (text) => text.split(' 화면의 답은')[0]; for (const text of [states.apiError('UNAVAILABLE', ''), states.apiError('QUOTA_EXCEEDED', ''), states.slowAnswer, states.checkFailed(''), states.emptyAnswer, states.movedOver('나흘'), states.photoWithoutDay]) expect([head(text), readme.includes(head(text))]).toEqual([head(text), true]); });
+  it('README와 상세 문서의 표에 적은 말이 화면의 말과 같다', () => {
+    const head = (text) => text.split(' 화면의 답은')[0]; const both = [states.apiError('UNAVAILABLE', ''), states.apiError('QUOTA_EXCEEDED', ''), states.slowAnswer, states.checkFailed(''), states.emptyAnswer, states.movedOver('나흘')];
+    for (const [file, texts] of [['README.md', both], ['docs/details.md', [...both, states.photoWithoutDay, states.offline]]]) for (const text of texts) expect([file, head(text), readFileSync(file, 'utf8').includes(head(text))]).toEqual([file, head(text), true]);
+  });
 });
