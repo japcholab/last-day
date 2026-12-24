@@ -23,7 +23,7 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve   # http://localhost:4173
-npm test                         # 193개
+npm test                         # 194개
 npm run key && npm run connect   # 키를 .env에 넣고 새 주의 답 받기
 ```
 

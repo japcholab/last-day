@@ -11,6 +11,10 @@ describe('붙여 넣은 답이 추천한 곳', () => {
     const item = { slug: 's', id: 'none', names: [{ name: '법무법인 마중', slug: 'a', by: 1 }, { name: '김의택 변호사 (법무법인 으뜸)', slug: 'b', by: 1 }, { name: '법무법인(유한) 대륜', slug: 'c', by: 1 }] };
     expect(firmsInText('1. **법무법인 대륜** 2. 김의택  변호사', item).map((n) => n.slug)).toEqual(['b', 'c']); expect(firmsInText('법무법인 바다를 추천해요.', item)).toEqual([]);
   });
+  it('로펌이라는 말이 없는 이름은 띄어 쓴 보통 말과 헷갈리지 않게 적힌 그대로일 때만 찾는다', () => {
+    const item = { slug: 's', id: 'none', names: [{ name: '보상과배상', slug: 'a', by: 1 }] }; const found = (text) => firmsInText(text, item).map((n) => n.slug);
+    expect(found('상담처로는 **보상과배상**, 법무법인 바다가 있어요.')).toEqual(['a']); expect(found('보상과 배상을 제대로 받으려면 기록을 남기세요.')).toEqual([]);
+  });
 });
 describe('붙여 넣은 답에 대한 한 줄', () => {
   const wage = of('wage'); const TODAY = '2026-12-26'; const read = (text, picked) => readPasted(text, picked, TODAY);

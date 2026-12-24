@@ -17,9 +17,10 @@ export function matterOf(text) {
   return first.times > second.times ? first.item : null;
 }
 const bare = (text) => text.replace(/\([^)]*\)/g, '').replace(/[\s·*]+/g, ''); const SHORTEST = 4; // 세 글자 이하인 이름은 다른 낱말 속에서도 나온다.
+const OFFICE = /법무법인|법률사무소|로펌|변호사/; // 이 말이 없는 이름('보상과배상')은 '보상과 배상' 같은 보통 말과 헷갈리지 않게 적힌 그대로만 찾는다.
 /** 이번 주 이 일에 AI가 댄 이름(GenRank.com 답의 entities) 가운데 붙여 넣은 답에도 적힌 곳. */
 export function firmsInText(text, item) {
-  const body = bare(text); const found = namesFor(item).filter((n) => bare(n.name).length >= SHORTEST && body.includes(bare(n.name)));
+  const body = bare(text); const found = namesFor(item).filter((n) => bare(n.name).length >= SHORTEST && (OFFICE.test(n.name) ? body.includes(bare(n.name)) : text.includes(n.name)));
   return [...new Map(found.map((n) => [bare(n.name), n])).values()].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 }
 /** picked: 화면에서 고른 일과 날짜. 답의 일이 고른 일과 다르면 고른 날짜는 쓰지 않는다. item: 잘못 읽었을 때 직접 바꾼 일. */
