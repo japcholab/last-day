@@ -112,5 +112,7 @@ export const COUNTED = [
   { name: '세금 경정청구', period: '5년', slug: 'professional-accounting-best-tax-refund-2', law: '국세기본법 제45조의2 제1항', lawUrl: 'https://www.law.go.kr/법령/국세기본법/제45조의2', from: '세금 신고 기한이 지난 날', trap: '세무서가 더 매긴 세금이라면 그 통지를 받은 날부터 3개월 안이에요.' },
 ].map((c) => ({ ...c, ...measured(c.slug) }));
 export const SHORT_COUNT = 4;
+/** 이 일의 기한을 언제부터 세는지. */
+export const fromOf = (item) => COUNTED.find((c) => c.caseId === item.id).from;
 /** 이 일로 전화할 수 있는 이름: 이 일의 질문에서 나온 이름에, 같은 일을 다르게 물은 질문(임금체불과 통상임금 등)에서 나온 이름을 더한다. */
 export const namesFor = (item) => [...item.names, ...COUNTED.filter((c) => c.caseId === item.id && c.slug !== item.slug).flatMap((c) => c.names)];

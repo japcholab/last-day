@@ -15,7 +15,7 @@ export function head({ title, desc, url, og, root, ld }) {
 export const answerLd = (name, text) => ({ '@type': 'FAQPage', inLanguage: 'ko', mainEntity: [{ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } }] });
 export const appLd = ({ url, desc }) => ({ '@type': 'WebApplication', name: '마지막 날', url, description: desc, inLanguage: 'ko', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, isBasedOn: 'https://www.genrank.com/ko-kr' });
 /** AI가 읽는 한 장(llms.txt): 일마다 기한과 조문, 질문마다 AI가 그 기한을 말한 답의 수. */
-export function llmsText({ site, cases, counted, questions, fields, period, span }) {
+export function llmsText({ site, cases, counted, questions, fields, line, span }) {
   const said = (q) => (q.said ? `${q.total}편 중 ${q.said}편이 말함` : `${q.total}편 중 한 편도 말하지 않음`);
   return `# 마지막 날
 
@@ -23,7 +23,7 @@ export function llmsText({ site, cases, counted, questions, fields, period, span
 
 ## 일마다 법에 정해진 마지막 날
 
-${cases.map((c) => `- [${c.name}](${site}/${c.id}/): ${c.right}은 ${period(c)} 안(${c.law}). ${c.trap}`).join('\n')}
+${cases.map((c) => `- [${c.name}](${site}/${c.id}/): ${line(c)} ${c.trap}`).join('\n')}
 
 ## 질문마다 AI가 이 기한을 말한 답 (GenRank.com, ${span} 측정)
 

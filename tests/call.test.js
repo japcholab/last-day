@@ -26,6 +26,7 @@ describe('전화할 말', () => {
   it('쉬는 날에 끝나면 요일을 말하고, 그 전 평일까지 맡아 달라고 한다', () => expect(say(ENDS_SUNDAY, TODAY)).toEqual(['2024년 1월 10일에 월급을 못 받았어요.', '제가 센 마지막 날은 내년 1월 10일 일요일이에요.', '1월 8일 금요일까지 맡아 주실 수 있을까요?']));
   it('해가 바뀌면 내년이라고 하지 않는다', () => expect(say(ENDS_SUNDAY, '2027-01-04')[1]).toBe('제가 센 마지막 날은 1월 10일 일요일이에요.'));
   it('오늘이 마지막 평일이면 오늘 안에, 지난 뒤에는 날짜가 멈춘 일이 있었는지 묻는다', () => { expect(say(ENDS_SUNDAY, '2027-01-08').at(-1)).toBe('오늘 안에 맡아 주실 수 있을까요?'); expect(say(ENDS_SUNDAY, '2027-01-12').slice(1)).toEqual(['제가 센 마지막 날은 2027년 1월 11일 월요일이라 이미 지났어요.', '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?']); });
+  it('시효가 아닌 기한이 지났으면 멈춘 일이 아니라 남은 방법을 묻는다', () => { const fired = CASES.find((c) => c.id === 'dismissal'); expect(callLines(fired, '2026-08-03', solve(fired, '2026-08-03', TODAY)).at(-1)).toBe('다른 방법이 남아 있는지 봐 주실 수 있을까요?'); });
   it('1년 넘게 남은 날은 해까지 말한다', () => expect(say('2025-06-10', TODAY)[1]).toBe('제가 센 마지막 날은 2028년 6월 10일 토요일이에요.'));
   it('이번 주 답에 이름이 하나도 없으면 고르는 칸을 보이지 않는다', () => { const r = solve(wage, ENDS_SUNDAY, TODAY); const block = callBlock({ ...wage, names: [] }, ENDS_SUNDAY, r); expect(block.includes('id="firm"')).toBe(false); expect(block.includes('누구에게 전화하든 이 말부터 하세요.')).toBe(true); });
 });

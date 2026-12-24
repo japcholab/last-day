@@ -1,4 +1,4 @@
-import { CASES, COUNTED, SHORT_COUNT, WEEK } from './cases.js';
+import { CASES, COUNTED, fromOf, SHORT_COUNT, WEEK } from './cases.js';
 import { AIS } from './ais.js';
 import { MEASURED } from './measured.js';
 import { comma, endingOn, longDate, nextWorkingDay, periodOf, shortDate, solve, weekdayName } from './core.js';
@@ -29,14 +29,19 @@ export function leftText(r) {
   if (r.left === 0) return '<b>오늘</b>이 마지막 날이에요';
   return `<b>${comma(r.left)}장</b> 남았어요`;
 }
-export function adviceText(r) {
-  if (r.left < 0) return '포기하기 전에 132에 물어보세요. 그사이 날짜가 멈춘 일이 있었을 수 있어요.';
+/** 소송이나 상대의 약속으로 멈추는 것은 시효뿐이다. 해고, 상속, 산재, 학교폭력, 재산분할의 기한은 법 문장에 '시효'라는 말이 없다. */
+const canStop = (item) => item.text.includes('시효');
+export const mayStopText = '월급, 배상, 보험금, 보증금은 그사이 소송을 냈거나 상대가 갚겠다고 했다면 더 늦게 끝날 수 있어요.';
+export function adviceText(r, item) {
+  if (r.left < 0) return `포기하기 전에 132에 물어보세요. ${canStop(item) ? '그사이 날짜가 멈춘 일이 있었을 수 있어요' : '다른 길이 남아 있을 수 있어요'}.`;
   if (r.left === 0) return '오늘 밤 12시에 끝나요. 지금 바로 전화하세요.';
   if (r.leftWork === 0) return '쉬는 날에 끝나는 기한이라, 오늘이 마지막 평일이에요. 지금 바로 전화하세요.';
   if (r.moved) return `<strong>${shortDate(r.last)}</strong>까지 움직이세요. 쉬는 날에 끝날 기한이라 법이 그날 밤 12시까지 봐 줘요.`;
   if (r.off) return `<strong>${shortDate(r.work)}</strong>까지 움직이세요. 쉬는 날에 끝나면 법은 ${shortDate(nextWorkingDay(r.last))}까지 봐 주지만, 기다리지 마세요.`;
   return `<strong>${shortDate(r.last)}</strong>까지 움직이세요.`;
 }
+/** 검색 결과와 AI가 읽는 글에 적는 한 문장: 무엇을, 언제부터, 얼마 동안 할 수 있는지. */
+export const periodLine = (item) => `${item.right.replace('마지막 날', '기간')}은 ${fromOf(item)}부터 ${periodOf(item)}이에요(${item.law}).`;
 /** 남은 장수를 종이 두께로: 3년치 1,096장이 44px. */
 export const thickness = (left) => (left <= 0 ? 0 : Math.max(5, Math.min(44, Math.round((left / 1096) * 44))));
 
@@ -120,7 +125,7 @@ export function gapLine(item) {
 }
 /** 고른 일의 결과: 남은 장수, 언제까지 움직일지, 달력과 내 일. 첫 화면에는 일을 고른 뒤에만 넣는다. */
 export function resultBlock(item, base, r, today, kept = false) {
-  return `<p class="left">${leftText(r)}</p><p class="unit">${tornText(item, base, r)}</p><p class="advice">${adviceText(r)}</p>
+  return `<p class="left">${leftText(r)}</p><p class="unit">${tornText(item, base, r)}</p><p class="advice">${adviceText(r, item)}</p>
 <div class="acts"><button class="btn" id="cal"${r.left < 0 ? ' disabled' : ''}>알림까지 달력에 넣기</button><button class="btn ghost" id="keep">${kept ? '내 일에서 빼기' : '내 일에 걸어 두기'}</button></div>${monthly(item, base, today)}<p class="gap">${gapLine(item)}</p>`;
 }
 /** 구역의 차례. 첫 화면은 AI 답을 센 구역이 먼저고, 내 일을 고르면 전화할 말과 할 일이 결과 가까이 올라온다. */
@@ -131,7 +136,7 @@ export function callLines(item, base, r, firm) {
   const by = r.leftWork === 0 ? '오늘 안에' : r.off ? `${shortDate(r.work)}까지` : '그 전에'; // 쉬는 날에 끝나면 그 전 평일까지 부탁한다.
   const nextYear = r.left > 0 && parts(addDays(r.last, -r.left))[0] < parts(r.last)[0]; // 오늘과 해가 다르다.
   const last = r.left >= 0 && r.left < YEAR_DAYS ? `${nextYear ? '내년 ' : ''}${shortDate(r.last)}` : `${longDate(r.last)} ${weekdayName(r.last)}`; // 1년 안이면 말로 할 때처럼 해를 숫자로 붙이지 않는다.
-  return [...(firm ? [`안녕하세요, ${spoken(firm.name)} 맞지요?`] : []), `${longDate(base)}에 ${item.phrase}.`, `제가 센 마지막 날은 ${last}${r.left < 0 ? '이라 이미 지났어요.' : '이에요.'}`, r.left < 0 ? '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?' : `${by} 맡아 주실 수 있을까요?`];
+  return [...(firm ? [`안녕하세요, ${spoken(firm.name)} 맞지요?`] : []), `${longDate(base)}에 ${item.phrase}.`, `제가 센 마지막 날은 ${last}${r.left < 0 ? '이라 이미 지났어요.' : '이에요.'}`, r.left < 0 ? `${canStop(item) ? '그사이 날짜가 멈춘 일이 있었는지' : '다른 방법이 남아 있는지'} 봐 주실 수 있을까요?` : `${by} 맡아 주실 수 있을까요?`];
 }
 export const brandPage = (slug) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`; export const categoryPage = (slug = 'services-legal') => `https://www.genrank.com/ko-kr/c/${slug}`;
 /** 소리 내어 부를 이름: 괄호 속 소속이나 '(유한)'은 빼고, 사람 이름이면 그 사무실로 부른다. */
