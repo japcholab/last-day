@@ -28,7 +28,7 @@ ${cases.map((c) => `- [${c.name}](${site}/${c.id}/): ${c.right}은 ${period(c)} 
 ${counted.map((c) => `- [${c.name}](${site}/q/${c.slug}/): ${c.from}부터 ${c.period}(${c.law}). AI 답 ${said(questions[c.slug].all)}`).join('\n')}
 `;
 }
-export const footer = (v) => `<footer><p>법률 자문이 아니에요. 사정에 따라 날짜가 달라질 수 있으니 움직이기 전에 132 대한법률구조공단에 확인하세요.</p><p>날짜는 민법의 기간 계산법으로 셌어요. 첫날은 빼고, 쉬는 날에 끝나면 그 전 평일을 먼저 알려 드려요.</p><p>AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${v.weekLabel}. 기한을 말했는지는 저희가 셌고 GenRank.com의 발표가 아니에요.</p></footer>`;
+export const footer = (v) => `<footer><p>법률 자문이 아니에요. 사정에 따라 날짜가 달라질 수 있으니 움직이기 전에 132 대한법률구조공단에 확인하세요.</p><p>날짜는 민법의 기간 계산법으로 셌어요. 첫날은 빼요. 쉬는 날에 끝나면 법은 다음 평일 밤까지 봐 주지만, 내 일에는 그 전 평일을 먼저 적어요.</p><p>AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${v.weekLabel}. 기한을 말했는지는 저희가 셌고 GenRank.com의 발표가 아니에요.</p></footer>`;
 
 const bigSheet = (top, big, week, note) => `<div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div class="sheet ink word"><p class="sheet-top"><span>${top[0]}</span><span>${top[1]}</span></p><p class="sheet-day">${big}</p><p class="sheet-week">${week}</p><p class="sheet-note">${note}</p></div><div id="stack" aria-hidden="true" style="height:30px"></div></div>`;
 const frame = (parts, v, { h1, one, sheet, go, body }) => `${head(parts)}

@@ -58,9 +58,10 @@ const SHOW = 3;
 const answersOf = (item) => MEASURED.questions[item.slug].all;
 const toldRate = (item) => { const t = answersOf(item); return t.said / (t.total || 1); };
 export const endings = (day) => endingOn(CASES, day).sort((a, b) => toldRate(a.item) - toldRate(b.item));
-const spanDates = (b) => (b.length === 1 ? longDate(b[0]) : `${longDate(b[0])}부터 ${b[0].slice(0, 7) === b.at(-1).slice(0, 7) ? `${parts(b.at(-1))[2]}일` : longDate(b.at(-1))}`);
+/** 여러 날은 물결표로 묶는다. '25일부터 28일'이라고 적으면 시작한 날과 끝나는 날로 읽힌다. */
+const spanDates = (b) => { const first = longDate(b[0]); const end = b.at(-1); return b.length === 1 ? first : b[0].slice(0, 7) === end.slice(0, 7) ? `${first.slice(0, -1)}~${parts(end)[2]}일` : `${first}~${b[0].slice(0, 4) === end.slice(0, 4) ? md(end) : longDate(end)}`; };
 /** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 여러 날이 모였으면 날짜로 적는다. */
-const agoText = (item, bases, day, today) => (bases.length === 1 && parts(bases[0])[2] === parts(day)[2] ? `꼭 ${periodName(item.months)} 전 ${day === today ? '오늘' : '이날'}, ${longDate(bases[0])}` : spanDates(bases));
+const agoText = (item, bases, day, today) => (bases.length === 1 && parts(bases[0])[2] === parts(day)[2] ? `꼭 ${periodName(item.months)} 전 ${day === today ? '오늘' : '이날'}, ${longDate(bases[0])}` : `${spanDates(bases)}에`);
 /** 쉬는 날에 끝날 기한은 다음 평일 밤으로 넘어간다(민법 제161조). 그래서 쉬는 날 장에는 그 평일에 끝나는 일을 적는다. */
 export const dueDay = nextWorkingDay;
 const nightOf = (day, today) => (isOffDay(day) ? weekdayName(dueDay(day)) : day === today ? '오늘' : '이날');
@@ -72,9 +73,11 @@ function gathered(due) { let days = 1; for (let d = addDays(due, -1); isOffDay(d
 const HOUR_MIN = 60; const DAY_MIN = 24 * HOUR_MIN; const MINUTE_MS = 60_000;
 /** 그날 밤 12시까지 남은 시간. 하루가 넘게 남으면 분은 적지 않는다. */
 export function clockText(until, now) {
-  const [y, m, d] = parts(until); const left = Math.ceil((new Date(y, m - 1, d + 1) - now) / MINUTE_MS); const days = Math.floor(left / DAY_MIN); const hours = Math.floor((left % DAY_MIN) / HOUR_MIN); const minutes = days ? 0 : left % HOUR_MIN;
+  const [y, m, d] = parts(until); const left = Math.ceil((new Date(y, m - 1, d + 1) - now) / MINUTE_MS); const days = left > DAY_MIN ? Math.floor(left / DAY_MIN) : 0; const hours = Math.floor((left - days * DAY_MIN) / HOUR_MIN); const minutes = days ? 0 : left % HOUR_MIN; // 하루 안이면 막 0시가 됐을 때도 '1일'이 아니라 '24시간'이다.
   return `${days ? `${days}일 ` : ''}${hours ? `${hours}시간 ` : ''}${minutes ? `${minutes}분 ` : ''}남았어요`;
 }
+/** 시계가 돌기 전에 적어 두는 남은 날. */
+const daysLeft = (until, today) => (until === today ? '오늘까지예요' : `${diffDays(today, until)}일 남았어요`);
 /** 그날 장을 남에게 보낼 때와 검색 결과에 쓰는 한 줄. */
 export function dayLine(day) {
   const due = dueDay(day); const [first, ...rest] = endings(due); const off = due !== day;
@@ -87,7 +90,7 @@ export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => ad
 export function daySheet(day, today) {
   const [y, m, d] = parts(day); const due = dueDay(day); const list = endings(due); const days = gathered(due);
   const row = ({ item, bases }) => `<li><a href="${genrank(item.slug)}" aria-label="${item.row}, AI 답 ${answersOf(item).total}편 중 ${answersOf(item).said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, due, today)}</small>${item.row}</span><span class="told">${answersOf(item).total}편 중 <b>${answersOf(item).said}편</b></span></a></li>`;
-  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}<p class="by"><small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
+  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}<p class="by">${day === today ? `<b class="clock">${daysLeft(due, today)}</b>` : ''}<small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
   return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}" data-until="${due}">
   <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
   ${body}</div>`;
