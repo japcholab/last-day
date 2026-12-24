@@ -126,7 +126,8 @@ export const PICK_FIRM = '추천받은 곳'; const YEAR_DAYS = 365;
 /** AI에게서 이름은 들었고 날짜는 못 들은 사람이 전화해서 할 말. 소리 내어 읽게 문장마다 줄을 나눈다. */
 export function callLines(item, base, r, firm) {
   const by = r.leftWork === 0 ? '오늘 안에' : r.off ? `${shortDate(r.work)}까지` : '그 전에'; // 쉬는 날에 끝나면 그 전 평일까지 부탁한다.
-  const last = r.left >= 0 && r.left < YEAR_DAYS ? shortDate(r.last) : `${longDate(r.last)} ${weekdayName(r.last)}`; // 1년 안이면 말로 할 때 해를 붙이지 않는다.
+  const nextYear = r.left > 0 && parts(addDays(r.last, -r.left))[0] < parts(r.last)[0]; // 오늘과 해가 다르다.
+  const last = r.left >= 0 && r.left < YEAR_DAYS ? `${nextYear ? '내년 ' : ''}${shortDate(r.last)}` : `${longDate(r.last)} ${weekdayName(r.last)}`; // 1년 안이면 말로 할 때처럼 해를 숫자로 붙이지 않는다.
   return [...(firm ? [`안녕하세요, ${spoken(firm.name)} 맞지요?`] : []), `${longDate(base)}에 ${item.phrase}.`, `제가 센 마지막 날은 ${last}${r.left < 0 ? '이라 이미 지났어요.' : '이에요.'}`, r.left < 0 ? '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?' : `${by} 맡아 주실 수 있을까요?`];
 }
 const brandPage = (slug) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`; const categoryPage = (slug = 'services-legal') => `https://www.genrank.com/ko-kr/c/${slug}`;
@@ -205,7 +206,7 @@ export function countedBlock(root) {
   const heard = `${line(MEASURED.heard.where, '어디인지는 이렇게 물어요.')}${accident.when ? line(MEASURED.heard.when, accident.when === 1 ? `교통사고와 의료사고 답 ${comma(accident.total)}편 가운데 언제인지 물은 말은 이 하나예요.` : '언제인지는 이렇게 물어요.') : ''}`;
   const notes = [`언제인지에는 ‘체불 기간’처럼 넓은 말도 넣어 셌어요.`, tax.said >= tax.total / 2 ? `세금 경정청구는 5년인데도 이번 주 ${tax.said}편이 말했어요. 길다고 늘 빠지는 건 아니에요.` : '', `세금까지 더하면 2년 이상인 기한은 ${comma(wide.total)}편 중 ${comma(wide.said)}편이 말했어요.`, law.top.said ? `변호사 질문에서 기한을 말한 ${law.said}편 중 ${law.top.said}편이 ${law.top.model}의 답이에요.` : '', '이름은 변호사와 로펌만 세고 협회나 기관은 뺐어요. 답에 없었다는 뜻이고, AI가 모른다는 뜻은 아니에요. 되물었는지와 기한을 말했는지는 저희가 센 것이고 GenRank.com의 발표가 아니에요.'].filter(Boolean).join(' ');
   return `<h2>어디인지는 묻고, 언제인지는 거의 묻지 않았어요</h2>
-<p class="found">AI는 변호사를 추천하면서 어느 지역인지는 <b>${comma(law.where)}번</b>, 언제 있었던 일인지는 <b>${law.when}번</b> 물었어요.</p>
+<p class="found">변호사를 추천한 답 ${comma(law.total)}편 중 <b>${comma(law.where)}편</b>이 어느 지역인지 물었고, <b>${law.when}편</b>만 언제 있었던 일인지 물었어요.</p>
 <ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}${heard}
 <p class="lead">같은 답들이 변호사·로펌 이름은 <b>${comma(law.named)}번</b> 댔어요. 교통사고와 의료사고 답 ${comma(accident.total)}편은 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답이 <b>${accident.said}편</b>이에요.</p>
 <p class="lead">90일이나 3개월처럼 급한 기한은 ${comma(near.total)}편 중 ${comma(near.said)}편이 말했어요. 주로 몇 년 남은 기한이 빠져요.</p>

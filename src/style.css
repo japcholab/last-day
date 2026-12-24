@@ -118,7 +118,7 @@ blockquote{margin-top:14px;font:600 17px/1.75 "Noto Serif KR",serif;letter-spaci
 .dial .pick{padding:6px 0 5px}
 .dial+div .script{margin-top:20px}
 .script{padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.script span{display:block}
+.script span{display:block;text-wrap:balance}
 .block .acts .go{margin-top:0;min-height:54px}
 .steps{list-style:none;padding:0;margin-top:10px;counter-reset:s}
 .steps label{display:flex;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid var(--edge);cursor:pointer}
