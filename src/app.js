@@ -6,7 +6,7 @@ import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
+import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, PARTS, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -44,7 +44,7 @@ function draw(tear) {
     pad.insertAdjacentHTML('afterbegin', next.html);
   } else if (old) old.outerHTML = next.html;
   document.body.classList.toggle('past', mine && r.left < 0);
-  drawResult(mine, r); $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#album-open').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
+  drawResult(mine, r); if (document.body.dataset.mode === 'day') arrange(PARTS[mode]); $('#flip').hidden = mine; $('#legend').hidden = mine; $('#except').hidden = mine; $('#send').hidden = mine; $('#album-open').hidden = mine; $('#to-today').hidden = mine ? false : day === today; drawClock();
   $('#stack').style.height = `${mine ? thickness(r.left) : 30}px`;
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
@@ -56,6 +56,11 @@ function draw(tear) {
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
   $('#tel').href = `tel:${item.tel[0]}`;
   $('#tel').innerHTML = `<b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기`;
+}
+/** 첫 화면에서 내 일을 고르면 전화할 말과 할 일을 결과 가까이 올리고, 오늘 장으로 돌아가면 되돌린다. */
+function arrange(order) {
+  const shown = [...document.querySelectorAll('[data-part]')]; if (shown.every((part, i) => part.dataset.part === order[i])) return;
+  const end = shown.at(-1).nextElementSibling; for (const name of order.slice(1)) end.before($(`[data-part="${name}"]`)); // 맨 앞의 사진첩은 두 차례에서 자리가 같다.
 }
 /** 결과는 일을 고른 뒤에만 넣는다. 다시 그려도 누르던 단추에 초점이 남는다. */
 function drawResult(mine, r) {

@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from './expect.js';
 import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js';
 const MEASURED_AIS = AIS.filter((a) => MEASURED.ais.some((x) => x.model === a.model)); // GenRank.com이 재는 AI가 줄어도 매일 갱신이 멈추지 않게, 이번 주에 잰 AI만 본다.
-import * as states from '../dist/js/states.js'; import { sourceText } from '../dist/js/view.js'; import { isOffDay } from '../dist/js/core.js';
+import * as states from '../dist/js/states.js'; import { PARTS, sourceText } from '../dist/js/view.js'; import { isOffDay } from '../dist/js/core.js';
 const paths = readdirSync('dist', { recursive: true }).map(String).filter((p) => p.endsWith('index.html')).map((p) => p.replaceAll('\\', '/').replace('index.html', ''));
 const html = new Map(paths.map((p) => [p, readFileSync(`dist/${p}index.html`, 'utf8')])); const pick = (re) => [...html.values()].map((h) => h.match(re)?.[1]);
 describe('따로 열리는 주소', () => {
@@ -17,6 +17,7 @@ describe('따로 열리는 주소', () => {
 describe('첫 HTML의 글', () => {
   it('내용 없는 칸과 예시 문구가 없다', () => { for (const [p, h] of html) { const body = h.slice(h.indexOf('<body')).replace(/<(span|div|i)[^>]*(aria-hidden="true"|style="width:[^"]*%")[^>]*><\/\1>|<span class="six".*?<\/span>/g, ''); expect([p, body.match(/<(p|a|ul|ol|li|div|span|section|h2|b|small|td|th)\b[^>]*>\s*<\/\1>/)?.[0]]).toEqual([p, undefined]); expect([p, /예시/.test(body)]).toEqual([p, false]); } });
   it('첫 화면에는 숨겨 둔 예시 결과가 없다', () => { const home = html.get(''); expect(/<(section|p|ul|div)[^>]* hidden/.test(home)).toBe(false); expect(home.includes('장</b> 남았어요')).toBe(false); });
+  it('첫 화면은 AI 답을 센 구역이 먼저, 일마다 있는 쪽은 전화할 말과 할 일이 먼저 온다', () => { const order = (p) => [...html.get(p).matchAll(/<section[^>]* data-part="([^"]+)"/g)].map(([, part]) => part); expect(order('')).toEqual(PARTS.day); CASES.forEach((c) => expect(order(`${c.id}/`)).toEqual(PARTS.mine.filter((part) => part !== 'until'))); expect([...PARTS.day].sort()).toEqual([...PARTS.mine].sort()); });
   it('질문과 답이 구조화 데이터로도 있고 화면의 기한과 같다', () => { for (const [p, h] of html) { const ld = h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1]; if (p.startsWith('ai/')) continue; const data = JSON.parse(ld); expect(data['@type']).toBe(p ? 'FAQPage' : 'WebApplication'); } COUNTED.forEach((c) => expect(html.get(`q/${c.slug}/`).match(/ld\+json">(.*?)<\/script>/)[1].includes(`${c.period} 안이에요(${c.law})`)).toBe(true)); });
   it('AI가 읽는 한 장(llms.txt)에 일과 질문이 모두 있다', () => { const text = readFileSync('dist/llms.txt', 'utf8'); CASES.forEach((c) => expect(text.includes(`/${c.id}/): ${c.right}은`)).toBe(true)); COUNTED.forEach((c) => expect(text.includes(`/q/${c.slug}/): `)).toBe(true)); });
 });

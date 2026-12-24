@@ -52,6 +52,16 @@ function page(item, { day = null } = {}) {
   const desc = home ? '못 받은 월급, 권리금, 해고, 상속. 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요. AI가 변호사를 추천하면서 빠뜨린 날짜예요.' : day ? v.dayDesc(day) : `${item.right}은 ${periodName(item.months)} 안이에요(${item.law}). 날짜를 고르면 며칠 남았는지 보여 드려요. AI 답 ${item.total}편 중 기한을 정확히 말한 답은 ${item.said}편이었어요.`;
   const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
   const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
+  const parts = {
+    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 계약서. 그날 찍은 사진에는 날짜가 남아 있어요. 못 받은 월급, 교통사고, 권리금처럼 3년인 기한이면 사진마다 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall()}</ul><p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 남은 장수와 마지막 날이에요.</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
+    told: `<section class="block" data-part="told">${v.countedBlock(root)}</section>`,
+    until: `<section class="block" id="until" data-part="until">${v.untilAsked()}${v.readingBlock()}</section>`,
+    answer: `<section class="block" data-part="answer"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>`,
+    call: `<section class="block" data-part="call"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, base, r)}</div></section>`,
+    steps: `<section class="block" data-part="steps"><h2>마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>`,
+    law: `<section class="block" data-part="law"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>`,
+    paste: `<section class="block no-print" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
+  };
   const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 청구할 수 있나요?`, `${item.right}은 ${periodName(item.months)} 안이에요(${item.law}). ${item.trap}`);
   return `${head({ title, desc, url, og, root, ld })}
 <body data-case="${item.id}" data-mode="${isHome ? 'day' : 'mine'}"${day ? ` data-day="${day}"` : ''}><header><a href="${root}">마지막 날</a><a href="#mine" id="mine-count" hidden>내 일 보기</a></header>
@@ -67,15 +77,7 @@ function page(item, { day = null } = {}) {
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
 <label class="btn ghost photo" for="photo">날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p></section></div></main>
 <div class="paper">
-<section class="block no-print" id="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 계약서. 그날 찍은 사진에는 날짜가 남아 있어요. 못 받은 월급, 교통사고, 권리금처럼 3년인 기한이면 사진마다 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall()}</ul><p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 남은 장수와 마지막 날이에요.</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>
-${isHome ? `<section class="block">${v.countedBlock(root)}</section>
-<section class="block" id="until">${v.untilAsked()}${v.readingBlock()}</section>` : ''}
-<section class="block"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>
-<section class="block"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, base, r)}</div></section>
-<section class="block"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>
-<section class="block"><h2>마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>
-<section class="block no-print"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>
-${isHome ? '' : `<section class="block">${v.countedBlock(root)}</section>`}
+${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => parts[name]).join('\n')}
 <section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul></section>
 <section class="block no-print"><h2>다른 날에 끝나는 기한</h2><ul class="days">${v.nextDays(today, root)}</ul></section>
 </div>

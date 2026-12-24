@@ -109,6 +109,8 @@ export function resultBlock(item, base, r, today, kept = false) {
   return `<p class="left">${leftText(r)}</p><p class="unit">${tornText(item, base, r)}</p><p class="advice">${adviceText(r)}</p>
 <div class="acts"><button class="btn" id="cal"${r.left < 0 ? ' disabled' : ''}>알림까지 달력에 넣기</button><button class="btn ghost" id="keep">${kept ? '내 일에서 빼기' : '내 일에 걸어 두기'}</button></div>${monthly(item, base, today)}<p class="gap">${gapLine(item)}</p>`;
 }
+/** 구역의 차례. 첫 화면은 AI 답을 센 구역이 먼저고, 내 일을 고르면 전화할 말과 할 일이 결과 가까이 올라온다. */
+export const PARTS = { day: ['album', 'told', 'until', 'answer', 'call', 'steps', 'law', 'paste'], mine: ['album', 'call', 'steps', 'answer', 'law', 'paste', 'told', 'until'] };
 export const PICK_FIRM = '추천받은 곳'; const YEAR_DAYS = 365;
 /** AI에게서 이름은 들었고 날짜는 못 들은 사람이 전화해서 할 말. 소리 내어 읽게 문장마다 줄을 나눈다. */
 export function callLines(item, base, r, firm) {
@@ -129,7 +131,7 @@ export function callText(item, base, r, firm) {
 export function callBlock(item, base, r, firm) {
   const names = item.names || [];
   const pick = names.length ? `<p class="say dial no-print"><span class="pick"><span id="firm-text">${escapeHtml(firm?.name || PICK_FIRM)}</span><select id="firm" aria-label="AI가 댄 변호사와 로펌 가운데 추천받은 곳"><option value="">${PICK_FIRM}</option>${names.map((n) => `<option value="${escapeHtml(n.slug)}"${n === firm ? ' selected' : ''}>${escapeHtml(n.name)}</option>`).join('')}</select></span>에 전화해서</p>` : '';
-  return `<p class="lead">이번 주 AI ${item.total}곳은 이 질문에 변호사와 로펌 <b>${item.firms}곳</b>의 이름을 댔어요. 언제까지인지 말한 답은 ${item.said ? `${item.said}편이에요` : '없었어요'}. ${names.length ? '추천받은 곳을 골라 이 말부터 하세요' : '누구에게 전화하든 이 말부터 하세요'}.</p>
+  return `<p class="lead">이번 주 이 일로 변호사를 추천해 달라고 하자, AI ${item.total}곳이 변호사와 로펌 <b>${item.firms}곳</b>의 이름을 댔어요. 언제까지인지 말한 답은 ${item.said ? `${item.said}편이에요` : '없었어요'}. ${names.length ? '추천받은 곳을 골라 이 말부터 하세요' : '누구에게 전화하든 이 말부터 하세요'}.</p>
 ${pick}<div id="call-text">${callText(item, base, r, firm)}</div>`;
 }
 /** 질문 쪽에 적는 이름: 순위가 아니라 가나다순이고, 누르면 GenRank.com의 그 이름 쪽이 열린다. */
