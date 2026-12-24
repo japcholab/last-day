@@ -3,7 +3,7 @@ import { CASES, COUNTED } from '../dist/js/cases.js';
 import { readFileSync } from 'node:fs';
 import { LONG_SLUGS, SHORT_SLUGS, SLUGS } from '../src/questions.js';
 import { savedWeeks, tally } from '../scripts/count.mjs';
-import { endingOn, findDeadlineTalk, findExactDeadline, solve } from '../dist/js/core.js';
+import { endingOn, findDeadlineTalk, findExactDeadline, periodOf, solve } from '../dist/js/core.js'; import { daySheet } from '../dist/js/view.js'; import { TAX_SLUG } from '../src/questions.js';
 const of = (id) => CASES.find((c) => c.id === id);
 describe('사건별 마지막 날', () => {
   it('일요일에 끝나는 월급은 앞선 금요일을 알려 준다', () => { const r = solve(of('wage'), '2024-01-10', '2026-12-22'); expect(r.last).toBe('2027-01-10'); expect(r.work).toBe('2027-01-08'); expect(r.left).toBe(19); });
@@ -12,8 +12,16 @@ describe('사건별 마지막 날', () => {
   it('이혼 재산분할은 2년이다', () => expect(solve(of('divorce'), '2025-06-20', '2026-12-22').last).toBe('2027-06-20'));
   it('지난 날짜는 음수로 센다', () => { expect(solve(of('wage'), '2023-05-12', '2026-12-22').left).toBe(-224); expect(solve(of('wage'), '2023-05-10', '2026-12-22').left).toBe(-225); }); // 5월 10일은 일요일이라 11일부터 센다.
 });
+describe('날로 세는 기한과 10년', () => {
+  it('산재 불승인은 통지받은 날을 빼고 90일째에 끝난다', () => { const r = solve(of('industrial'), '2026-11-20', '2026-12-25'); expect([r.last, r.total, r.left]).toEqual(['2027-02-18', 90, 55]); });
+  it('학교폭력 처분의 90일째가 토요일이면 앞선 금요일을 알려 준다', () => { const r = solve(of('school'), '2026-10-25', '2026-12-25'); expect([r.last, r.work, r.off]).toEqual(['2027-01-23', '2027-01-22', true]); });
+  it('전세 보증금은 10년이다', () => expect(solve(of('deposit'), '2017-08-31', '2026-12-25').last).toBe('2027-08-31'));
+  it('그날 밤 끝나는 90일도 첫날을 빼고 거슬러 세고, 쉬는 날 몫이 모인다', () => { const bases = (id, day) => endingOn(CASES, day).find((x) => x.item.id === id).bases; expect(bases('industrial', '2026-12-24')).toEqual(['2026-09-25']); expect(bases('school', '2026-12-28')).toEqual(['2026-09-26', '2026-09-27', '2026-09-28', '2026-09-29']); });
+  it('90일은 3년 전 오늘처럼 같은 날짜가 아니어도 꼭 90일 전이라고 적는다', () => expect(daySheet('2026-12-24', '2026-12-24').includes('꼭 90일 전, 2026년 9월 25일')).toBe(true));
+  it('질문 표에 적은 기한과 계산기가 세는 기한이 같고, 변호사 질문은 모두 내 날짜로 셀 수 있다', () => { for (const c of COUNTED.filter((x) => x.caseId)) expect([c.name, periodOf(of(c.caseId))]).toEqual([c.name, c.period]); expect(COUNTED.filter((c) => !c.caseId).map((c) => c.slug)).toEqual([TAX_SLUG]); });
+});
 describe('법 조문', () => {
-  it('조문 자리에는 기한이 적힌 법 문장이 나온다', () => CASES.forEach((c) => { expect([c.id, /(\d년|3개월|3월)/.test(c.text) && c.text.endsWith('다.')]).toEqual([c.id, true]); expect(c.text === c.ask || c.text === c.asked).toBe(false); }));
+  it('조문 자리에는 기한이 적힌 법 문장이 나온다', () => CASES.forEach((c) => { expect([c.id, /(\d년|3개월|3월|90일)/.test(c.text) && c.text.endsWith('다.')]).toEqual([c.id, true]); expect(c.text === c.ask || c.text === c.asked).toBe(false); }));
 });
 describe('AI 답에서 기한 찾기', () => {
   it('폐기한, 제기한은 기한이 아니다', () => { expect(findDeadlineTalk('고정성을 폐기한 이후 소송이 늘었다').length).toBe(0); expect(findDeadlineTalk('소를 제기한 사람').length).toBe(0); });

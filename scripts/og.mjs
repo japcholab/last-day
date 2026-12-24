@@ -1,17 +1,17 @@
 // 사건마다 공유 그림(1200x630)을 그린다. 실행: PLAYWRIGHT_FROM=<playwright가 설치된 폴더/> node scripts/og.mjs [그림 이름의 앞부분, 예: firm] (먼저 build와 serve)
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
-import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js'; import { periodName } from '../dist/js/core.js'; import { six, spanLabel, weekLabel } from '../dist/js/view.js'; import { fieldsOf, firmsOf, ogName, spread } from './firms.mjs';
+import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js'; import { periodOf } from '../dist/js/core.js'; import { only as onlyOf, six, spanLabel, weekLabel } from '../dist/js/view.js'; import { fieldsOf, firmsOf, ogName, spread } from './firms.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 mkdirSync('assets/og', { recursive: true }); const b = await chromium.launch();
 const AT_ONCE = 6; const jobs = []; // 그림을 모아 두었다가 창 여섯 개에서 나눠 그린다.
 const only = process.argv[2]; const paint = (file, html) => { if (!only || file.startsWith(only)) jobs.push({ file, html }); };
 const allWeeks = `${spanLabel} 측정`; // 여러 주를 더한 수에는 기간을 적는다. 일 쪽의 여섯 칸만 가장 최근 주 값이다.
-const said = (c) => (c.said === 0 ? '한 곳도 말하지 않았어요' : c.said === c.total ? `${c.total}곳 모두 말했어요` : `${c.said}곳만 말했어요`);
+const said = (c) => (c.said === 0 ? '한 곳도 말하지 않았어요' : c.said === c.total ? `${c.total}곳 모두 말했어요` : `${onlyOf(c.said, c.total, '곳')} 말했어요`);
 for (const c of [null, ...CASES]) {
-  const big = c ? periodName(c.months) : '언제'; const t = c ? c.name : '밤 12시에 끝나는<br>법정 기한';
+  const big = c ? periodOf(c) : '언제'; const t = c ? c.name : '밤 12시에 끝나는<br>법정 기한';
   paint(c ? c.id : 'index', `<div style="width:1200px;height:630px;background:#e9b52e;display:grid;grid-template-columns:1fr 410px;gap:60px;padding:64px 72px;align-items:center">
 <div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:${c && c.name.length > 7 ? 72 : 82}px;margin:22px 0 26px">${t}</h1><div class="og6" style="font-size:31px;line-height:1.5">${c ? `AI ${c.total}곳에 변호사를 추천받았더니<br><b>기한은 ${said(c)}</b>` : `변호사를 추천한 AI가<br><b>‘어디’는 ${MEASURED.law.where}번, ‘언제’는 ${MEASURED.law.when}번 물었어요</b>`}</div>${c ? `<div style="transform:scale(2);transform-origin:left;margin-top:34px">${six(c.said, c.total)}</div>` : ''}<p style="font-size:20px;margin-top:${c ? 44 : 22}px">GenRank.com, ${c ? weekLabel : allWeeks}</p></div>
-<div><div class="bind"></div><div class="sheet ${c && c.months < 12 ? 'red' : 'ink'}" style="padding:26px 24px"><p class="sheet-day" style="font-size:${big.length > 2 ? 118 : 170}px;font-family:'Abril Fatface','Noto Serif KR',serif;font-weight:900;white-space:nowrap;line-height:1.5">${big}</p><p class="sheet-week" style="font-size:30px;letter-spacing:0;text-indent:0">${c ? '안에 움직이세요' : '까지인지 아세요?'}</p></div><div id="stack" style="height:32px"></div></div></div>`);
+<div><div class="bind"></div><div class="sheet ${c && (c.days || c.months < 12) ? 'red' : 'ink'}" style="padding:26px 24px"><p class="sheet-day" style="font-size:${big.length > 2 ? 118 : 170}px;font-family:'Abril Fatface','Noto Serif KR',serif;font-weight:900;white-space:nowrap;line-height:1.5">${big}</p><p class="sheet-week" style="font-size:30px;letter-spacing:0;text-indent:0">${c ? '안에 움직이세요' : '까지인지 아세요?'}</p></div><div id="stack" style="height:32px"></div></div></div>`);
 }
 /** 질문, AI, 날짜 쪽의 그림: 왼쪽에 한 문장, 오른쪽에 큰 글자 한 장. */
 const card = (file, small, big, line, word, foot, color = 'ink') => {

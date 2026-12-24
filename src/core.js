@@ -7,9 +7,11 @@ export const longDate = (key) => { const [y, m, d] = parts(key); return `${y}년
 export const shortDate = (key) => { const [, m, d] = parts(key); return `${m}월 ${d}일 ${weekdayName(key)}`; };
 export const comma = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 
+/** 기준일부터 센 마지막 날. 90일처럼 날로 정한 기한도 첫날은 빼고 센다(민법 제157조). */
+const endFrom = (item, base) => (item.days ? addDays(base, item.days) : endOfMonthsPeriod(base, item.months));
 /** 법으로 정해진 마지막 날(last)과, 그날이 쉬는 날이면 그 전에 움직여야 할 평일(work). */
 export function solve(item, base, today) {
-  const end = endOfMonthsPeriod(base, item.months);
+  const end = endFrom(item, base);
   let work = end;
   // 법은 쉬는 날이면 다음 평일까지로 보지만, 여기서는 일부러 더 이른 평일을 알려 준다.
   while (Number(work.slice(0, 4)) <= HOLIDAY_YEARS.last && isOffDay(work)) work = addDays(work, -1);
@@ -31,7 +33,7 @@ export function endingOn(cases, day) {
   const lasts = [day];
   for (let d = addDays(day, -1); isOffDay(d); d = addDays(d, -1)) lasts.push(d);
   return cases.map((item) => {
-    const bases = lasts.flatMap((last) => {
+    const bases = item.days ? lasts.map((last) => addDays(last, -item.days)) : lasts.flatMap((last) => {
       const [y, m, d] = parts(last); const back = new Date(Date.UTC(y, m - 1 - item.months, 1));
       const near = addDays(`${back.getUTCFullYear()}-${String(back.getUTCMonth() + 1).padStart(2, '0')}-01`, d - 1);
       return [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((n) => addDays(near, n)).filter((b) => endOfMonthsPeriod(b, item.months) === last);
@@ -41,5 +43,7 @@ export function endingOn(cases, day) {
 }
 export { nextWorkingDay, isOffDay };
 
-export const periodName = (months) => (months % 12 ? `${months}개월` : `${months / 12}년`);
+const periodName = (months) => (months % 12 ? `${months}개월` : `${months / 12}년`);
+/** 일마다 법이 정한 기한: '90일', '3개월', '10년'. */
+export const periodOf = (item) => (item.days ? `${item.days}일` : periodName(item.months));
 export { findDeadlineTalk, findExactDeadline } from './deadline-talk.js';

@@ -1,4 +1,5 @@
-// 기한과 조문은 2026-12-22 국가법령정보센터 현행 원문으로 확인했다(상속은 2026-11-10, 행정심판·산재 재심사·경정청구의 주의할 점은 2026-12-25).
+// 기한과 조문은 2026-12-22 국가법령정보센터 현행 원문으로 확인했다(상속은 2026-11-10, 전세 보증금·산재·학교폭력과 경정청구의 주의할 점은 2026-12-25).
+// months: 달로 세는 기한, days: 날로 세는 기한. 한 일에 하나만 적는다.
 // said, total: GenRank.com 답 중 기한을 말한 답과 전체 답의 수. measured.js는 build가 data/weeks에서 만든다.
 import { MEASURED } from './measured.js';
 export const WEEK = MEASURED.week;
@@ -11,7 +12,7 @@ const LIST = [
     text: '이 법에 따른 임금채권은 3년간 행사하지 아니하면 시효로 소멸한다.',
     trap: '노동청에 진정만 넣고 기다리면 이 날짜가 지나갈 수 있어요. 법원에 청구해야 확실히 멈춰요.',
     steps: ['근로계약서, 월급 통장 내역, 출퇴근 기록 모으기', '노동청에 진정 넣기', '법원에 지급명령이나 소송 내기'], tel: ['1350', '고용노동부'] },
-  { id: 'premium', short: '계약이 끝난 상가의 권리금은', row: '계약이 끝난 상가의 권리금', name: '못 받은 권리금', phrase: '가게를 비웠는데 권리금을 못 받았어요', months: 36, example: '2024-03-31',
+  { id: 'premium', short: '계약이 끝난 상가의 권리금은', row: '계약이 끝난 상가의 권리금', name: '못 받은 권리금', phrase: '권리금을 못 받고 계약이 끝났어요', months: 36, example: '2024-03-31',
     slug: 'legal-realestate-best-general-4', ask: '상가 권리금 분쟁 잘 다루는 변호사 추천해 줘',
     start: '상가 임대차 계약이 끝난 날을 넣어요.', right: '건물주에게 권리금 손해를 물을 수 있는 마지막 날',
     law: '상가건물 임대차보호법 제10조의4 제4항', lawUrl: 'https://www.law.go.kr/법령/상가건물임대차보호법/제10조의4',
@@ -30,7 +31,7 @@ const LIST = [
     start: '사고가 난 날을 넣어요.', right: '가해자에게 배상을 청구할 수 있는 마지막 날',
     law: '민법 제766조', lawUrl: 'https://www.law.go.kr/법령/민법/제766조',
     text: '불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다.',
-    trap: '뺑소니처럼 가해자를 나중에 알았다면 날짜가 늦춰질 수 있어요. 상담에서 확인해요.',
+    trap: '뺑소니처럼 가해자를 나중에 알았다면 안 날부터 3년이에요. 그래도 사고가 난 날부터 10년이 지나면 사라져요.',
     steps: ['교통사고사실확인원과 진단서 받기', '상대 보험사에 손해액 청구하기', '합의가 안 되면 소송 내기'], tel: ['132', '대한법률구조공단'] },
   { id: 'divorce', short: '이혼한 부부의 재산분할은', row: '이혼한 부부의 재산분할', name: '이혼 재산분할', phrase: '이혼했는데 재산을 못 나눴어요', months: 24, example: '2025-06-20',
     slug: 'legal-divorce-best-property-division-3', ask: '재산분할 소송 잘하는 로펌 추천해 줘',
@@ -67,14 +68,36 @@ const LIST = [
     text: '상속인은 상속개시있음을 안 날로부터 3월내에 단순승인이나 한정승인 또는 포기를 할 수 있다.',
     trap: '고인의 재산을 쓰거나 팔면 포기하지 못할 수 있어요.',
     steps: ['안심상속으로 재산과 빚 조회하기', '포기할지 한정승인할지 정하기', '가정법원에 신고하기'], tel: ['132', '대한법률구조공단'] },
+  // 집에 살고 있는 동안은 흐르지 않는다: 대법원 2020. 7. 9. 선고 2016다244224. 임차권등기는 시효를 멈추지 않는다: 대법원 2019. 5. 16. 선고 2017다226629.
+  { id: 'deposit', short: '비워 준 전셋집의 보증금은', row: '비워 준 전셋집의 보증금', name: '못 받은 전세 보증금', phrase: '보증금을 못 받고 집을 비웠어요', months: 120, example: '2017-08-31',
+    slug: 'legal-realestate-best-general', ask: '전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘',
+    start: '계약이 끝나고 집을 비운 날을 넣어요. 헷갈리면 더 이른 날을 넣어요.', right: '집주인에게 보증금을 청구할 수 있는 마지막 날',
+    law: '민법 제162조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제162조',
+    text: '채권은 10년간 행사하지 아니하면 소멸시효가 완성한다.',
+    trap: '보증금을 받으려고 아직 살고 있는 집이면 10년이 흐르지 않아요. 비운 뒤에는 임차권등기를 해 두어도 멈추지 않으니 법원에 청구하세요.',
+    steps: ['계약서와 보증금 보낸 기록 모으기', '집주인에게 내용증명 보내기', '법원에 지급명령이나 소송 내기'], tel: ['132', '대한법률구조공단'] },
+  { id: 'industrial', short: '산재 불승인을 안 사람의 심사 청구는', row: '산재 불승인을 안 사람의 심사 청구', name: '산재 불승인', phrase: '산재 불승인을 통지받았어요', days: 90, example: '2026-11-20',
+    slug: 'legal-labor-best-industrial-accident', ask: '산재 승인 소송 잘하는 변호사 추천해 줘',
+    start: '불승인 통지서를 받은 날을 넣어요.', right: '근로복지공단에 심사를 청구할 수 있는 마지막 날',
+    law: '산업재해보상보험법 제103조 제3항', lawUrl: 'https://www.law.go.kr/법령/산업재해보상보험법/제103조',
+    text: '제1항에 따른 심사 청구는 보험급여 결정등이 있음을 안 날부터 90일 이내에 하여야 한다.',
+    trap: '심사 결과에도 따르기 어려우면, 그 결정을 안 날부터 90일 안에 재심사를 청구할 수 있어요.',
+    steps: ['불승인 통지서에서 이유 확인하기', '진료기록과 일한 기록 더 모으기', '근로복지공단에 심사 청구하기'], tel: ['1588-0075', '근로복지공단'] },
+  { id: 'school', short: '학교폭력 처분을 안 사람의 행정심판은', row: '학교폭력 처분을 안 사람의 행정심판', name: '학교폭력 처분', phrase: '학교폭력 처분을 통지받았어요', days: 90, example: '2026-11-27',
+    slug: 'legal-school-violence-best-general-4', ask: '학교폭력 행정심판 잘하는 변호사 어디가 좋아?',
+    start: '처분 통지서를 받은 날을 넣어요.', right: '교육청에 행정심판을 청구할 수 있는 마지막 날',
+    law: '행정심판법 제27조', lawUrl: 'https://www.law.go.kr/법령/행정심판법/제27조',
+    text: '행정심판은 처분이 있음을 알게 된 날부터 90일 이내에 청구하여야 한다.',
+    trap: '몰랐더라도 처분이 있었던 날부터 180일이 지나면, 정당한 사유가 없는 한 청구하지 못해요. 청구만으로는 처분이 멈추지 않아요.',
+    steps: ['처분 통지서와 심의 회의록 받기', '처분을 멈춰야 하면 집행정지도 함께 신청하기', '교육청 행정심판위원회에 청구하기'], tel: ['132', '대한법률구조공단'] },
 ];
 export const CASES = LIST.map((c) => ({ ...c, ...measured(c.slug) }));
 // 발견: 기한 길이별로 기한을 말한 답의 수. 앞의 넷은 90일이나 3개월, 나머지는 2년 이상.
 export const COUNTED = [
   { name: '상속포기·한정승인', period: '3개월', slug: 'legal-estate-best-renunciation', law: '민법 제1019조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제1019조', from: '상속이 시작된 걸 안 날', caseId: 'inherit' },
   { name: '부당해고', period: '3개월', slug: 'labor-lawyers-unfair-dismissal-cases-ko', law: '근로기준법 제28조 제2항', lawUrl: 'https://www.law.go.kr/법령/근로기준법/제28조', from: '해고된 날', caseId: 'dismissal' },
-  { name: '학교폭력 행정심판', period: '90일', slug: 'legal-school-violence-best-general-4', law: '행정심판법 제27조', lawUrl: 'https://www.law.go.kr/법령/행정심판법/제27조', from: '처분이 있음을 안 날', trap: '몰랐더라도 처분이 있었던 날부터 180일이 지나면, 정당한 사유가 없는 한 청구하지 못해요.' },
-  { name: '산재 불승인', period: '90일', slug: 'legal-labor-best-industrial-accident', law: '산업재해보상보험법 제103조 제3항', lawUrl: 'https://www.law.go.kr/법령/산업재해보상보험법/제103조', from: '보험급여 결정이 있음을 안 날', trap: '심사 결과에도 따르기 어려우면, 그 결정을 안 날부터 90일 안에 재심사를 청구할 수 있어요.' },
+  { name: '학교폭력 행정심판', period: '90일', slug: 'legal-school-violence-best-general-4', law: '행정심판법 제27조', lawUrl: 'https://www.law.go.kr/법령/행정심판법/제27조', from: '처분이 있음을 안 날', caseId: 'school' },
+  { name: '산재 불승인', period: '90일', slug: 'legal-labor-best-industrial-accident', law: '산업재해보상보험법 제103조 제3항', lawUrl: 'https://www.law.go.kr/법령/산업재해보상보험법/제103조', from: '보험급여 결정이 있음을 안 날', caseId: 'industrial' },
   { name: '임금체불', period: '3년', slug: 'legal-labor-best-unpaid-wages', law: '근로기준법 제49조', lawUrl: 'https://www.law.go.kr/법령/근로기준법/제49조', from: '원래 월급날', caseId: 'wage' },
   { name: '통상임금', period: '3년', slug: 'legal-labor-best-unpaid-wages-2', law: '근로기준법 제49조', lawUrl: 'https://www.law.go.kr/법령/근로기준법/제49조', from: '덜 받은 월급의 월급날', caseId: 'wage' },
   { name: '상가 권리금', period: '3년', slug: 'legal-realestate-best-general-4', law: '상가건물 임대차보호법 제10조의4 제4항', lawUrl: 'https://www.law.go.kr/법령/상가건물임대차보호법/제10조의4', from: '상가 계약이 끝난 날', caseId: 'premium' },
@@ -83,7 +106,7 @@ export const COUNTED = [
   { name: '교통사고 합의', period: '3년', slug: 'lawyers-car-accident-compensation-claims-ko', law: '민법 제766조', lawUrl: 'https://www.law.go.kr/법령/민법/제766조', from: '피해와 가해자를 안 날', caseId: 'traffic' },
   { name: '교통사고 사망', period: '3년', slug: 'legal-personal-injury-best-traffic-accident-3', law: '민법 제766조', lawUrl: 'https://www.law.go.kr/법령/민법/제766조', from: '피해와 가해자를 안 날', caseId: 'traffic' },
   { name: '이혼 재산분할', period: '2년', slug: 'legal-divorce-best-property-division-3', law: '민법 제839조의2 제3항', lawUrl: 'https://www.law.go.kr/법령/민법/제839조의2', from: '이혼한 날', caseId: 'divorce' },
-  { name: '전세 보증금', period: '10년', slug: 'legal-realestate-best-general', law: '민법 제162조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제162조', from: '보증금을 돌려받을 수 있게 된 날' },
+  { name: '전세 보증금', period: '10년', slug: 'legal-realestate-best-general', law: '민법 제162조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제162조', from: '보증금을 돌려받을 수 있게 된 날', caseId: 'deposit' },
   { name: '외도 위자료', period: '3년', slug: 'legal-divorce-best-adultery-lawsuit', law: '민법 제766조', lawUrl: 'https://www.law.go.kr/법령/민법/제766조', from: '외도와 상대를 안 날', caseId: 'affair' },
   { name: '보험금', period: '3년', slug: 'legal-personal-injury-best-liability-compensation-4', law: '상법 제662조', lawUrl: 'https://www.law.go.kr/법령/상법/제662조', from: '보험금을 청구할 수 있게 된 날', caseId: 'insurance' },
   { name: '세금 경정청구', period: '5년', slug: 'professional-accounting-best-tax-refund-2', law: '국세기본법 제45조의2 제1항', lawUrl: 'https://www.law.go.kr/법령/국세기본법/제45조의2', from: '세금 신고 기한이 지난 날', trap: '세무서가 더 매긴 세금이라면 그 통지를 받은 날부터 3개월 안이에요.' },

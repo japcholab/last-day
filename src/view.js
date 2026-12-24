@@ -1,7 +1,7 @@
 import { CASES, COUNTED, SHORT_COUNT, WEEK } from './cases.js';
 import { AIS } from './ais.js';
 import { MEASURED } from './measured.js';
-import { comma, endingOn, longDate, nextWorkingDay, periodName, shortDate, solve, weekdayName } from './core.js';
+import { comma, endingOn, longDate, nextWorkingDay, periodOf, shortDate, solve, weekdayName } from './core.js';
 import { addDays, diffDays, parts, weekday } from './dates.js';
 import { isOffDay } from './holidays.js';
 import { apiError, checkFailed, emptyAnswer, movedOver, noDeadline, oldWeek, slowAnswer, vagueAnswer } from './states.js';
@@ -60,23 +60,24 @@ const toldRate = (item) => { const t = answersOf(item); return t.said / (t.total
 export const endings = (day) => endingOn(CASES, day).sort((a, b) => toldRate(a.item) - toldRate(b.item));
 /** 여러 날은 물결표로 묶는다. '25일부터 28일'이라고 적으면 시작한 날과 끝나는 날로 읽힌다. */
 const spanDates = (b) => { const first = longDate(b[0]); const end = b.at(-1); return b.length === 1 ? first : b[0].slice(0, 7) === end.slice(0, 7) ? `${first.slice(0, -1)}~${parts(end)[2]}일` : `${first}~${b[0].slice(0, 4) === end.slice(0, 4) ? md(end) : longDate(end)}`; };
-/** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 여러 날이 모였으면 날짜로 적는다. */
-const agoText = (item, bases, day, today) => (bases.length === 1 && parts(bases[0])[2] === parts(day)[2] ? `꼭 ${periodName(item.months)} 전 ${day === today ? '오늘' : '이날'}, ${longDate(bases[0])}` : `${spanDates(bases)}에`);
+/** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 날로 세는 기한은 '90일 전'으로, 여러 날이 모였으면 날짜로 적는다. */
+const agoText = (item, bases, day, today) => { const same = parts(bases[0])[2] === parts(day)[2]; return bases.length === 1 && (item.days || same) ? `꼭 ${periodOf(item)} 전${item.days ? '' : ` ${day === today ? '오늘' : '이날'}`}, ${longDate(bases[0])}` : `${spanDates(bases)}에`; };
 /** 쉬는 날에 끝날 기한은 다음 평일 밤으로 넘어간다(민법 제161조). 그래서 쉬는 날 장에는 그 평일에 끝나는 일을 적는다. */
 export const dueDay = nextWorkingDay;
 const nightOf = (day, today) => (isOffDay(day) ? weekdayName(dueDay(day)) : day === today ? '오늘' : '이날');
 /** 첫 화면의 제목. 쉬는 날에 열면 오늘 밤이 아니라 다음 평일 밤이다. */
 export const homeTitle = (today) => `${nightOf(today, today)} 밤 12시에<br>끝나는 기한이 있어요`;
-const LONGEST_YEARS = 3; const DECEMBER = 12;
+const USUAL_YEARS = 3; const DECEMBER = 12; const YEAR_MONTHS = 12; // 가장 많은 기한이 3년이다.
 /** 그해 12월 31일에 끝날 기한이 실제로 끝나는 날. 그날이 쉬는 날이면 다음 해 첫 평일이 된다. */
 const yearsEnd = (year) => dueDay(`${year}-12-31`);
-/** 12월에만 적는 한 줄: 3년 전 해에 생긴 일은 그해 마지막 장과 함께 모두 끝난다. */
-export function yearEndText(today) {
-  const [y, m] = parts(today); if (m !== DECEMBER) return '';
-  return `<b>${y - LONGEST_YEARS}년</b>에 생긴 일이면 ${LONGEST_YEARS}년인 기한은 이미 지났거나, 늦어도 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 끝나요.`; // 봄에 생긴 일도 연말까지 남은 것처럼 읽히지 않게 '늦어도'라고 적는다.
+const isUsual = (item) => item.months === USUAL_YEARS * YEAR_MONTHS;
+/** 12월에만 적는 한 줄: 3년 전 해에 생긴 일은 그해 마지막 장과 함께 모두 끝난다. 기한이 3년이 아닌 일을 골랐으면 적지 않는다. */
+export function yearEndText(today, item) {
+  const [y, m] = parts(today); if (m !== DECEMBER || (item && !isUsual(item))) return '';
+  return `<b>${y - USUAL_YEARS}년</b>에 생긴 일이면 ${USUAL_YEARS}년인 기한은 이미 지났거나, 늦어도 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 끝나요.`; // 봄에 생긴 일도 연말까지 남은 것처럼 읽히지 않게 '늦어도'라고 적는다.
 }
 /** 이 장과 함께 모두 끝나는 해. 없으면 undefined. */
-const closing = (due) => { const [y] = parts(due); const year = [y, y - 1].find((x) => yearsEnd(x) === due); return year && year - LONGEST_YEARS; };
+const closing = (due) => { const [y] = parts(due); const year = [y, y - 1].find((x) => yearsEnd(x) === due); return year && year - USUAL_YEARS; };
 const DAY_WORDS = ['', '하루', '이틀', '사흘', '나흘', '닷새', '엿새', '이레', '여드레', '아흐레', '열흘'];
 /** 그 평일 밤에 며칠 치가 함께 끝나는지: 앞에 이어진 쉬는 날을 거슬러 센다. */
 function gathered(due) { let days = 1; for (let d = addDays(due, -1); isOffDay(d); d = addDays(d, -1)) days += 1; return days; }
@@ -91,8 +92,8 @@ const daysLeft = (until, today) => (until === today ? '오늘까지예요' : `${
 /** 그날 장을 남에게 보낼 때와 검색 결과에 쓰는 한 줄. */
 export function dayLine(day) {
   const due = dueDay(day); const [first, ...rest] = endings(due); const off = due !== day; const year = closing(day);
-  if (year) return `${year}년에 생긴 ${LONGEST_YEARS}년짜리 기한은 늦어도 ${md(day)} 밤 12시에 끝나요. ${[first, ...rest].filter((x) => x.item.months === LONGEST_YEARS * 12).slice(0, SHOW).map((x) => x.item.name).join(', ')}도 이날이 마지막이에요.`;
-  return `${off ? `${md(day)}은 쉬는 날이에요. ` : ''}${spanDates(first.bases)}에 ${first.item.short}, ${off ? `${shortDate(due)} 밤 12시에 한꺼번에` : `${md(day)} 밤 12시에`} 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
+  if (year) return `${year}년에 생긴 ${USUAL_YEARS}년짜리 기한은 늦어도 ${md(day)} 밤 12시에 끝나요. ${[first, ...rest].filter((x) => isUsual(x.item)).slice(0, SHOW).map((x) => x.item.name).join(', ')}도 이날이 마지막이에요.`;
+  return `${off ? `${md(day)}은 쉬는 날이에요. ` : ''}${spanDates(first.bases)}에 ${first.item.short}, ${off ? `${shortDate(due)} 밤 12시에 한꺼번에` : gathered(due) > 1 ? `쉬는 날 몫까지 ${md(day)} 밤 12시에 한꺼번에` : `${md(day)} 밤 12시에`} 끝나요.${rest.length ? ` 그날 끝나는 기한이 ${rest.length}가지 더 있어요.` : ''}`;
 }
 export const dayDesc = (day) => `${dayLine(day)} 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.`;
 const NEXT_DAYS = 7;
@@ -101,7 +102,7 @@ export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => ad
 export function daySheet(day, today) {
   const [y, m, d] = parts(day); const due = dueDay(day); const list = endings(due); const days = gathered(due);
   const row = ({ item, bases }) => `<li><a href="${genrank(item.slug)}" aria-label="${item.row}, AI 답 ${answersOf(item).total}편 중 ${answersOf(item).said}편이 기한을 말함. GenRank.com에서 보기"><span><small>${agoText(item, bases, due, today)}</small>${item.row}</span><span class="told">${answersOf(item).total}편 중 <b>${answersOf(item).said}편</b></span></a></li>`;
-  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}${closing(due) ? `<p class="rest">${closing(due)}년에 생긴 ${LONGEST_YEARS}년 기한은 이 장이 마지막이에요.</p>` : ''}<p class="by">${day === today ? `<b class="clock">${daysLeft(due, today)}</b>` : ''}<small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
+  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}${closing(due) ? `<p class="rest">${closing(due)}년에 생긴 ${USUAL_YEARS}년 기한은 이 장이 마지막이에요.</p>` : ''}<p class="by">${day === today ? `<b class="clock">${daysLeft(due, today)}</b>` : ''}<small>기한을 말한 AI 답</small></p><ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul>${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}`;
   return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}" data-until="${due}">
   <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
   ${body}</div>`;
@@ -264,4 +265,4 @@ export function readingBlock(ais = MEASURED.ais, here = MEASURED.here, week = ME
 }
 /** 되물은 것 한 줄: 질문 쪽과 AI 쪽에서 쓴다. */
 export const askedLine = (t) => `어느 지역인지 물은 답은 ${comma(t.where)}편, 언제 있었던 일인지 물은 답은 ${t.when ? `${t.when}편` : '한 편도 없었어요'}${t.when ? '이에요' : ''}.`;
-export const others = (id, root) => CASES.filter((c) => c.id !== id).map((c) => `<li><a href="${root}${c.id}/">${c.name}</a><span>${periodName(c.months)}</span></li>`).join('');
+export const others = (id, root) => CASES.filter((c) => c.id !== id).map((c) => `<li><a href="${root}${c.id}/">${c.name}</a><span>${periodOf(c)}</span></li>`).join('');

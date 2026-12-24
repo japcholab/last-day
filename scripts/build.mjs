@@ -38,7 +38,7 @@ if (existsSync(join(DATA, 'status.json'))) { mkdirSync(`${OUT}/data`, { recursiv
 cpSync('src/style.css', `${OUT}/style.css`);
 try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.warn('공유 그림이 없어요. scripts/og.mjs를 먼저 실행하세요.'); }
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
-const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodName, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
+const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodOf, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
 const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript } = await load('states');
 const v = await load('view'); const today = todayKey(); const firms = firmsOf(COUNTED); const fields = fieldsOf(COUNTED);
 /** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
@@ -51,7 +51,7 @@ function page(item, { day = null } = {}) {
   const root = home ? './' : day ? '../../' : '../'; const base = exampleOf(item, today); const r = solve(item, base, today);
   const due = day && v.dueDay(day); // 쉬는 날 쪽은 기한이 넘어간 다음 평일을 제목에 적는다.
   const title = home ? '마지막 날: 밤 12시에 끝나는 법정 기한, 하루 한 장' : day ? (due === day ? `${longDate(day)} 밤 12시에 끝나는 법정 기한 | 마지막 날` : `${longDate(day)}은 쉬는 날, 기한은 ${v.monthDay(due)} 밤 12시에 끝나요 | 마지막 날`) : `${item.name}, 마지막 날은 언제일까요? | 마지막 날`;
-  const desc = home ? '못 받은 월급, 권리금, 해고, 상속. 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요. AI가 변호사를 추천하면서 빠뜨린 날짜예요.' : day ? v.dayDesc(day) : `${item.right}은 ${periodName(item.months)} 안이에요(${item.law}). 날짜를 고르면 며칠 남았는지 보여 드려요. AI 답 ${item.total}편 중 기한을 정확히 말한 답은 ${item.said}편이었어요.`;
+  const desc = home ? '못 받은 월급, 권리금, 해고, 상속. 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요. AI가 변호사를 추천하면서 빠뜨린 날짜예요.' : day ? v.dayDesc(day) : `${item.right}은 ${periodOf(item)} 안이에요(${item.law}). 날짜를 고르면 며칠 남았는지 보여 드려요. AI 답 ${item.total}편 중 기한을 정확히 말한 답은 ${item.said}편이었어요.`;
   const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
   const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
   const parts = {
@@ -64,7 +64,7 @@ function page(item, { day = null } = {}) {
     law: `<section class="block" data-part="law"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>`,
     paste: `<section class="block no-print" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
   };
-  const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 청구할 수 있나요?`, `${item.right}은 ${periodName(item.months)} 안이에요(${item.law}). ${item.trap}`);
+  const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 청구할 수 있나요?`, `${item.right}은 ${periodOf(item)} 안이에요(${item.law}). ${item.trap}`);
   return `${head({ title, desc, url, og, root, ld })}
 <body data-case="${item.id}" data-mode="${isHome ? 'day' : 'mine'}"${day ? ` data-day="${day}"` : ''}><header><a href="${root}">마지막 날</a><a href="#mine" id="mine-count" hidden>내 일 보기</a></header>
 <main class="top"><div><h1>${h1}</h1>
@@ -105,7 +105,7 @@ const listed = [...pages.keys()].filter((p) => !(p.startsWith('d/') && isOffDay(
 const counted = todayKey(new Date(savedWeeks()[0].countedAt)); const later = (...days) => days.sort().at(-1);
 const changed = (p) => (p.startsWith('d/') ? later(FIRST_DAY, addDays(p.slice(2, 12), -DAYS_AHEAD), counted) : p.startsWith('ai/') ? counted : /^(q|firm|c)\//.test(p) ? later(counted, REVISED) : today);
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${SITE}/${encodeURI(p)}</loc><lastmod>${changed(p)}</lastmod></url>`).join('')}</urlset>`);
-writeFileSync(`${OUT}/llms.txt`, llmsText({ site: SITE, cases: CASES, counted: COUNTED, questions: measured.questions, fields, period: (c) => periodName(c.months), span: v.spanLabel }));
+writeFileSync(`${OUT}/llms.txt`, llmsText({ site: SITE, cases: CASES, counted: COUNTED, questions: measured.questions, fields, period: periodOf, span: v.spanLabel }));
 writeFileSync(`${OUT}/${OWNER}.txt`, OWNER);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`쪽 ${pages.size}개(일 ${CASES.length}, 질문 ${COUNTED.length}, 분야 ${fields.length}, 로펌 ${firms.length}, AI ${ais.length}, 날짜 ${[...pages.keys()].filter((p) => p.startsWith('d/')).length}), 답은 API로 받은 ${measured.week} 주`);
