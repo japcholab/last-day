@@ -8,7 +8,7 @@ import { aiPage, answerLd, appLd, fieldPage, firmPage, head, footer, llmsText, m
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
-for (const n of ['ais', 'album', 'app', 'ask-back', 'cases', 'core', 'deadline-talk', 'fit', 'questions', 'photo', 'source-status', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
+for (const n of ['ais', 'album', 'app', 'ask-back', 'cases', 'core', 'deadline-talk', 'fit', 'pasted', 'questions', 'photo', 'source-status', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
 const WEEKS_SHOWN = 12;
 const DAYS_AHEAD = 60; const FIRST_DAY = '2026-12-22'; // 날짜마다 여는 쪽: 처음 공개한 날부터 오늘 뒤 60일까지. 보낸 주소가 나중에도 열리게 지난 날도 남긴다.
 /** 화면의 수는 모두 여기에서 만든다: GenRank.com API로 받은 답을 센 data/weeks를 읽어 더한다. */
@@ -45,7 +45,7 @@ const v = await load('view'); const today = todayKey(); const firms = firmsOf(CO
 const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(today, ago).split('-'); return `${Number(y) - 3}-${m}-${m === '02' && d === '29' ? '28' : d}`; }; return albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: back(s.ago) })), today)); };
 /** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
 const PHOTO_INPUT = '<input type="file" id="photo" accept="image/*" multiple>';
-const firmList = () => (firms.length ? `<section class="block no-print"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 둘 이상의 일에서 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
+const firmList = () => (firms.length ? `<section class="block no-print" id="firms"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 둘 이상의 일에서 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. */
 function page(item, { day = null } = {}) {
   const isHome = !item; const home = isHome && !day; item ??= CASES[0]; const at = day || today;
@@ -63,7 +63,7 @@ function page(item, { day = null } = {}) {
     call: `<section class="block" data-part="call"><h2>전화하면 날짜부터 말하세요</h2><div id="call">${v.callBlock(item, base, r, undefined, v.missingText(!isHome, false))}</div></section>`,
     steps: `<section class="block" data-part="steps"><h2>마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>`,
     law: `<section class="block" data-part="law"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>`,
-    paste: `<section class="block no-print" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">답을 붙여 넣으면 마지막 날이 빠졌는지 찾아요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
+    paste: `<section class="block no-print" id="paste-here" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">변호사를 추천받은 답을 통째로 붙여 넣으세요. 무슨 일인지, 마지막 날이 빠졌는지, 어디에 전화할지 찾아 드려요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
   };
   const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 청구할 수 있나요?`, `${v.periodLine(item)} ${item.trap}`);
   return `${head({ title, desc, url, og, root, ld })}
@@ -73,6 +73,7 @@ function page(item, { day = null } = {}) {
 </div>
 <div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today) : v.periodSheet(item)}</div><div id="stack" aria-hidden="true" style="height:30px"></div></div>
 ${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩에서 끝나는 날 찾기</label>
+<p class="ask-links" id="shortcuts"><a href="#paste-here">AI 답 붙여 넣기</a>${home && firms.length ? '<a href="#firms">추천받은 이름으로 찾기</a>' : ''}</p>
 <p class="except" id="except">${v.mayStopText}</p>
 <div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. 며칠, 몇 년인지까지 말한 답만 셌고, 누르면 GenRank.com에서 답을 읽을 수 있어요. ${v.basis} ${v.spanLabel} 측정</p>` : ''}</div>

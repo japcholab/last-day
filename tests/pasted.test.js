@@ -1,0 +1,28 @@
+// 붙여 넣은 AI 답 읽기: 무슨 일인지, 기한을 말했는지, 누구를 추천했는지. 글은 직접 지었다.
+import { describe, expect, it } from './expect.js';
+import { CASES, namesFor } from '../dist/js/cases.js'; import { firmsInText, matterOf, readPasted, slipOf } from '../dist/js/pasted.js';
+const of = (id) => CASES.find((c) => c.id === id); const TRAFFIC = '교통사고 전문 변호사를 추천해 드려요. 교통사고 합의는 보험금 액수를 보기 전에 상담하세요.';
+describe('붙여 넣은 답이 무슨 일 이야기인지', () => {
+  it('가장 자주 나온 일을 고르고, 똑같이 나오거나 아무 일도 없으면 짐작하지 않는다', () => { expect(matterOf(TRAFFIC)?.id).toBe('traffic'); expect(matterOf('산재와 해고를 모두 다뤄요.')).toBe(null); expect(matterOf('좋은 변호사를 찾는 법을 알려 드려요.')).toBe(null); });
+  it('일마다 쓰는 말이 있어 열두 가지 일을 모두 알아본다', () => { const said = { wage: '임금체불', premium: '권리금 분쟁', medical: '의료사고 소송', traffic: '교통사고 합의', divorce: '재산분할 청구', affair: '상간 소송', insurance: '보험금 청구', dismissal: '부당해고 구제', inherit: '상속포기 신고', deposit: '전세 보증금', industrial: '산재 승인', school: '학교폭력 행정심판' }; expect(Object.keys(said).sort()).toEqual(CASES.map((c) => c.id).sort()); for (const [id, words] of Object.entries(said)) expect([id, matterOf(`${words}에 강한 곳이에요.`)?.id]).toEqual([id, id]); });
+});
+describe('붙여 넣은 답이 추천한 곳', () => {
+  it('이번 주 AI가 댄 이름 가운데 답에 있는 곳을 빈칸, 괄호, 굵은 글씨가 달라도 찾고, 없는 곳은 지어내지 않는다', () => {
+    const item = { slug: 's', id: 'none', names: [{ name: '법무법인 마중', slug: 'a', by: 1 }, { name: '김의택 변호사 (법무법인 으뜸)', slug: 'b', by: 1 }, { name: '법무법인(유한) 대륜', slug: 'c', by: 1 }] };
+    expect(firmsInText('1. **법무법인 대륜** 2. 김의택  변호사', item).map((n) => n.slug)).toEqual(['b', 'c']); expect(firmsInText('법무법인 바다를 추천해요.', item)).toEqual([]);
+  });
+});
+describe('붙여 넣은 답에 대한 한 줄', () => {
+  const wage = of('wage'); const TODAY = '2026-12-26'; const read = (text, picked) => readPasted(text, picked, TODAY);
+  it('날짜를 고르기 전에는 예시 날짜로 세지 않고, 언제부터 얼마 동안인지 적는다', () => { const { item, line, dated } = read(TRAFFIC, { item: wage, base: null }); expect([item.id, dated]).toEqual(['traffic', false]); expect(line).toBe('교통사고 배상의 기한은 피해와 가해자를 안 날부터 3년이다(민법 제766조).'); });
+  it('고른 일과 같은 일이면 고른 날짜로 세고, 다른 일이면 그 날짜를 쓰지 않는다', () => { const base = '2024-01-10'; expect(read('임금체불은 노동청에 진정하세요.', { item: wage, base }).line).toBe('못 받은 월급(2024년 1월 10일)의 마지막 날은 2027년 1월 10일이다(근로기준법 제49조).'); expect(read(TRAFFIC, { item: wage, base }).dated).toBe(false); });
+  it('무슨 일인지 모르면 고른 일로 보고, 고른 일도 없으면 골라 달라고 한다', () => { const text = '좋은 변호사를 찾는 법을 알려 드려요.'; expect(read(text, { item: wage, base: '2024-01-10' }).item.id).toBe('wage'); expect(read(text, { item: null, base: null })).toBe(null); expect(slipOf(null).includes('무슨 일인지 알 수 없었어요')).toBe(true); });
+  it('잘못 읽었거나 모르면 그 자리에서 열두 가지 일 가운데 바꿀 수 있고, 바꾼 일로 다시 읽는다', () => {
+    const slip = slipOf(read(TRAFFIC, { item: null, base: null })); expect(CASES.every((c) => slip.includes(`<option value="${c.id}"`) && slipOf(null).includes(`<option value="${c.id}"`))).toBe(true); expect([slip.includes('<option value="traffic" selected>'), slipOf(null).includes(' selected')]).toEqual([true, false]);
+    const again = readPasted(TRAFFIC, { item: wage, base: '2024-01-10' }, TODAY, of('insurance')); expect([again.item.id, again.dated]).toEqual(['insurance', false]); expect(readPasted(TRAFFIC, { item: wage, base: '2024-01-10' }, TODAY, wage).dated).toBe(true);
+  });
+  it('기한을 정확히 말했는지, 있다고만 했는지, 없는지를 나누고 추천받은 곳을 누를 수 있게 적는다', () => {
+    const [name] = namesFor(of('traffic')); const said = slipOf(read(`${TRAFFIC} ${name.name}도 있어요. 사고를 안 날부터 3년 안에 청구해야 해요.`, { item: null, base: null })); expect(said.includes('<b>기한이 있어요.</b>') && said.includes(`data-firm="${name.slug}"`)).toBe(true);
+    expect(slipOf(read(`${TRAFFIC} 소멸시효에 유의하세요.`, { item: null, base: null })).includes('기한이 있다고만 했어요')).toBe(true); expect(slipOf(read(TRAFFIC, { item: null, base: null })).includes('이 답에는 마지막 날이 없어요')).toBe(true);
+  });
+});

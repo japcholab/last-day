@@ -1,8 +1,8 @@
 import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
 import { CASES, namesFor } from './cases.js';
-import { LENGTHS } from './questions.js';
-import { exampleOf, findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
+import { exampleOf, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
+import { readPasted, slipOf } from './pasted.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
@@ -48,7 +48,7 @@ function draw(tear) {
     pad.insertAdjacentHTML('afterbegin', next.html);
   } else if (old) old.outerHTML = next.html;
   document.body.classList.toggle('past', ready && r.left < 0); drawResult(ready, r);
-  if (document.body.dataset.mode === 'day') { arrange(PARTS[mode]); for (const id of ['flip', 'legend', 'except', 'send', 'album-open']) $(`#${id}`).hidden = mine; $('#to-today').hidden = mine ? false : day === today; }
+  if (document.body.dataset.mode === 'day') { arrange(PARTS[mode]); for (const id of ['flip', 'legend', 'except', 'send', 'album-open', 'shortcuts']) $(`#${id}`).hidden = mine; $('#to-today').hidden = mine ? false : day === today; }
   drawClock(); $('#stack').style.height = `${ready ? thickness(r.left) : 30}px`;
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
@@ -175,15 +175,17 @@ $('#steps').addEventListener('change', () => {
 intro.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const x = store.read()[Number(b.dataset.open)]; item = CASES.find((c) => c.id === x.id); base = x.base; isPicked = true; isExample = false; $('#case').value = item.id; $('#date').value = base; settle(); });
 $('#paper').addEventListener('click', () => window.print());
 
-$('#check').addEventListener('click', () => {
-  const text = $('#paste').value.trim(); const out = $('#paste-out');
-  if (text.length < 20) { out.innerHTML = `<p>${shortPaste}</p>`; return; }
-  const exact = findExactDeadline(text, LENGTHS[item.slug]); const vague = !exact.length && findDeadlineTalk(text).length > 0; const r = solve(item, base, today);
-  const line = `${item.name}(${longDate(base)})의 마지막 날은 ${longDate(r.last)}이다(${item.law}).`;
-  const head = exact.length ? `<b>기한이 있어요.</b> 내 날짜로 세면 ${longDate(r.last)}이에요.` : vague ? '<b>기한이 있다고만 했어요.</b> 언제까지인지는 없으니 이 한 줄을 끼워 두세요.' : '<b>이 답에는 마지막 날이 없어요.</b> 이 한 줄을 끼워 두세요.';
-  out.innerHTML = `<p>${head}</p><blockquote></blockquote>${exact.length ? '' : '<button type="button" class="line" id="copy">이 한 줄 복사하기</button>'}`;
-  out.querySelector('blockquote').textContent = exact.length ? exact[0] : line;
-  $('#copy')?.addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(line); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); } });
+const SHORTEST_ANSWER = 20; let slip; let pasted; // 붙여 넣은 답을 읽은 결과와 그 글
+const readSlip = (matter) => { slip = readPasted(pasted, { item: isPicked ? item : null, base: isExample ? null : base }, today, matter); $('#paste-out').innerHTML = slipOf(slip); };
+$('#check').addEventListener('click', () => { pasted = $('#paste').value.trim(); if (pasted.length < SHORTEST_ANSWER) $('#paste-out').innerHTML = `<p>${shortPaste}</p>`; else readSlip(); });
+$('#paste-out').addEventListener('change', (e) => { const matter = CASES.find((c) => c.id === e.target.value); if (matter) { readSlip(matter); $('#slip-case').focus({ preventScroll: true }); } });
+/** 답이 추천한 곳을 누르거나 내 마지막 날 세기를 누르면, 답에서 읽은 일로 이어 간다. 먼저 고른 일이 따로 있으면 그 일의 날짜는 비우고, 날짜만 골라 두었으면 이어서 쓴다. */
+$('#paste-out').addEventListener('click', async (e) => {
+  if (e.target.id === 'copy') { try { await navigator.clipboard.writeText(slip.line); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); } return; }
+  const named = e.target.dataset.firm; if (!named && e.target.id !== 'count-mine') return;
+  if (slip.item !== item) { isExample ||= isPicked; item = slip.item; if (isExample) base = exampleOf(item, today); $('#case').value = item.id; $('#date').value = base; }
+  isPicked = true; firm = named ? firmBy(named) : firm; if (isReady()) mode = 'mine'; draw(true); goTo(!isReady() ? $('.finder') : named ? $('#call') : $('.wall'));
+  if (!isReady()) say(firm ? `${firm.name}에 전화할 말을 준비했어요. 날짜를 골라 주세요.` : '날짜를 골라 주세요.');
 });
 window.addEventListener('offline', () => say(offline));
 

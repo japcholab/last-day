@@ -142,7 +142,7 @@ export function resultBlock(item, base, r, today, kept = false) {
 <div class="acts"><button class="btn" id="cal"${r.left < 0 ? ' disabled' : ''}>알림까지 달력에 넣기</button><button class="btn ghost" id="keep">${kept ? '내 일에서 빼기' : '내 일에 걸어 두기'}</button></div>${monthly(item, base, today)}<p class="gap">${gapLine(item)}</p>`;
 }
 /** 구역의 차례. 첫 화면은 AI 답을 센 구역이 먼저고, 내 일을 고르면 전화할 말과 할 일이 결과 가까이 올라온다. */
-export const PARTS = { day: ['album', 'told', 'until', 'answer', 'call', 'steps', 'law', 'paste'], mine: ['album', 'call', 'steps', 'answer', 'law', 'paste', 'told', 'until'] };
+export const PARTS = { day: ['album', 'paste', 'told', 'until', 'answer', 'call', 'steps', 'law'], mine: ['album', 'call', 'steps', 'answer', 'law', 'paste', 'told', 'until'] };
 export const PICK_FIRM = '추천받은 곳'; const YEAR_DAYS = 365;
 /** AI에게서 이름은 들었고 날짜는 못 들은 사람이 전화해서 할 말. 소리 내어 읽게 문장마다 줄을 나눈다. */
 export function callLines(item, base, r, firm) {

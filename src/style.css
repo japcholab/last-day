@@ -142,6 +142,8 @@ textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14
 #paste-out{margin-top:16px}
 .line{margin-top:10px;background:none;border:0;border-bottom:2px solid var(--ink);padding:4px 0;font-weight:700;cursor:pointer;min-height:44px}
 a.line{display:inline-flex;align-items:center;text-decoration:none}
+#paste-out .btn{width:100%;margin-top:18px}
+#shortcuts{margin:4px 0 0}
 /* 한 줄에 주소 둘: 왼쪽은 이 일력, 오른쪽은 GenRank.com */
 .pairs{list-style:none;padding:0;margin-top:12px}
 .pairs li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--edge)}

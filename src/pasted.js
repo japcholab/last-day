@@ -1,0 +1,41 @@
+// 붙여 넣은 AI 답을 읽는다: 무슨 일인지, 기한을 말했는지, 누구를 추천했는지. 글은 기기 밖으로 나가지 않는다.
+import { CASES, fromOf, namesFor } from './cases.js';
+import { findDeadlineTalk, findExactDeadline, longDate, periodOf, solve } from './core.js';
+import { LENGTHS } from './questions.js';
+import { unknownPaste } from './states.js';
+import { escapeHtml } from './view.js';
+
+/** 일마다 AI 답에 나오는 말. 받아 둔 답으로 잰 값은 docs/details.md에 있다. */
+const WORDS = {
+  wage: /임금\s?체불|체불|통상\s?임금|밀린\s?(월급|임금)|퇴직금/g, premium: /권리금/g, medical: /의료\s?(사고|과실|분쟁|소송|전문)/g, traffic: /교통\s?사고/g,
+  divorce: /재산\s?분할|이혼/g, affair: /상간|외도|불륜|부정\s?행위/g, insurance: /보험금|보험\s?(분쟁|소송)/g, dismissal: /해고/g,
+  inherit: /상속\s?(포기|채무|재산|인|개시)|한정\s?승인/g, deposit: /전세|보증금/g, industrial: /산재|산업\s?재해/g, school: /학교\s?폭력|학폭/g,
+};
+/** 답에 가장 자주 나온 일. 하나도 없거나 두 일이 똑같이 나오면 짐작하지 않는다. */
+export function matterOf(text) {
+  const [first, second] = CASES.map((item) => ({ item, times: (text.match(WORDS[item.id]) || []).length })).sort((a, b) => b.times - a.times);
+  return first.times > second.times ? first.item : null;
+}
+const bare = (text) => text.replace(/\([^)]*\)/g, '').replace(/[\s·*]+/g, ''); const SHORTEST = 4; // 세 글자보다 짧은 이름은 다른 낱말 속에서도 나온다.
+/** 이번 주 이 일에 AI가 댄 이름(GenRank.com 답의 entities) 가운데 붙여 넣은 답에도 적힌 곳. */
+export function firmsInText(text, item) {
+  const body = bare(text); const found = namesFor(item).filter((n) => bare(n.name).length >= SHORTEST && body.includes(bare(n.name)));
+  return [...new Map(found.map((n) => [bare(n.name), n])).values()].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+}
+/** picked: 화면에서 고른 일과 날짜. 답의 일이 고른 일과 다르면 고른 날짜는 쓰지 않는다. item: 잘못 읽었을 때 직접 바꾼 일. */
+export function readPasted(text, picked, today, item = matterOf(text) || picked.item) {
+  if (!item) return null;
+  const dated = Boolean(picked.base) && item === picked.item; const last = dated && longDate(solve(item, picked.base, today).last); const [exact] = findExactDeadline(text, LENGTHS[item.slug]);
+  const line = dated ? `${item.name}(${longDate(picked.base)})의 마지막 날은 ${last}이다(${item.law}).` : `${item.name}의 기한은 ${fromOf(item)}부터 ${periodOf(item)}이다(${item.law}).`;
+  return { item, dated, last, exact, vague: !exact && findDeadlineTalk(text).length > 0, line, firms: firmsInText(text, item) };
+}
+/** 무슨 일로 읽었는지 적은 말을 누르면 다른 일로 바꿀 수 있다. */
+const matterPick = (item) => `<span class="pick"><span>${item ? item.name : '무슨 일이었나요?'}</span><select id="slip-case" aria-label="이 답이 다룬 일">${item ? '' : '<option value="">무슨 일이었나요?</option>'}${CASES.map((c) => `<option value="${c.id}"${c === item ? ' selected' : ''}>${c.name}</option>`).join('')}</select></span>`;
+/** 읽은 결과를 적은 쪽지: 무슨 일인지, 기한이 있는지, 끼워 둘 한 줄, 전화할 곳. */
+export function slipOf(found) {
+  if (!found) return `<p>${unknownPaste}</p><p class="say dial">${matterPick(null)}</p>`;
+  const { item, dated, last, exact, vague, line, firms } = found;
+  const verdict = exact ? `<b>기한이 있어요.</b>${dated ? ` 내 날짜로 세면 ${last}이에요.` : ''}` : `<b>${vague ? '기한이 있다고만 했어요.' : '이 답에는 마지막 날이 없어요.'}</b> 이 한 줄을 끼워 두세요.`;
+  const calls = firms.length ? `<p class="lead">이 답이 추천한 곳을 누르면 전화할 말이 나와요.</p><div class="flips">${firms.map((n) => `<button type="button" class="line" data-firm="${escapeHtml(n.slug)}">${escapeHtml(n.name)}</button>`).join('')}</div>` : '';
+  return `<p class="say dial">${matterPick(item)} 이야기네요</p><p class="lead">${verdict}</p><blockquote>${escapeHtml(exact || line)}</blockquote>${exact ? '' : '<button type="button" class="line" id="copy">이 한 줄 복사하기</button>'}${calls}${dated ? '' : '<button type="button" class="btn" id="count-mine">내 마지막 날 세기</button>'}`;
+}
