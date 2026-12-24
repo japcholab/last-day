@@ -2,7 +2,7 @@
  * 마지막 날의 모양
  * - 벽: 노란 벽지 한 색(--wall). 종이: 흰 일력 한 장(--paper). 글자: 먹(--ink). 쉬는 날과 마감만 빨강(--red), 토요일만 파랑(--blue).
  * - 글꼴: 날짜 숫자 Abril Fatface, 제목 Noto Serif KR 900, 본문 IBM Plex Sans KR.
- * - 순서: 오늘 날짜 > 밤 12시에 끝나는 일 > 내 일 고르기 > AI가 한 말 > 법 조문. 한 줄 480px를 넘지 않는다.
+ * - 순서: 오늘 날짜 > 밤 12시에 끝나는 일 > 내 일 고르기 > AI가 한 말 > 법 조문. 글 한 줄은 휴대폰에서 480px, 넓은 화면에서 640px를 넘지 않는다.
  * - 쓰지 않는 것: 색이 번지는 그라데이션, 그림자, 둥근 카드, 아이콘, 이모지, 숫자 상자.
  * - 손가락: 누르는 것은 높이 44px 이상. 잰 값은 docs/phone.md.
  */
@@ -214,6 +214,20 @@ footer{padding-top:28px;padding-bottom:56px;font-size:14px;color:#2f2915}
 footer p+p{margin-top:8px}
 #toast{position:fixed;left:50%;bottom:22px;z-index:9;width:min(432px,calc(100% - 32px));transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:14px 18px;font-size:15px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity 220ms var(--ease),transform 220ms var(--ease)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media (min-width:900px){.top{display:grid;grid-template-columns:1fr 400px;gap:0 64px;max-width:1000px;align-items:start;grid-template-rows:auto 1fr}.top .right{grid-column:2;grid-row:1/span 2}.day .sheet-day{font-size:150px}h1{font-size:44px}.block{max-width:640px}.sheet-day{font-size:250px}header{max-width:1000px}}
+/* 넓은 화면: 위는 글과 일력을 나란히, 아래는 구역마다 제목을 왼쪽에 세우고 내용을 오른쪽에 둔다. 왼쪽 끝은 처음부터 끝까지 한 줄이다. */
+@media (min-width:900px){
+.top{display:grid;grid-template-columns:1fr 400px;gap:0 64px;max-width:1000px;align-items:start;grid-template-rows:auto 1fr}
+.top .right{grid-column:2;grid-row:1/span 2}
+header,footer{max-width:1000px}
+h1{font-size:48px}
+.sheet-day{font-size:250px}
+.day .sheet-day{font-size:150px}
+.block{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:64px;align-items:start;max-width:1000px;padding-bottom:56px}
+.block::before{content:"";grid-column:1/-1;height:2px;margin-bottom:34px;background:var(--ink)}
+.block:first-child::before{height:0;margin-bottom:14px}
+.block>*{grid-column:2}
+.block>h2{grid-column:1;grid-row:2/span 40;position:sticky;top:28px;font-size:28px}
+.block>h2+*,.block>h2+*>:first-child{margin-top:0}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body,.paper{background:#fff}header,.acts,.no-print,#toast,.nail,footer .no-print{display:none!important}.sheet-day{font-size:120px}.paper{margin-top:12px;padding:0}.block{padding-bottom:16px;break-inside:avoid}}
