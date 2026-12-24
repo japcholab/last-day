@@ -38,11 +38,13 @@ if (existsSync(join(DATA, 'status.json'))) { mkdirSync(`${OUT}/data`, { recursiv
 cpSync('src/style.css', `${OUT}/style.css`);
 try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.warn('공유 그림이 없어요. scripts/og.mjs를 먼저 실행하세요.'); }
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
-const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodOf, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
-const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript } = await load('states');
+const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodOf, isOffDay } = await load('core'); const { addDays, dayKey, daysInMonth, parts, shiftMonth, todayKey } = await load('dates');
+const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum, THREE_YEARS } = await load('album'); const { noScript } = await load('states');
 const v = await load('view'); const today = todayKey(); const firms = firmsOf(COUNTED); const fields = fieldsOf(COUNTED);
-/** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
-const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(today, ago).split('-'); return `${Number(y) - 3}-${m}-${m === '02' && d === '29' ? '28' : d}`; }; return albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: back(s.ago) })), today)); };
+/** 그날 끝나려면 언제 찍은 사진이어야 하는지. */
+const takenOn = (last, item) => { if (item.days) return addDays(last, -item.days); const [y, m, d] = parts(last); const t = shiftMonth(y, m, -item.months); return dayKey(t.year, t.month, Math.min(d, daysInMonth(t.year, t.month))); };
+/** 사진을 고르기 전의 예시. 첫 화면은 3년으로 센 여섯 장, 일마다 여는 쪽은 그 일의 기한으로 센 세 장(곧 끝나는 두 장과 지난 한 장)이다. */
+const sampleWall = (item) => { const shown = item ? [...SAMPLES.slice(0, 2), SAMPLES.at(-1)] : SAMPLES; const as = item || THREE_YEARS; return albumWall(sortAlbum(shown.map((s) => ({ ...s, day: takenOn(addDays(today, s.ago), as) })), today, as), as); };
 /** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
 const PHOTO_INPUT = '<input type="file" id="photo" accept="image/*" multiple>';
 const firmList = () => (firms.length ? `<section class="block no-print" id="firms"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 둘 이상의 일에서 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
@@ -55,8 +57,8 @@ function page(item, { day = null } = {}) {
   const desc = home ? '못 받은 월급, 권리금, 해고, 상속. 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요. AI가 변호사를 추천하면서 빠뜨린 날짜예요.' : day ? v.dayDesc(day) : `${v.periodLine(item)} 날짜를 고르면 며칠 남았는지 보여 드려요. AI 답 ${item.total}편 중 기한을 정확히 말한 답은 ${item.said}편이었어요.`;
   const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
   const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
-  const parts = {
-    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 진단서. 그날 찍은 사진에는 날짜가 남아 있어요. 못 받은 월급, 교통사고, 보험금처럼 3년인 기한이면 사진마다 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall()}</ul><p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 찍은 날부터 3년을 셌을 때 남은 장수와 마지막 날이에요. ${v.notUsualText}</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
+  const sections = {
+    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">사고 현장, 급여 명세서, 진단서. 그날 찍은 사진에는 날짜가 남아 있어요. ${isHome ? '못 받은 월급, 교통사고, 보험금처럼 3년인 기한이면 사진마다' : `사진마다 ${item.name} 기한이`} 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall">${sampleWall(isHome ? null : item)}</ul><p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 찍은 날부터 ${isHome ? '3년' : periodOf(item)}을 셌을 때 남은 장수와 마지막 날이에요.${isHome ? ` ${v.notUsualText}` : ''}</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
     told: `<section class="block" data-part="told">${v.countedBlock(root)}</section>`,
     until: `<section class="block" id="until" data-part="until">${v.untilAsked()}${v.readingBlock()}</section>`,
     answer: `<section class="block" data-part="answer"><h2>AI는 언제까지인지 말했을까요?</h2><div id="answer">${v.answerBlock(item)}</div></section>`,
@@ -81,7 +83,7 @@ ${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
 <label class="btn ghost photo" for="photo">${isHome ? '' : PHOTO_INPUT}날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p>${isHome ? '' : `<a class="line" href="${root}">밤 12시에 끝나는 기한 보기</a>`}</section></div></main>
 <div class="paper">
-${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => parts[name]).join('\n')}
+${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => sections[name]).join('\n')}
 ${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name} ${f.matters.length}가지</a>`).join('')}</p>` : ''}</section>
 <section class="block no-print"><h2>다른 날에 끝나는 기한</h2><ul class="days">${v.nextDays(today, root)}</ul></section>
 </div>

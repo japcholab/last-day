@@ -46,4 +46,6 @@ export { nextWorkingDay, isOffDay };
 const periodName = (months) => (months % 12 ? `${months}개월` : `${months / 12}년`);
 /** 일마다 법이 정한 기한: '90일', '3개월', '10년'. */
 export const periodOf = (item) => (item.days ? `${item.days}일` : periodName(item.months));
+/** '90일로', '3년으로'. */
+export const byPeriod = (item) => `${periodOf(item)}${item.days || item.months % 12 ? '로' : '으로'}`;
 export { findDeadlineTalk, findExactDeadline } from './deadline-talk.js';

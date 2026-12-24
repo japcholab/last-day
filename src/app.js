@@ -1,6 +1,6 @@
-import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
+import { albumPick, albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
 import { CASES, namesFor } from './cases.js';
-import { exampleOf, longDate, solve, weekdayName } from './core.js';
+import { byPeriod, exampleOf, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
 import { readPasted, slipOf } from './pasted.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
@@ -116,22 +116,26 @@ $('#send')?.addEventListener('click', async () => {
 });
 
 /** 날짜가 기억나지 않으면 그날 찍은 사진이 알려 준다. 한 장이면 바로 세고, 여러 장이면 끝나는 순서로 벽에 건다. */
-const usePhotoDay = (day, from) => {
+const usePhotoDay = (day, from, matter) => {
+  if (matter) { item = matter; isPicked = true; $('#case').value = item.id; }
   base = day; isExample = false; $('#date').value = base; settle(); if (!isReady()) goTo($('.finder'));
   say(`${from === 'name' ? '파일 이름에 적힌 날은' : '사진을 찍은 날은'} ${longDate(base)}이에요.${isReady() ? '' : ' 무슨 일이었는지 골라 주세요.'}`);
 };
-let thumbs = [];
+let shots = []; let shotItem; // 벽에 건 사진과, 그 사진들이 무슨 일인지. 고르기 전에는 3년으로 센다.
+function hang() {
+  const album = sortAlbum(shots, today, shotItem); $('#album-pick')?.remove(); $('#album-lead').innerHTML = albumSummary(album, shotItem); $('#album-lead').insertAdjacentHTML('afterend', albumPick(CASES, shotItem));
+  $('#album-wall').innerHTML = albumWall(album, shotItem); $('#album-note').textContent = shotItem ? `찍은 날부터 ${byPeriod(shotItem)} 셌어요.` : `찍은 날부터 3년으로 셌어요. ${notUsualText}`;
+}
 $('#photo').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   if (files.length > 1) $('#album-lead').textContent = `사진 ${Math.min(files.length, MAX_PHOTOS)}장의 날짜를 읽고 있어요.`;
   const photos = await readAlbum(files);
   if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else usePhotoDay(p.day, p.from); return; }
-  const album = sortAlbum(photos, today); thumbs.forEach((url) => URL.revokeObjectURL(url));
-  thumbs = [...album.alive, ...album.past].map((p) => { p.src = URL.createObjectURL(p.file); return p.src; });
-  $('#album-lead').innerHTML = albumSummary(album); $('#album-wall').innerHTML = albumWall(album); $('#album-note').textContent = `찍은 날부터 3년으로 셌어요. ${notUsualText}`;
-  $('#album').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  shots.forEach((p) => URL.revokeObjectURL(p.src)); shots = photos.map((p) => (p.day ? { ...p, src: URL.createObjectURL(p.file) } : p));
+  shotItem = isPicked ? item : undefined; hang(); goTo($('#album'));
 });
-$('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from); });
+$('#album').addEventListener('change', (e) => { if (e.target.id !== 'album-case') return; shotItem = CASES.find((c) => c.id === e.target.value); hang(); $('#album-case').focus({ preventScroll: true }); });
+$('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from, shotItem); });
 $('#to-today')?.addEventListener('click', () => { mode = 'day'; day = today; draw(true); });
 
 $('#date').addEventListener('change', (e) => {

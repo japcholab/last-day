@@ -250,7 +250,7 @@ const topic = (name) => `${name}${closed(name) ? '은' : '는'}`;
 const listed = (names) => names.reduce((all, name) => `${all}${closed(all) ? '과' : '와'} ${name}`);
 /** 사진첩은 3년으로 세므로, 3년이 아닌 일은 언제까지인지 함께 알린다. */
 const isUrgent = (item) => Boolean(item.days) || item.months < YEAR_MONTHS;
-export const notUsualText = `${topic(CASES.filter(isUrgent).map((c) => c.name).join(', '))} 90일이나 3개월이라 훨씬 먼저 끝나요. ${CASES.filter((c) => !isUrgent(c) && !isUsual(c)).map((c) => `${topic(c.name)} ${periodOf(c)}`).join(', ')}이에요. 사진을 누른 뒤 무슨 일인지 골라 주세요.`;
+export const notUsualText = `${topic(CASES.filter(isUrgent).map((c) => c.name).join(', '))} 90일이나 3개월이라 훨씬 먼저 끝나요. ${CASES.filter((c) => !isUrgent(c) && !isUsual(c)).map((c) => `${topic(c.name)} ${periodOf(c)}`).join(', ')}이에요. 무슨 일인지 고르면 그 기한으로 다시 걸어 드려요.`;
 const ALWAYS = 0.8; // 열에 여덟 넘게 물으면 늘 묻는다고 본다.
 const share = (w) => (w.total ? w.where / w.total : 0);
 /** 잰 주 사이에 '어느 지역인지' 묻기 시작한 AI와, 그때부터 줄곧 물은 첫 주. 그런 AI가 없으면 null. */

@@ -1,9 +1,9 @@
 // 사진첩에서 끝나는 날 찾기: 고른 사진마다 찍은 날을 읽고, 그날 일의 마지막 날이 가까운 순서로 벽에 건다.
 // 사진은 기기 안에서 앞부분만 읽는다. 올리거나 저장하지 않는다.
-import { comma, longDate, solve } from './core.js';
+import { comma, longDate, periodOf, solve } from './core.js';
 import { readPhotoDay } from './photo.js';
 
-const THREE_YEARS = { months: 36 }; // 못 받은 월급, 교통사고, 의료사고, 권리금, 보험금이 모두 3년이다.
+export const THREE_YEARS = { name: '3년인 일', months: 36 }; // 무슨 일인지 고르기 전에는 3년으로 센다. 못 받은 월급, 교통사고, 의료사고, 권리금, 보험금이 모두 3년이다.
 export const MAX_PHOTOS = 500; const AT_ONCE = 8; const SOON_DAYS = 30; const SHOWN = 60;
 
 /** 사진 여러 장의 날짜를 한꺼번에 읽는다. 날짜가 없는 사진은 day가 null이다. */
@@ -14,21 +14,24 @@ export async function readAlbum(files, read = readPhotoDay) {
   return found;
 }
 /** 끝나는 날이 가까운 사진부터. 지난 사진은 뒤로 보내고, 미래 날짜와 날짜 없는 사진은 따로 센다. */
-export function sortAlbum(photos, today) {
-  const dated = photos.filter((p) => p.day && p.day <= today).map((p) => ({ ...p, ...solve(THREE_YEARS, p.day, today) }));
+export function sortAlbum(photos, today, item = THREE_YEARS) {
+  const dated = photos.filter((p) => p.day && p.day <= today).map((p) => ({ ...p, ...solve(item, p.day, today) }));
   const alive = dated.filter((p) => p.left >= 0).sort((a, b) => a.left - b.left); const past = dated.filter((p) => p.left < 0).sort((a, b) => b.left - a.left);
   return { alive, past, soon: alive.filter((p) => p.left <= SOON_DAYS).length, tonight: alive.filter((p) => p.left === 0).length, noDay: photos.length - dated.length };
 }
-export function albumSummary({ alive, past, soon, tonight, noDay }) {
+export function albumSummary({ alive, past, soon, tonight, noDay }, item = THREE_YEARS) {
   const all = alive.length + past.length; if (!all) return '날짜가 남아 있는 사진이 없어요. 아래에서 날짜를 직접 골라 주세요.';
-  const near = tonight ? `<b>${tonight}장</b>이 오늘 밤 끝나요.` : soon ? `<b>${soon}장</b>이 한 달 안에 끝나요.` : alive.length ? `가장 가까운 사진이 <b>${comma(alive[0].left)}일</b> 남았어요.` : '모두 3년이 지났어요.';
+  const near = tonight ? `<b>${tonight}장</b>이 오늘 밤 끝나요.` : soon ? `<b>${soon}장</b>이 한 달 안에 끝나요.` : alive.length ? `가장 가까운 사진이 <b>${comma(alive[0].left)}일</b> 남았어요.` : `모두 ${periodOf(item)}이 지났어요.`;
   return `날짜가 있는 사진 ${comma(all)}장 중 ${near}${noDay ? ` 날짜가 없는 사진 ${comma(noDay)}장은 뺐어요.` : ''}`;
 }
-const leaf = (p) => {
+const leaf = (p, period) => {
   const when = p.left < 0 ? '지났어요' : p.left === 0 ? '오늘 밤' : `${comma(p.left)}장`;
-  return `<li><button type="button" class="leaf${p.left < 0 ? ' gone' : p.left <= SOON_DAYS ? ' near' : ''}" data-day="${p.day}" data-from="${p.from || ''}" aria-label="${longDate(p.day)}에 찍은 사진${p.label ? `, ${p.label}` : ''}. 3년 기한이면 마지막 날은 ${longDate(p.last)}">${p.art || `<img src="${p.src}" alt="" loading="lazy">`}<b>${when}</b><small>${p.last.slice(2).replaceAll('-', '.')}</small></button></li>`;
+  return `<li><button type="button" class="leaf${p.left < 0 ? ' gone' : p.left <= SOON_DAYS ? ' near' : ''}" data-day="${p.day}" data-from="${p.from || ''}" aria-label="${longDate(p.day)}에 찍은 사진${p.label ? `, ${p.label}` : ''}. ${period} 기한이면 마지막 날은 ${longDate(p.last)}">${p.art || `<img src="${p.src}" alt="" loading="lazy">`}<b>${when}</b><small>${p.last.slice(2).replaceAll('-', '.')}</small></button></li>`;
 };
-export const albumWall = ({ alive, past }) => [...alive, ...past].slice(0, SHOWN).map(leaf).join('');
+export const albumWall = ({ alive, past }, item = THREE_YEARS) => [...alive, ...past].slice(0, SHOWN).map((p) => leaf(p, periodOf(item))).join('');
+/** 사진에는 날짜만 있고 무슨 일인지는 없다. 일을 고르면 그 기한으로 벽을 다시 건다. */
+const labelOf = (item) => (item === THREE_YEARS ? item.name : `${item.name} ${periodOf(item)}`);
+export const albumPick = (cases, item = THREE_YEARS) => `<p class="say dial" id="album-pick">무슨 일이었나요?<br><span class="pick"><span>${labelOf(item)}</span><select id="album-case" aria-label="사진을 찍은 날 무슨 일이 있었나요">${[THREE_YEARS, ...cases].map((c) => `<option value="${c.id || ''}"${c === item ? ' selected' : ''}>${labelOf(c)}</option>`).join('')}</select></span></p>`;
 
 // 사진을 고르기 전에 보여 주는 예시 그림. 직접 그렸다.
 const art = (body, back) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${back}"/>${body}</svg>`;
