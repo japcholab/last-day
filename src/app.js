@@ -54,6 +54,7 @@ function draw(tear) {
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : isPicked ? item.start : '다른 일이었다면 눌러 바꾸고, 맞으면 아래를 눌러 주세요.';
   const year = $('#year'); if (year) { year.innerHTML = yearEndText(today, item); year.hidden = !year.innerHTML; }
+  document.querySelectorAll('[data-matter]').forEach((x) => { x.textContent = item.name; }); const sample = $('#sample'); if (sample) sample.hidden = isPicked; // 고르기 전에는 예로 든 일의 이야기다.
   $('#answer').innerHTML = answerBlock(item);
   firm = firmBy(firm?.slug);
   $('#call').innerHTML = callBlock(item, base, r, firm, missing());
