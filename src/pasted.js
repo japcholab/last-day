@@ -5,7 +5,7 @@ import { LENGTHS } from './questions.js';
 import { unknownPaste } from './states.js';
 import { escapeHtml } from './view.js';
 
-/** 일마다 AI 답에 나오는 말. 받아 둔 답으로 잰 값은 docs/details.md에 있다. */
+/** 일마다 AI 답에 나오는 말. 받아 둔 답으로 잰 값은 docs/pasted.md에 있다. */
 const WORDS = {
   wage: /임금\s?체불|체불|통상\s?임금|밀린\s?(월급|임금)|퇴직금/g, premium: /권리금/g, medical: /의료\s?(사고|과실|분쟁|소송|전문)/g, traffic: /교통\s?사고/g,
   divorce: /재산\s?분할|이혼/g, affair: /상간|외도|불륜|부정\s?행위/g, insurance: /보험금|보험\s?(분쟁|소송)/g, dismissal: /해고/g,
@@ -16,7 +16,7 @@ export function matterOf(text) {
   const [first, second] = CASES.map((item) => ({ item, times: (text.match(WORDS[item.id]) || []).length })).sort((a, b) => b.times - a.times);
   return first.times > second.times ? first.item : null;
 }
-const bare = (text) => text.replace(/\([^)]*\)/g, '').replace(/[\s·*]+/g, ''); const SHORTEST = 4; // 세 글자보다 짧은 이름은 다른 낱말 속에서도 나온다.
+const bare = (text) => text.replace(/\([^)]*\)/g, '').replace(/[\s·*]+/g, ''); const SHORTEST = 4; // 세 글자 이하인 이름은 다른 낱말 속에서도 나온다.
 /** 이번 주 이 일에 AI가 댄 이름(GenRank.com 답의 entities) 가운데 붙여 넣은 답에도 적힌 곳. */
 export function firmsInText(text, item) {
   const body = bare(text); const found = namesFor(item).filter((n) => bare(n.name).length >= SHORTEST && body.includes(bare(n.name)));

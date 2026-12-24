@@ -92,7 +92,7 @@ ${firms.length > 1 ? `<section class="block"><h2>다른 이름</h2><details clas
 export function fieldPage(field, { v, site, og, firms, fields }) {
   const root = '../../'; const { name, matters, said, total } = field; const [first] = matters; const { one, short, long } = spread(matters);
   const here = firms.filter((f) => f.matters.some((m) => m.category === field.category)); const laws = [...new Map(matters.map((m) => [m.law, m])).values()];
-  return frame({ title: `${name}의 마지막 날, ${short} | 마지막 날`, desc: `${matters.map((m) => `${m.name} ${m.period}`).join(', ')}. 언제부터 세는지와 법 조문을 모았어요. AI 답 ${total}편 중 이 기한을 말한 답은 ${said}편이었어요. 출처 GenRank.com.`, url: `${site}/c/${field.id}/`, og, root, ld: answerLd(`${name}은 언제까지 움직여야 하나요?`, `무슨 일이냐에 따라 달라요. ${everyLimit(matters)}.`) }, v, {
+  return frame({ title: `${name}의 마지막 날, ${short} | 마지막 날`, desc: `${matters.map((m) => `${m.name} ${m.period}`).join(', ')}. 언제부터 세는지와 법 조문을 모았어요. AI 답 ${total}편 중 이 기한을 말한 답은 ${said ? `${said}편이에요` : '없어요'}(GenRank.com, ${v.spanLabel} 측정).`, url: `${site}/c/${field.id}/`, og, root, ld: answerLd(`${name}은 언제까지 움직여야 하나요?`, `무슨 일이냐에 따라 달라요. ${everyLimit(matters)}.`) }, v, {
     h1: `${name},<br>${short}`,
     one: `${long} 변호사를 추천한 AI 답 ${total}편 중 <b>${said}편</b>이 이 기한을 말했어요.`,
     sheet: bigSheet([name, one ? '법정 기한' : '가장 짧은 기한'], first.period, '안에 움직이세요', `${first.name}, ${first.from}부터 세요`),
@@ -120,7 +120,7 @@ export function missingPage({ v, site, og }) {
 export function aiPage(ai, { v, site, og, counted, ais, span }) {
   const root = '../../'; const { short, law } = ai; const missed = law.total - law.said; // 세무사 질문은 따로 세므로 여기의 수는 변호사 질문만이다.
   const title = `${ai.model}에게 변호사를 물으면 기한도 알려 줄까요? ${law.total}편 중 ${law.said}편 | 마지막 날`;
-  const desc = `${ai.model} 답을 ${span.weeks}주 동안 셌어요. 변호사를 추천하면서 90일·3개월 기한은 ${short.total}편 중 ${short.said}편, 2년 이상인 기한은 ${law.total}편 중 ${law.said}편이 말했어요. 출처 GenRank.com.`;
+  const desc = `변호사를 추천하는 ${ai.model} 답을 셌어요(GenRank.com, ${v.spanLabel} 측정). 90일·3개월 기한은 ${short.total}편 중 ${short.said}편, 2년 이상인 기한은 ${law.total}편 중 ${law.said}편이 말했어요.`;
   const rows = counted.map((c) => ({ ...c, by: ai.questions[c.slug] })).sort((a, b) => a.by.said / (a.by.total || 1) - b.by.said / (b.by.total || 1));
   return frame({ title, desc, url: `${site}/ai/${ai.id}/`, og, root }, v, {
     h1: `${ai.model} 답에<br>기한이 있었을까요?`,
