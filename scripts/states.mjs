@@ -29,8 +29,10 @@ const sheetOf = async (file, width, height, items) => { const page = await b.new
 const phone = async (path, prepare = async () => {}) => { const p = await open({ isMobile: true, hasTouch: true }); await p.goto(URL_HOME + path); await p.evaluate(() => document.fonts.ready); await prepare(p); return p; };
 const mine = async (p) => { await p.click('#find'); await p.waitForTimeout(900); };
 const album = async (p) => { await p.evaluate(() => document.querySelector('#album').scrollIntoView()); await p.waitForTimeout(200); };
+/** 이번 주에 가장 많은 AI가 댄 이름을 골라 전화할 말을 찍는다. */
+const call = async (p) => { await mine(p); const slug = await p.evaluate(async () => { const { CASES } = await import('./js/cases.js'); return CASES.find((c) => c.id === document.querySelector('#case').value).names.reduce((a, n) => (n.by > a.by ? n : a)).slug; }); await p.selectOption('#firm', slug); await p.evaluate(() => scrollTo(0, document.querySelector('#call').parentElement.getBoundingClientRect().top + scrollY - 24)); await p.waitForTimeout(200); };
 const first = await phone(''); await first.screenshot({ path: 'docs/first.png' });
-const views = await Promise.all([['첫 화면', ''], ['사진첩 벽 (고르기 전)', '', album], ['내 마지막 날', '', mine], ['질문 쪽', 'q/legal-personal-injury-best-traffic-accident/']].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
+const views = await Promise.all([['첫 화면', ''], ['사진첩 벽 (고르기 전)', '', album], ['내 마지막 날', '', mine], ['전화할 말', '', call]].map(async ([t, path, prepare]) => [t, (await (await phone(path, prepare)).screenshot()).toString('base64')]));
 await sheetOf('phone', 390, 844, views);
 await sheetOf('states', 390, 270, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));
 await b.close();
