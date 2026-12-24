@@ -35,5 +35,6 @@ describe('오늘 밤 끝나는 기한', () => {
   const ends = (id, day) => endingOn(CASES, day).find((x) => x.item.id === id)?.bases;
   it('평일에는 꼭 3년 전 월급날이 나온다', () => expect(ends('wage', '2026-12-22')).toEqual(['2023-12-22']));
   it('쉬는 날에는 없고 월요일에 사흘 치가 모인다', () => { expect(endingOn(CASES, '2027-01-10').length).toBe(0); expect(ends('wage', '2027-01-11')).toEqual(['2024-01-09', '2024-01-10', '2024-01-11']); });
+  it('로펌 이름 목록은 가장 최근 주에만 남기고 지난 주 파일에는 수와 짧은 인용만 둔다', () => { const [now, ...old] = savedWeeks(); expect(Object.values(now.questions).every((q) => Array.isArray(q.names))).toBe(true); expect(old.filter((w) => Object.values(w.questions).some((q) => q.names || q.category)).map((w) => w.week)).toEqual([]); });
   it('2월 말일에는 윤년 29일 월급도 함께 끝난다', () => expect(ends('wage', '2027-03-02')).toEqual(['2024-02-27', '2024-02-28', '2024-02-29', '2024-03-01', '2024-03-02']));
 });

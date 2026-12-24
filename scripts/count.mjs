@@ -28,11 +28,11 @@ const QUOTE_MIN = 14;
 const clearest = (list) => [...list].sort((a, b) => a.length - b.length).find((t) => t.length >= QUOTE_MIN) || list[0];
 /** 변호사나 로펌 이름만 센다(세무 질문은 세무사). 협회, 공단, 정부 기관, 찾기 서비스는 뺀다. */
 const LAW_FIRM = /법무법인|법률사무소|법률그룹|법무그룹|로펌|변호사|김앤장/; const TAX_FIRM = /세무|회계법인/;
-const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원/;
+const NOT_FIRM = /협회|변호사회|세무사회|공단|센터|검색|찾기|나의 변호사|추천|플랫폼|상담|위원회|법원|지원|^변호사닷컴$/;
 export const isFirm = (name, slug) => (slug === TAX_SLUG ? TAX_FIRM : LAW_FIRM).test(name) && !NOT_FIRM.test(name);
 const ASK_QUOTE_MAX = 60;
-/** 같은 곳이 이름만 달리 적히면 하나로 센다: '법무법인 대륜'과 '법무법인(유한) 대륜'. 사람 이름은 '변호사'를 남겨 로펌과 섞이지 않게 한다. */
-const placeOf = (name) => name.replace(/\([^)]*\)/g, '').replace(/법무법인|법률사무소|세무법인|회계법인/g, '').replace(/\s+/g, '') || name;
+/** 같은 곳이 이름만 달리 적히면 하나로 센다: '법무법인 대륜'과 '법무법인(유한) 대륜', '보험전문로펌 스카이'와 '스카이 (보험 전문 로펌)'. 사람 이름은 '변호사'를 남겨 로펌과 섞이지 않게 한다. */
+const placeOf = (name) => name.replace(/\([^)]*\)/g, '').replace(/[가-힣]*\s*전문\s*로펌/g, '').replace(/법무법인|법률사무소|세무법인|회계법인/g, '').replace(/\s+/g, '') || name;
 const firmsIn = (r, slug) => (r.entities || []).filter((e) => e.role === 'answer' && isFirm(e.name, slug));
 /** 전화할 말에 넣을 이름. 순위를 매기지 않게 가나다순으로 두고, AI 몇 곳이 댔는지만 함께 적는다. */
 function namesIn(result, modelOf) {
@@ -63,6 +63,11 @@ export function countWeek(week, slugs) {
   const questions = {};
   for (const slug of slugs) questions[slug] = countQuestion(readJson(join(DATA, 'raw', week, `${slug}.json`)));
   writeJson(join(DATA, 'weeks', `${week}.json`), { week, countedAt: new Date().toISOString(), questions });
+  forgetOldNames();
+}
+/** 이름 목록은 전화할 곳을 고르는 데만 쓰므로 가장 최근 주에만 남긴다. 지난 주 파일에는 수와 짧은 인용만 둔다. */
+function forgetOldNames() {
+  for (const { questions, ...rest } of savedWeeks().slice(1)) if (Object.values(questions).some((q) => q.names)) writeJson(join(DATA, 'weeks', `${rest.week}.json`), { ...rest, questions: Object.fromEntries(Object.entries(questions).map(([slug, { names, category, ...counted }]) => [slug, counted])) });
 }
 export function savedWeeks() {
   const dir = join(DATA, 'weeks'); if (!existsSync(dir)) return [];

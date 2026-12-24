@@ -17,6 +17,7 @@ describe('전화할 말', () => {
     const { names, firms, answers } = countQuestion(result, ['3년']);
     expect(names.map(({ name, by }) => [name, by])).toEqual([['법무법인 윤앤리', 3], ['법무법인(유한) 대륜', 3], ['윤앤리 변호사', 1]]); expect(firms).toBe(3); expect(answers.map((a) => a.named)).toEqual([2, 2, 3]);
   });
+  it('앞이나 뒤에 붙은 전문 분야가 달라도 같은 곳이면 하나로 센다', () => { const result = { question: { slug: 's', text: '로펌 추천' }, models: ['a', 'b'].map((id) => ({ model_id: id, name: id })), responses: [answer('a', entity('보험전문로펌 스카이')), answer('b', entity('스카이 (보험 전문 로펌)'), entity('로펌나무'))] }; expect(countQuestion(result, ['3년']).names.map(({ name, by }) => [name, by])).toEqual([['로펌나무', 1], ['보험전문로펌 스카이', 2]]); });
   it('이름을 고르면 첫 줄에 그 이름을 부르고, GenRank.com의 그 이름 쪽을 연다', () => {
     const r = solve(wage, ENDS_SUNDAY, TODAY); expect(say(ENDS_SUNDAY, TODAY, MAJUNG)[0]).toBe('안녕하세요, 법무법인 마중 맞지요?');
     expect(callText(wage, ENDS_SUNDAY, r, MAJUNG).includes(`href="https://www.genrank.com/ko-kr/e/${encodeURIComponent('법무법인-마중')}"`)).toBe(true); expect(callText(wage, ENDS_SUNDAY, r).includes(`href="https://www.genrank.com/ko-kr/q/${wage.slug}"`)).toBe(true);

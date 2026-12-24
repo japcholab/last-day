@@ -1,6 +1,6 @@
 {
  "week": "2026-12-20",
- "countedAt": "2026-12-24T16:53:09.524Z",
+ "countedAt": "2026-12-24T18:08:11.224Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -82,7 +82,7 @@
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
    "category": "services-legal-school-violence",
-   "firms": 14,
+   "firms": 13,
    "names": [
     { "name": "법률사무소 선의", "slug": "법률사무소-선의", "by": 1 },
     { "name": "법률사무소 중명", "slug": "법률사무소-중명", "by": 2 },
@@ -96,14 +96,13 @@
     { "name": "법무법인 아름", "slug": "법무법인-아름", "by": 1 },
     { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 1 },
     { "name": "법무법인 정향", "slug": "법무법인-정향", "by": 1 },
-    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 },
-    { "name": "변호사닷컴", "slug": "변호사닷컴", "by": 1 }
+    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": true, "quote": "그리고 행정심판은 원칙적으로 처분이 있음을 안 날부터 90일 이내 청구해야 합니다" },
     { "model": "Claude", "status": "ok", "named": 3, "said": true, "quote": "행정심판은 처분이 있음을 안 날부터 90일, 처분이 있은 날부터 180일 안에 청구합니다(행정심판법 제27조)" },
     { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "골든타임 엄수: 처분 결과를 통보받은 날부터 90일이 지나면 행정심판 자체가 불가능하므로 서두르셔야 합니다" },
-    { "model": "구글 AI 개요", "status": "ok", "named": 1, "where": true, "whereQuote": "거주 지역 (서울/수도권 또는 특정 지방)", "when": true, "whenQuote": "현재 진행 단계 (학폭위 처분 통지서 수령 직후인지, 이미 집행정지 등이 필요한 시점인지)", "said": true, "quote": "학폭위 처분 통지서를 받은 날로부터 90일 이내에 행정심판을 청구해야 하므로 일정을 지체하지 말아야 합니다" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "where": true, "whereQuote": "거주 지역 (서울/수도권 또는 특정 지방)", "when": true, "whenQuote": "현재 진행 단계 (학폭위 처분 통지서 수령 직후인지, 이미 집행정지 등이 필요한 시점인지)", "said": true, "quote": "학폭위 처분 통지서를 받은 날로부터 90일 이내에 행정심판을 청구해야 하므로 일정을 지체하지 말아야 합니다" },
     {
      "model": "네이버 AI 브리핑",
      "status": "ok",
@@ -558,7 +557,7 @@
   "legal-personal-injury-best-liability-compensation-4": {
    "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
    "category": "services-legal-personal-injury",
-   "firms": 13,
+   "firms": 12,
    "names": [
     { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 3 },
     { "name": "법무법인 광장", "slug": "광장", "by": 3 },
@@ -571,8 +570,7 @@
     { "name": "법무법인 지평", "slug": "법무법인-지평", "by": 2 },
     { "name": "법무법인 태평양", "slug": "태평양", "by": 2 },
     { "name": "법무법인 파트원", "slug": "법무법인-파트원", "by": 1 },
-    { "name": "보험전문로펌 스카이", "slug": "보험전문로펌-스카이", "by": 2 },
-    { "name": "스카이 (보험 전문 로펌)", "slug": "스카이-보험-전문-로펌", "by": 2 }
+    { "name": "보험전문로펌 스카이", "slug": "보험전문로펌-스카이", "by": 4 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false, "vague": true },
