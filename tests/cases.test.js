@@ -35,6 +35,7 @@ describe('기한의 길이까지 말했는지', () => {
 describe('센 결과', () => {
   const hand = JSON.parse(readFileSync('tests/fixtures/read-by-hand.json', 'utf8')); const week = savedWeeks().find((w) => w.week === hand.week);
   it('API 답을 자동으로 센 값이 사람이 읽고 센 값과 질문마다 같다', () => { expect(SLUGS.length).toBe(SHORT_SLUGS.length + LONG_SLUGS.length); expect(Object.fromEntries(SLUGS.map((s) => [s, tally(week.questions[s]).said]))).toEqual(hand.counts); });
+  it('로펌 이름 목록은 가장 최근 주에만 남기고 지난 주 파일에는 수와 짧은 인용만 둔다', () => { const [now, ...old] = savedWeeks(); expect(Object.values(now.questions).every((q) => Array.isArray(q.names))).toBe(true); expect(old.filter((w) => Object.values(w.questions).some((q) => q.names || q.category)).map((w) => w.week)).toEqual([]); });
   it('화면의 수는 코드에 적지 않고 data/weeks에서만 온다', () => { for (const f of ['questions', 'cases', 'view', 'app']) expect(/\b(said|where|when|total|named): ?[1-9]/.test(readFileSync(`src/${f}.js`, 'utf8'))).toBe(false); });
   it('표의 순서와 질문 순서가 같다', () => expect(COUNTED.map((c) => c.slug)).toEqual(SLUGS));
   it('첫 화면의 수와 표의 수가 같다', () => CASES.forEach((c) => { const t = COUNTED.find((x) => x.slug === c.slug); expect([t.said, t.total]).toEqual([c.said, c.total]); }));
@@ -43,6 +44,5 @@ describe('오늘 밤 끝나는 기한', () => {
   const ends = (id, day) => endingOn(CASES, day).find((x) => x.item.id === id)?.bases;
   it('평일에는 꼭 3년 전 월급날이 나온다', () => expect(ends('wage', '2026-12-22')).toEqual(['2023-12-22']));
   it('쉬는 날에는 없고 월요일에 사흘 치가 모인다', () => { expect(endingOn(CASES, '2027-01-10').length).toBe(0); expect(ends('wage', '2027-01-11')).toEqual(['2024-01-09', '2024-01-10', '2024-01-11']); });
-  it('로펌 이름 목록은 가장 최근 주에만 남기고 지난 주 파일에는 수와 짧은 인용만 둔다', () => { const [now, ...old] = savedWeeks(); expect(Object.values(now.questions).every((q) => Array.isArray(q.names))).toBe(true); expect(old.filter((w) => Object.values(w.questions).some((q) => q.names || q.category)).map((w) => w.week)).toEqual([]); });
   it('2월 말일에는 윤년 29일 월급도 함께 끝난다', () => expect(ends('wage', '2027-03-02')).toEqual(['2024-02-27', '2024-02-28', '2024-02-29', '2024-03-01', '2024-03-02']));
 });

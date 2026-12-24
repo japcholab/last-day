@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from './expect.js';
 import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js';
 const MEASURED_AIS = AIS.filter((a) => MEASURED.ais.some((x) => x.model === a.model)); // GenRank.com이 재는 AI가 줄어도 매일 갱신이 멈추지 않게, 이번 주에 잰 AI만 본다.
-import * as states from '../dist/js/states.js'; import { PARTS, sourceText } from '../dist/js/view.js'; import { isOffDay } from '../dist/js/core.js';
+import * as states from '../dist/js/states.js'; import { notUsualText, PARTS, sourceText } from '../dist/js/view.js'; import { isOffDay } from '../dist/js/core.js';
 const paths = readdirSync('dist', { recursive: true }).map(String).filter((p) => p.endsWith('index.html')).map((p) => p.replaceAll('\\', '/').replace('index.html', ''));
 const html = new Map(paths.map((p) => [p, readFileSync(`dist/${p}index.html`, 'utf8')])); const pick = (re) => [...html.values()].map((h) => h.match(re)?.[1]);
 describe('따로 열리는 주소', () => {
@@ -16,6 +16,10 @@ describe('따로 열리는 주소', () => {
 });
 describe('첫 HTML의 글', () => {
   it('내용 없는 칸과 예시 문구가 없다', () => { for (const [p, h] of html) { const body = h.slice(h.indexOf('<body')).replace(/<(span|div|i)[^>]*(aria-hidden="true"|style="width:[^"]*%")[^>]*><\/\1>|<span class="six".*?<\/span>/g, ''); expect([p, body.match(/<(p|a|ul|ol|li|div|span|section|h2|b|small|td|th)\b[^>]*>\s*<\/\1>/)?.[0]]).toEqual([p, undefined]); expect([p, /예시/.test(body)]).toEqual([p, false]); } });
+  it('사진첩은 3년이 아닌 일과 그 기한을 사진을 고르기 전에 알린다', () => { for (const c of CASES) expect([c.id, notUsualText.includes(c.name)]).toEqual([c.id, c.months !== 36]); expect(notUsualText.startsWith('부당해고, 빚이 있는 상속, 산재 불승인, 학교폭력 처분은 90일이나 3개월이라 훨씬 먼저 끝나요. 이혼 재산분할은 2년, 못 받은 전세 보증금은 10년이에요.')).toBe(true); expect(html.get('').includes(notUsualText)).toBe(true); });
+  it('첫 화면에 적은 편수가 어떤 질문의 답인지 같은 화면에 적는다', () => { const n = MEASURED.law.total; for (const p of ['', 'd/2026-12-28/']) expect([p, html.get(p).includes(`맨 위의 ${n}편은 기한이 2년 이상인 변호사 질문 ${COUNTED.length - 5}개의 답이에요.`)]).toEqual([p, true]); });
+  it('3년이 아닌 일의 쪽에는 3년인 기한 이야기가 달력 칸에 없다', () => CASES.filter((c) => c.months !== 36).forEach((c) => expect([c.id, html.get(`${c.id}/`).includes('id="year"')]).toEqual([c.id, false])));
+  it('고르는 말은 휴대폰 한 줄에 들어가게 18자를 넘지 않는다', () => expect(CASES.filter((c) => c.phrase.length > 18).map((c) => c.phrase)).toEqual([]));
   it('첫 화면에는 숨겨 둔 예시 결과가 없다', () => { const home = html.get(''); expect(/<(section|p|ul|div)[^>]* hidden/.test(home)).toBe(false); expect(home.includes('장</b> 남았어요')).toBe(false); });
   it('첫 화면은 AI 답을 센 구역이 먼저, 일마다 있는 쪽은 전화할 말과 할 일이 먼저 온다', () => { const order = (p) => [...html.get(p).matchAll(/<section[^>]* data-part="([^"]+)"/g)].map(([, part]) => part); expect(order('')).toEqual(PARTS.day); CASES.forEach((c) => expect(order(`${c.id}/`)).toEqual(PARTS.mine.filter((part) => part !== 'until'))); expect([...PARTS.day].sort()).toEqual([...PARTS.mine].sort()); });
   it('질문과 답이 구조화 데이터로도 있고 화면의 기한과 같다', () => { for (const [p, h] of html) { const ld = h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1]; if (p.startsWith('ai/')) continue; const data = JSON.parse(ld); expect(data['@type']).toBe(p ? 'FAQPage' : 'WebApplication'); } COUNTED.forEach((c) => expect(html.get(`q/${c.slug}/`).match(/ld\+json">(.*?)<\/script>/)[1].includes(`${c.period} 안이에요(${c.law})`)).toBe(true)); });

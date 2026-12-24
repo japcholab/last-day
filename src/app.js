@@ -6,7 +6,7 @@ import { addDays, isDayKey, todayKey } from './dates.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, PARTS, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
+import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, notUsualText, PARTS, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -50,7 +50,7 @@ function draw(tear) {
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : item.start;
-  const year = $('#year'); if (year && !yearEndText(today)) year.remove(); else if (year) year.innerHTML = yearEndText(today);
+  const year = $('#year'); if (year) { year.innerHTML = yearEndText(today, item); year.hidden = !year.innerHTML; }
   $('#answer').innerHTML = answerBlock(item);
   firm = firmBy(firm?.slug);
   $('#call').innerHTML = callBlock(item, base, r, firm);
@@ -123,7 +123,7 @@ $('#photo').addEventListener('change', async (e) => {
   if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else usePhotoDay(p.day, p.from); return; }
   const album = sortAlbum(photos, today); thumbs.forEach((url) => URL.revokeObjectURL(url));
   thumbs = [...album.alive, ...album.past].map((p) => { p.src = URL.createObjectURL(p.file); return p.src; });
-  $('#album-lead').innerHTML = albumSummary(album); $('#album-wall').innerHTML = albumWall(album); $('#album-note').textContent = '찍은 날부터 3년으로 셌어요. 사진을 누르면 무슨 일이었는지와 날짜를 고쳐 다시 셀 수 있어요.';
+  $('#album-lead').innerHTML = albumSummary(album); $('#album-wall').innerHTML = albumWall(album); $('#album-note').textContent = `찍은 날부터 3년으로 셌어요. ${notUsualText}`;
   $('#album').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 });
 $('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from); });

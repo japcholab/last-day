@@ -24,8 +24,8 @@ h3{font-size:20px;margin-top:40px}
 .one{margin-top:8px;color:#3b3420}
 /* 입력칸 대신 문장 속 밑줄을 눌러 날짜와 일을 고른다. */
 .say{margin-top:22px;font-size:21px;font-weight:700;line-height:1.75;letter-spacing:-.03em}
-.pick{position:relative;display:inline-block;padding:4px 0;line-height:1.7;border-bottom:2px solid var(--ink);cursor:pointer}
-.pick::after{content:"";display:inline-block;width:7px;height:7px;margin:0 5px 4px 8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pick{position:relative;display:inline-block;padding:4px 20px 4px 0;line-height:1.7;border-bottom:2px solid var(--ink);cursor:pointer}
+.pick::after{content:"";position:absolute;right:5px;bottom:18px;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pick input,.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .pick:focus-within{outline:3px solid var(--blue);outline-offset:3px}
@@ -98,7 +98,7 @@ h3{font-size:20px;margin-top:40px}
 .unit{font-size:14px;color:#3b3420}
 .advice{margin-top:6px;font-size:17px}
 .acts{display:grid;gap:10px;margin-top:18px}
-.btn{min-height:54px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:17px;padding:0 16px;cursor:pointer;transition:transform 100ms ease-out}
+.btn{min-height:54px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:17px;text-align:center;padding:0 16px;cursor:pointer;transition:transform 100ms ease-out}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -115,7 +115,7 @@ blockquote{margin-top:14px;font:600 17px/1.75 "Noto Serif KR",serif;letter-spaci
 .trap{margin-top:14px;font-weight:700}
 /* 추천받은 곳을 고르고, 전화해서 그대로 읽을 말 */
 .dial{margin-top:16px;font-size:19px}
-.dial .pick{padding:6px 0 5px}
+.dial .pick{padding:6px 20px 5px 0}
 .dial+div .script{margin-top:20px}
 .script{padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .script span{display:block;text-wrap:balance}

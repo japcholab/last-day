@@ -15,6 +15,8 @@ const span = MEASURED.span; const md = (key) => `${parts(key)[1]}월 ${parts(key
 export const spanLabel = `${md(span.from)}~${md(span.to)} 주, ${span.weeks}주`;
 /** 첫 화면에서 가장 먼저 읽는 말: AI가 어디인지는 묻고 언제인지는 묻지 않은 정도. API 답을 센 수로 만든다. */
 export const claim = `변호사를 추천한 <a href="https://www.genrank.com/ko-kr" aria-label="AI ${MEASURED.ais.length}곳의 답 ${comma(MEASURED.law.total)}편, 출처 GenRank.com">AI ${MEASURED.ais.length}곳의 답 ${comma(MEASURED.law.total)}편</a> 중 어느 지역인지는 ${comma(MEASURED.law.where)}편이 물었지만, <b>언제 있었던 일인지는 ${MEASURED.law.when}편</b>만 물었어요. 그 날짜를 하루 한 장씩 알려 드려요.`;
+/** 맨 위에 적은 편수가 어떤 질문의 답인지. */
+export const basis = `맨 위의 ${comma(MEASURED.law.total)}편은 기한이 2년 이상인 변호사 질문 ${LONG.length - 1}개의 답이에요.`; // 세무사 질문 하나는 따로 센다.
 /** 아직 날짜를 고르지 않은 사람에게: 무엇을 눌러 어떤 날을 넣는지. */
 export const startText = (item) => `날짜를 눌러 바꿔 주세요. ${item.start}`;
 const STALE_DAYS = 13;
@@ -180,11 +182,11 @@ function pastWeeks(item) {
   const all = add(item.weeks);
   return `<p class="weeks">최근 ${item.weeks.length}주를 합치면 답 ${all.total}편 중 ${all.said ? `${all.said}편이 정확한 기한을 말했어요` : '한 편도 정확한 기한을 말하지 않았어요'}.</p>`;
 }
+/** 여섯 편 중 다섯 편을 '5편만'이라고 적지 않는다. */
+export const only = (said, total, unit = '편') => `${said}${unit}${said > total / 2 ? '이' : '만'}`;
 export function answerBlock(item) {
   const said = item.said === 0 ? '한 편도 몇 년, 며칠인지 말하지 않았어요.' : item.said === item.total ? `${item.total}편 모두 정확한 기한을 말했어요.` : `${only(item.said, item.total)} 정확한 기한을 말했어요.`;
   return `${item.ask ? `<p class="ask">“${item.ask}”</p>` : ''}
-/** 여섯 편 중 다섯 편을 '5편만'이라고 적지 않는다. */
-export const only = (said, total, unit = '편') => `${said}${unit}${said > total / 2 ? '이' : '만'}`;
   <p class="said">${six(item.said, item.total)}<span>AI 답 ${item.total}편 중 ${said}</span></p>
   ${whoSaid(item)}${pastWeeks(item)}
   <p class="src"><a href="${genrank(item.slug)}">GenRank.com에서 답 전체 읽기</a> · ${weekLabel}</p>`;
@@ -226,6 +228,9 @@ const HANGUL = 0xac00; const FINALS = 28;
 const closed = (name) => { const at = name.charCodeAt(name.length - 1) - HANGUL; return at >= 0 && at % FINALS > 0; }; // 받침으로 끝나는 말
 const topic = (name) => `${name}${closed(name) ? '은' : '는'}`;
 const listed = (names) => names.reduce((all, name) => `${all}${closed(all) ? '과' : '와'} ${name}`);
+/** 사진첩은 3년으로 세므로, 3년이 아닌 일은 언제까지인지 함께 알린다. */
+const isUrgent = (item) => Boolean(item.days) || item.months < YEAR_MONTHS;
+export const notUsualText = `${topic(CASES.filter(isUrgent).map((c) => c.name).join(', '))} 90일이나 3개월이라 훨씬 먼저 끝나요. ${CASES.filter((c) => !isUrgent(c) && !isUsual(c)).map((c) => `${topic(c.name)} ${periodOf(c)}`).join(', ')}이에요. 사진을 누른 뒤 무슨 일인지 골라 주세요.`;
 const ALWAYS = 0.8; // 열에 여덟 넘게 물으면 늘 묻는다고 본다.
 const share = (w) => (w.total ? w.where / w.total : 0);
 /** 잰 주 사이에 '어느 지역인지' 묻기 시작한 AI와, 그때부터 줄곧 물은 첫 주. 그런 AI가 없으면 null. */
