@@ -1,5 +1,5 @@
 import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
-import { CASES } from './cases.js';
+import { CASES, namesFor } from './cases.js';
 import { LENGTHS } from './questions.js';
 import { exampleOf, findDeadlineTalk, findExactDeadline, longDate, solve, weekdayName } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
@@ -17,7 +17,8 @@ let today = todayKey();
 let item = CASES.find((c) => c.id === document.body.dataset.case) || CASES[0];
 let base = exampleOf(item, today);
 let isExample = true;
-let firm; // 추천받은 곳. AI가 이번 주에 댄 이름에서 고른다.
+const firmBy = (slug) => namesFor(item).find((n) => n.slug === slug);
+let firm = firmBy(new URLSearchParams(location.search).get('firm')); // 추천받은 곳. AI가 이번 주에 댄 이름에서 고르고, 로펌 쪽(/firm/…)에서 넘어오면 골라 둔다.
 let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine': 내 일의 마지막 날
 let day = document.body.dataset.day || today;
 const isHome = mode === 'day' && !document.body.dataset.day; // 첫 화면. 제목이 오늘에 맞춰 바뀐다.
@@ -51,7 +52,7 @@ function draw(tear) {
   $('#start').textContent = isExample ? startText(item) : item.start;
   const year = $('#year'); if (year && !yearEndText(today)) year.remove(); else if (year) year.innerHTML = yearEndText(today);
   $('#answer').innerHTML = answerBlock(item);
-  if (!item.names.includes(firm)) firm = undefined;
+  firm = firmBy(firm?.slug);
   $('#call').innerHTML = callBlock(item, base, r, firm);
   $('#law').innerHTML = lawBlock(item);
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
@@ -82,7 +83,7 @@ function drawMine() {
 }
 function touchSeen() { const l = store.read(); if (l.length) store.write(l.map((x) => ({ ...x, seen: solve(CASES.find((c) => c.id === x.id), x.base, today).left }))); }
 
-function goMine() { mode = 'mine'; draw(true); $('.wall').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
+function goMine() { mode = 'mine'; toast.classList.remove('show'); draw(true); $('.wall').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
 $('#find').addEventListener('click', goMine);
 const tear = () => { day = addDays(day, 1); draw(true); };
 $('#tear').addEventListener('click', tear);
@@ -158,7 +159,7 @@ $('#call').addEventListener('click', async (e) => {
 });
 $('#call').addEventListener('change', (e) => {
   if (e.target.id !== 'firm') return;
-  firm = item.names.find((n) => n.slug === e.target.value); $('#firm-text').textContent = firm?.name || PICK_FIRM; $('#call-text').innerHTML = callText(item, base, solve(item, base, today), firm);
+  firm = firmBy(e.target.value); $('#firm-text').textContent = firm?.name || PICK_FIRM; $('#call-text').innerHTML = callText(item, base, solve(item, base, today), firm);
 });
 $('#steps').addEventListener('change', () => {
   const done = [...document.querySelectorAll('[data-step]:checked')].map((x) => Number(x.dataset.step)); const list = store.read(); const i = list.findIndex((x) => x.id === item.id && x.base === base);
@@ -186,4 +187,4 @@ $('#date').max = today; $('#date').value = base; $('#case').value = item.id;
 function showSource(text) { $('#stale')?.remove(); if (!text) return; $('#legend').insertAdjacentHTML('afterend', '<p class="stale" id="stale"></p>'); $('#stale').textContent = text; }
 const readStatus = () => fetch(`${root}data/status.json`, { cache: 'no-store', signal: AbortSignal.timeout(GIVE_UP_MS) });
 watchSource({ read: readStatus, show: showSource, text: sourceText, stale: staleText(today) });
-draw(false); drawMine(); if (saved.length) touchSeen();
+draw(false); drawMine(); if (saved.length) touchSeen(); if (firm) say(`${firm.name}에 전화할 말을 준비했어요. 날짜를 골라 주세요.`);

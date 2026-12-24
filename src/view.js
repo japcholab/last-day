@@ -130,7 +130,7 @@ export function callLines(item, base, r, firm) {
   const last = r.left >= 0 && r.left < YEAR_DAYS ? `${nextYear ? '내년 ' : ''}${shortDate(r.last)}` : `${longDate(r.last)} ${weekdayName(r.last)}`; // 1년 안이면 말로 할 때처럼 해를 숫자로 붙이지 않는다.
   return [...(firm ? [`안녕하세요, ${spoken(firm.name)} 맞지요?`] : []), `${longDate(base)}에 ${item.phrase}.`, `제가 센 마지막 날은 ${last}${r.left < 0 ? '이라 이미 지났어요.' : '이에요.'}`, r.left < 0 ? '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?' : `${by} 맡아 주실 수 있을까요?`];
 }
-const brandPage = (slug) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`; const categoryPage = (slug = 'services-legal') => `https://www.genrank.com/ko-kr/c/${slug}`;
+export const brandPage = (slug) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(slug)}`; export const categoryPage = (slug = 'services-legal') => `https://www.genrank.com/ko-kr/c/${slug}`;
 /** 소리 내어 부를 이름: 괄호 속 소속이나 '(유한)'은 빼고, 사람 이름이면 그 사무실로 부른다. */
 const spoken = (name) => name.replace(/\s*\([^)]*\)/g, '').trim().replace(/변호사$/, '변호사님 사무실');
 /** 추천받은 곳을 고르면 바뀌는 부분: 전화할 말, 그 이름의 GenRank.com 쪽. */
@@ -141,16 +141,16 @@ export function callText(item, base, r, firm) {
 }
 /** 이름은 GenRank.com의 답(entities)에서, 날짜는 이 일력에서 와서 전화 한 통으로 이어진다. */
 export function callBlock(item, base, r, firm) {
-  const names = item.names || [];
+  const heard = item.names || []; const names = firm && !heard.includes(firm) ? [firm, ...heard] : heard; // 같은 일을 다르게 물은 질문에서 나온 이름으로 넘어오면 맨 앞에 더한다.
   const pick = names.length ? `<p class="say dial no-print"><span class="pick"><span id="firm-text">${escapeHtml(firm?.name || PICK_FIRM)}</span><select id="firm" aria-label="AI가 댄 변호사와 로펌 가운데 추천받은 곳"><option value="">${PICK_FIRM}</option>${names.map((n) => `<option value="${escapeHtml(n.slug)}"${n === firm ? ' selected' : ''}>${escapeHtml(n.name)}</option>`).join('')}</select></span>에 전화해서</p>` : '';
   return `<p class="lead">이번 주 이 일로 변호사를 추천해 달라고 하자, AI ${item.total}곳이 변호사와 로펌 <b>${item.firms}곳</b>의 이름을 댔어요. 언제까지인지 말한 답은 ${item.said ? `${item.said}편이에요` : '없었어요'}. ${names.length ? '추천받은 곳을 골라 이 말부터 하세요' : '누구에게 전화하든 이 말부터 하세요'}.</p>
 ${pick}<div id="call-text">${callText(item, base, r, firm)}</div>`;
 }
 /** 질문 쪽에 적는 이름: 순위가 아니라 가나다순이고, 누르면 GenRank.com의 그 이름 쪽이 열린다. */
-export function namesBlock(q) {
+export function namesBlock(q, more = '') {
   if (!q.names?.length) return '';
   return `<h2>이름은 몇 곳을 댔을까요?</h2><p class="lead">이번 주 답 ${q.total}편이 댄 ${q.slug.includes('-tax-') ? '세무사와 세무법인' : '변호사와 로펌'}은 <b>${q.names.length}곳</b>이에요. 기한을 말한 답은 ${q.said ? `${q.said}편이에요` : '없었어요'}.</p>
-<details class="more"><summary>이름 ${q.names.length}곳 보기</summary><p class="lead">순위가 아니라 가나다순이고, 검증된 추천은 아니에요. 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요.</p><ul class="others">${q.names.map((n) => `<li><a href="${brandPage(n.slug)}">${escapeHtml(n.name)}</a><span>AI ${n.by}곳</span></li>`).join('')}</ul></details>
+<details class="more"><summary>이름 ${q.names.length}곳 보기</summary><p class="lead">순위가 아니라 가나다순이고, 검증된 추천은 아니에요. 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요.</p><ul class="others">${q.names.map((n) => `<li><a href="${brandPage(n.slug)}">${escapeHtml(n.name)}</a><span>AI ${n.by}곳</span></li>`).join('')}</ul>${more}</details>
 <p class="src"><a href="${categoryPage(q.category)}">GenRank.com에서 이 분야 모두 보기</a> · ${weekLabel}</p>`;
 }
 export const six = (n, total = 6) => `<span class="six" role="img" aria-label="답 ${total}편 중 ${n}편">${Array.from({ length: total }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
@@ -167,7 +167,7 @@ export function monthly(item, base, today) {
   return rows && `<div class="monthly"><p>월급마다 마지막 날이 달라요. 오래된 월급부터 한 달씩 사라져요.</p><ul>${rows}</ul></div>`;
 }
 
-const escapeHtml = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const escapeHtml = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /** AI마다 무엇이라고 했는지. 답이 비었거나 측정에 실패한 AI도 숨기지 않는다. */
 function whoSaid(item) {
   if (!item.answers) return '';

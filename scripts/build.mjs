@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
 import { DATA, panelOf, savedWeeks, tally } from './count.mjs';
 import { ACCIDENT_SLUGS, LAWYER_SLUGS, LONG_SLUGS, SHORT_SLUGS, SLUGS } from '../src/questions.js';
-import { aiPage, answerLd, appLd, head, footer, llmsText, questionPage } from './pages.mjs'; import { OWNER } from './notify.mjs';
+import { aiPage, answerLd, appLd, fieldPage, firmPage, head, footer, llmsText, missingPage, pair, questionPage, REVISED } from './pages.mjs'; import { OWNER } from './notify.mjs'; import { fieldsOf, firmsOf, ogName } from './firms.mjs';
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
@@ -40,9 +40,11 @@ try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.w
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
 const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodName, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
 const { AIS } = await load('ais'); const { albumWall, SAMPLES, sortAlbum } = await load('album'); const { noScript } = await load('states');
-const v = await load('view'); const today = todayKey();
+const v = await load('view'); const today = todayKey(); const firms = firmsOf(COUNTED); const fields = fieldsOf(COUNTED);
 /** 사진을 고르기 전의 예시: 그림 여섯 장을 오늘 기준 날짜로 건다. */
 const sampleWall = () => { const back = (ago) => { const [y, m, d] = addDays(today, ago).split('-'); return `${Number(y) - 3}-${m}-${m === '02' && d === '29' ? '28' : d}`; }; return albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: back(s.ago) })), today)); };
+/** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
+const firmList = () => (firms.length ? `<section class="block no-print"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 여러 일에서 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `일 ${f.matters.length}가지` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이고, 검증된 추천은 아니에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. */
 function page(item, { day = null } = {}) {
   const isHome = !item; const home = isHome && !day; item ??= CASES[0]; const at = day || today;
@@ -78,7 +80,7 @@ function page(item, { day = null } = {}) {
 <label class="btn ghost photo" for="photo">날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p></section></div></main>
 <div class="paper">
 ${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => parts[name]).join('\n')}
-<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul></section>
+${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name} ${f.matters.length}가지</a>`).join('')}</p>` : ''}</section>
 <section class="block no-print"><h2>다른 날에 끝나는 기한</h2><ul class="days">${v.nextDays(today, root)}</ul></section>
 </div>
 ${footer(v)}
@@ -88,17 +90,22 @@ ${footer(v)}
 const pages = new Map(); const put = (path, html) => { const dir = join(OUT, path); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'index.html'), html); pages.set(path, html); };
 put('', page(null));
 for (const c of CASES) put(`${c.id}/`, page(c));
-for (const c of COUNTED) put(`q/${c.slug}/`, questionPage({ ...c, ...measured.questions[c.slug] }, { v, site: SITE, og: `${SITE}/og/q-${c.slug}.png`, counted: COUNTED }));
+for (const c of COUNTED) put(`q/${c.slug}/`, questionPage({ trap: CASES.find((k) => k.id === c.caseId)?.trap, ...c, ...measured.questions[c.slug] }, { v, site: SITE, og: `${SITE}/og/q-${c.slug}.png`, counted: COUNTED, firms, fields }));
+const items = new Map(CASES.map((c) => [c.id, c])); const spoken = (item, firm) => { const base = exampleOf(item, today); return { when: longDate(base), lines: v.callLines(item, base, solve(item, base, today), firm) }; };
+const drawn = (name) => `${SITE}/og/${existsSync(`${OUT}/og/${name}.png`) ? name : 'firm'}.png`; // 새 주에 처음 나온 이름은 그림을 아직 그리지 않았다.
+for (const f of firms) put(`firm/${f.slug}/`, firmPage(f, { v, site: SITE, og: drawn(ogName(f)), firms, items, spoken }));
+for (const f of fields) put(`c/${f.id}/`, fieldPage(f, { v, site: SITE, og: drawn(`c-${f.id}`), firms, fields }));
+writeFileSync(`${OUT}/404.html`, missingPage({ v, site: SITE, og: `${SITE}/og/index.png` }));
 const ais = AIS.map((a) => ({ ...a, ...measured.ais?.find((x) => x.model === a.model) })).filter((a) => a.long);
 for (const a of ais) put(`ai/${a.id}/`, aiPage(a, { v, site: SITE, og: `${SITE}/og/ai-${a.id}.png`, counted: COUNTED, ais, span: measured.span }));
 for (let d = FIRST_DAY; d <= addDays(today, DAYS_AHEAD); d = addDays(d, 1)) put(`d/${d}/`, page(null, { day: d }));
 // 쉬는 날 쪽은 다음 평일 쪽과 내용이 같아 검색에 올리지 않는다.
 const listed = [...pages.keys()].filter((p) => !(p.startsWith('d/') && isOffDay(p.slice(2, 12))));
-/** 쪽마다 바뀐 날: 일력과 일마다의 쪽은 매일, 질문과 AI 쪽은 새 답을 센 날, 날짜 쪽은 처음 올린 날과 새 답을 센 날 가운데 늦은 날. */
+/** 쪽마다 바뀐 날: 일력과 일마다의 쪽은 매일, AI 쪽은 새 답을 센 날, 질문·이름·분야 쪽은 새 답을 센 날과 글을 고친 날 가운데 늦은 날, 날짜 쪽은 처음 올린 날과 새 답을 센 날 가운데 늦은 날. */
 const counted = todayKey(new Date(savedWeeks()[0].countedAt)); const later = (...days) => days.sort().at(-1);
-const changed = (p) => (p.startsWith('d/') ? later(FIRST_DAY, addDays(p.slice(2, 12), -DAYS_AHEAD), counted) : /^(q|ai)\//.test(p) ? counted : today);
-writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${SITE}/${p}</loc><lastmod>${changed(p)}</lastmod></url>`).join('')}</urlset>`);
-writeFileSync(`${OUT}/llms.txt`, llmsText({ site: SITE, cases: CASES, counted: COUNTED, questions: measured.questions, period: (c) => periodName(c.months), span: v.spanLabel }));
+const changed = (p) => (p.startsWith('d/') ? later(FIRST_DAY, addDays(p.slice(2, 12), -DAYS_AHEAD), counted) : p.startsWith('ai/') ? counted : /^(q|firm|c)\//.test(p) ? later(counted, REVISED) : today);
+writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${listed.map((p) => `<url><loc>${SITE}/${encodeURI(p)}</loc><lastmod>${changed(p)}</lastmod></url>`).join('')}</urlset>`);
+writeFileSync(`${OUT}/llms.txt`, llmsText({ site: SITE, cases: CASES, counted: COUNTED, questions: measured.questions, fields, period: (c) => periodName(c.months), span: v.spanLabel }));
 writeFileSync(`${OUT}/${OWNER}.txt`, OWNER);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`쪽 ${pages.size}개(일 ${CASES.length}, 질문 ${COUNTED.length}, AI ${ais.length}, 날짜 ${[...pages.keys()].filter((p) => p.startsWith('d/')).length}), 답은 API로 받은 ${measured.week} 주`);
+console.log(`쪽 ${pages.size}개(일 ${CASES.length}, 질문 ${COUNTED.length}, 분야 ${fields.length}, 로펌 ${firms.length}, AI ${ais.length}, 날짜 ${[...pages.keys()].filter((p) => p.startsWith('d/')).length}), 답은 API로 받은 ${measured.week} 주`);

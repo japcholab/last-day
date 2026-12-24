@@ -1,10 +1,10 @@
-// 사건마다 공유 그림(1200x630)을 그린다. 실행: PLAYWRIGHT_FROM=<playwright가 설치된 폴더/> node scripts/og.mjs [그림 이름 하나] (먼저 build와 serve)
+// 사건마다 공유 그림(1200x630)을 그린다. 실행: PLAYWRIGHT_FROM=<playwright가 설치된 폴더/> node scripts/og.mjs [그림 이름의 앞부분, 예: firm] (먼저 build와 serve)
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
-import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js'; import { periodName } from '../dist/js/core.js'; import { six, spanLabel, weekLabel } from '../dist/js/view.js';
+import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js'; import { periodName } from '../dist/js/core.js'; import { six, spanLabel, weekLabel } from '../dist/js/view.js'; import { fieldsOf, firmsOf, ogName, spread } from './firms.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 mkdirSync('assets/og', { recursive: true }); const b = await chromium.launch();
 const AT_ONCE = 6; const jobs = []; // 그림을 모아 두었다가 창 여섯 개에서 나눠 그린다.
-const only = process.argv[2]; const paint = (file, html) => { if (!only || file === only) jobs.push({ file, html }); };
+const only = process.argv[2]; const paint = (file, html) => { if (!only || file.startsWith(only)) jobs.push({ file, html }); };
 const allWeeks = `${spanLabel} 측정`; // 여러 주를 더한 수에는 기간을 적는다. 일 쪽의 여섯 칸만 가장 최근 주 값이다.
 const said = (c) => (c.said === 0 ? '한 곳도 말하지 않았어요' : c.said === c.total ? `${c.total}곳 모두 말했어요` : `${c.said}곳만 말했어요`);
 for (const c of [null, ...CASES]) {
@@ -16,12 +16,16 @@ for (const c of [null, ...CASES]) {
 /** 질문, AI, 날짜 쪽의 그림: 왼쪽에 한 문장, 오른쪽에 큰 글자 한 장. */
 const card = (file, small, big, line, word, foot, color = 'ink') => {
   paint(file, `<div style="width:1200px;height:630px;background:#e9b52e;display:grid;grid-template-columns:1fr 410px;gap:60px;padding:64px 72px;align-items:center">
-<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:${small.length > 9 ? 62 : 76}px;margin:22px 0 26px">${small}</h1><div style="font-size:31px;line-height:1.5">${line}</div><p style="font-size:20px;margin-top:40px">GenRank.com, ${allWeeks}</p></div>
+<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:${small.length > 9 ? 62 : 76}px;margin:22px 0 26px">${small}</h1><div style="font-size:31px;line-height:1.5">${line}</div><p style="font-size:20px;margin-top:40px">GenRank.com, ${foot || allWeeks}</p></div>
 <div><div class="bind"></div><div class="sheet ${color}" style="padding:26px 24px"><p class="sheet-day" style="font-size:${big.length > 2 ? 118 : 190}px;font-family:'Abril Fatface','Noto Serif KR',serif;font-weight:900;white-space:nowrap;line-height:1.35">${big}</p><p class="sheet-week" style="font-size:30px;letter-spacing:0;text-indent:0">${word}</p></div><div id="stack" style="height:32px"></div></div></div>`);
 };
 const { law, ais } = MEASURED;
 for (const c of COUNTED) { const { all } = MEASURED.questions[c.slug]; card(`q-${c.slug}`, c.name, c.period, `AI 답 ${all.total}편 중<br><b>기한을 말한 답은 ${all.said}편</b>`, '안에 움직이세요', ''); }
 for (const a of AIS) { const x = ais.find((y) => y.model === a.model); if (x) card(`ai-${a.id}`, `${a.model} 답에 기한이 있었을까요?`, String(x.law.said), `변호사를 추천한 답 ${x.law.total}편 중<br><b>2년 이상인 기한을 말한 답은 ${x.law.said}편</b>`, `${x.law.total}편 중`, ''); }
+const shortest = (f) => (spread(f.matters).one ? '안에 움직이세요' : '가장 짧은 기한');
+for (const f of fieldsOf(COUNTED)) card(`c-${f.id}`, `${f.name}의 마지막 날 ${f.matters.length}가지`, f.matters[0].period, `기한은 ${spread(f.matters).short}<br><b>AI 답 ${f.total}편 중 ${f.said}편이 말했어요</b>`, shortest(f), '');
+card('firm', '추천받은 곳에 전화하기 전에', '언제', '이름은 들었어도<br><b>마지막 날은 일마다 달라요</b>', '까지인지 보세요', weekLabel); // 새 주에 처음 나와 아직 그림이 없는 이름
+for (const f of firmsOf(COUNTED)) card(ogName(f), `${f.name}에 전화하기 전에`, f.matters[0].period, `AI가 이름을 댄 일 ${f.matters.length}가지<br><b>기한은 ${spread(f.matters).short}</b>`, shortest(f), weekLabel);
 for (let d = 1; d <= 31; d += 1) card(`day-${d}`, `${d}일 밤 12시에 끝나는 기한`, String(d), `변호사를 추천한 AI 답 ${law.total}편 중<br><b>‘언제’를 물은 답은 ${law.when}편</b>`, '밤 12시까지', '');
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('http://localhost:4173/', { waitUntil: 'load' });

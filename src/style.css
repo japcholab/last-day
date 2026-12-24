@@ -141,6 +141,12 @@ blockquote{margin-top:14px;font:600 17px/1.75 "Noto Serif KR",serif;letter-spaci
 textarea{display:block;width:100%;min-height:128px;margin:14px 0 10px;padding:14px;border:2px solid var(--ink);background:#fff;border-radius:0;resize:vertical}
 #paste-out{margin-top:16px}
 .line{margin-top:10px;background:none;border:0;border-bottom:2px solid var(--ink);padding:4px 0;font-weight:700;cursor:pointer;min-height:44px}
+/* 한 줄에 주소 둘: 왼쪽은 이 일력, 오른쪽은 GenRank.com */
+.pairs{list-style:none;padding:0;margin-top:12px}
+.pairs li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--edge)}
+.pairs li>a{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:56px;padding:7px 0;line-height:1.4;text-decoration:none}
+.pairs b{text-decoration:underline;text-underline-offset:3px}
+.pairs small{font-size:13px;font-weight:400;color:var(--soft);line-height:1.5}
 .others{list-style:none;padding:0;margin-top:10px}
 .others li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--edge)}
 .others a{display:flex;align-items:center;flex:1;min-height:48px}

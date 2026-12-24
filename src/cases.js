@@ -1,4 +1,4 @@
-// 기한과 조문은 2026-12-22 국가법령정보센터 현행 원문으로 확인했다(상속은 2026-11-10).
+// 기한과 조문은 2026-12-22 국가법령정보센터 현행 원문으로 확인했다(상속은 2026-11-10, 행정심판·산재 재심사·경정청구의 주의할 점은 2026-12-25).
 // said, total: GenRank.com 답 중 기한을 말한 답과 전체 답의 수. measured.js는 build가 data/weeks에서 만든다.
 import { MEASURED } from './measured.js';
 export const WEEK = MEASURED.week;
@@ -73,8 +73,8 @@ export const CASES = LIST.map((c) => ({ ...c, ...measured(c.slug) }));
 export const COUNTED = [
   { name: '상속포기·한정승인', period: '3개월', slug: 'legal-estate-best-renunciation', law: '민법 제1019조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제1019조', from: '상속이 시작된 걸 안 날', caseId: 'inherit' },
   { name: '부당해고', period: '3개월', slug: 'labor-lawyers-unfair-dismissal-cases-ko', law: '근로기준법 제28조 제2항', lawUrl: 'https://www.law.go.kr/법령/근로기준법/제28조', from: '해고된 날', caseId: 'dismissal' },
-  { name: '학교폭력 행정심판', period: '90일', slug: 'legal-school-violence-best-general-4', law: '행정심판법 제27조', lawUrl: 'https://www.law.go.kr/법령/행정심판법/제27조', from: '처분이 있음을 안 날' },
-  { name: '산재 불승인', period: '90일', slug: 'legal-labor-best-industrial-accident', law: '산업재해보상보험법 제103조 제3항', lawUrl: 'https://www.law.go.kr/법령/산업재해보상보험법/제103조', from: '보험급여 결정이 있음을 안 날' },
+  { name: '학교폭력 행정심판', period: '90일', slug: 'legal-school-violence-best-general-4', law: '행정심판법 제27조', lawUrl: 'https://www.law.go.kr/법령/행정심판법/제27조', from: '처분이 있음을 안 날', trap: '몰랐더라도 처분이 있었던 날부터 180일이 지나면, 정당한 사유가 없는 한 청구하지 못해요.' },
+  { name: '산재 불승인', period: '90일', slug: 'legal-labor-best-industrial-accident', law: '산업재해보상보험법 제103조 제3항', lawUrl: 'https://www.law.go.kr/법령/산업재해보상보험법/제103조', from: '보험급여 결정이 있음을 안 날', trap: '심사 결과에도 따르기 어려우면, 그 결정을 안 날부터 90일 안에 재심사를 청구할 수 있어요.' },
   { name: '임금체불', period: '3년', slug: 'legal-labor-best-unpaid-wages', law: '근로기준법 제49조', lawUrl: 'https://www.law.go.kr/법령/근로기준법/제49조', from: '원래 월급날', caseId: 'wage' },
   { name: '통상임금', period: '3년', slug: 'legal-labor-best-unpaid-wages-2', law: '근로기준법 제49조', lawUrl: 'https://www.law.go.kr/법령/근로기준법/제49조', from: '덜 받은 월급의 월급날', caseId: 'wage' },
   { name: '상가 권리금', period: '3년', slug: 'legal-realestate-best-general-4', law: '상가건물 임대차보호법 제10조의4 제4항', lawUrl: 'https://www.law.go.kr/법령/상가건물임대차보호법/제10조의4', from: '상가 계약이 끝난 날', caseId: 'premium' },
@@ -86,6 +86,8 @@ export const COUNTED = [
   { name: '전세 보증금', period: '10년', slug: 'legal-realestate-best-general', law: '민법 제162조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제162조', from: '보증금을 돌려받을 수 있게 된 날' },
   { name: '외도 위자료', period: '3년', slug: 'legal-divorce-best-adultery-lawsuit', law: '민법 제766조', lawUrl: 'https://www.law.go.kr/법령/민법/제766조', from: '외도와 상대를 안 날', caseId: 'affair' },
   { name: '보험금', period: '3년', slug: 'legal-personal-injury-best-liability-compensation-4', law: '상법 제662조', lawUrl: 'https://www.law.go.kr/법령/상법/제662조', from: '보험금을 청구할 수 있게 된 날', caseId: 'insurance' },
-  { name: '세금 경정청구', period: '5년', slug: 'professional-accounting-best-tax-refund-2', law: '국세기본법 제45조의2 제1항', lawUrl: 'https://www.law.go.kr/법령/국세기본법/제45조의2', from: '세금 신고 기한이 지난 날' },
+  { name: '세금 경정청구', period: '5년', slug: 'professional-accounting-best-tax-refund-2', law: '국세기본법 제45조의2 제1항', lawUrl: 'https://www.law.go.kr/법령/국세기본법/제45조의2', from: '세금 신고 기한이 지난 날', trap: '세무서가 더 매긴 세금이라면 그 통지를 받은 날부터 3개월 안이에요.' },
 ].map((c) => ({ ...c, ...measured(c.slug) }));
 export const SHORT_COUNT = 4;
+/** 이 일로 전화할 수 있는 이름: 이 일의 질문에서 나온 이름에, 같은 일을 다르게 물은 질문(임금체불과 통상임금 등)에서 나온 이름을 더한다. */
+export const namesFor = (item) => [...item.names, ...COUNTED.filter((c) => c.caseId === item.id && c.slug !== item.slug).flatMap((c) => c.names)];
