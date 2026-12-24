@@ -21,8 +21,12 @@ describe('붙여 넣은 답에 대한 한 줄', () => {
     const slip = slipOf(read(TRAFFIC, { item: null, base: null })); expect(CASES.every((c) => slip.includes(`<option value="${c.id}"`) && slipOf(null).includes(`<option value="${c.id}"`))).toBe(true); expect([slip.includes('<option value="traffic" selected>'), slipOf(null).includes(' selected')]).toEqual([true, false]);
     const again = readPasted(TRAFFIC, { item: wage, base: '2024-01-10' }, TODAY, of('insurance')); expect([again.item.id, again.dated]).toEqual(['insurance', false]); expect(readPasted(TRAFFIC, { item: wage, base: '2024-01-10' }, TODAY, wage).dated).toBe(true);
   });
-  it('기한을 정확히 말했는지, 있다고만 했는지, 없는지를 나누고 추천받은 곳을 누를 수 있게 적는다', () => {
-    const [name] = namesFor(of('traffic')); const said = slipOf(read(`${TRAFFIC} ${name.name}도 있어요. 사고를 안 날부터 3년 안에 청구해야 해요.`, { item: null, base: null })); expect(said.includes('<b>기한이 있어요.</b>') && said.includes(`data-firm="${name.slug}"`)).toBe(true);
+  it('이번 주에 나온 이름이 답에 있으면 누를 수 있게 적고, 없으면 적지 않는다', () => {
+    const found = read(TRAFFIC, { item: null, base: null }); expect(slipOf({ ...found, firms: [{ name: '법무법인 마중', slug: 'a', by: 1 }] }).includes('data-firm="a"')).toBe(true); expect(slipOf({ ...found, firms: [] }).includes('data-firm')).toBe(false);
+    for (const name of namesFor(of('traffic')).slice(0, 1)) expect(slipOf(read(`${TRAFFIC} ${name.name}도 있어요.`, { item: null, base: null })).includes(`data-firm="${name.slug}"`)).toBe(true); // 이름이 하나도 없는 주도 있을 수 있다.
+  });
+  it('기한을 정확히 말했는지, 있다고만 했는지, 없는지를 나눈다', () => {
+    expect(slipOf(read(`${TRAFFIC} 사고를 안 날부터 3년 안에 청구해야 해요.`, { item: null, base: null })).includes('<b>기한이 있어요.</b>')).toBe(true);
     expect(slipOf(read(`${TRAFFIC} 소멸시효에 유의하세요.`, { item: null, base: null })).includes('기한이 있다고만 했어요')).toBe(true); expect(slipOf(read(TRAFFIC, { item: null, base: null })).includes('이 답에는 마지막 날이 없어요')).toBe(true);
   });
 });
