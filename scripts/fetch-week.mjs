@@ -1,7 +1,9 @@
 // 새로 끝난 측정 주의 답을 받아 센다. 실행: npm run connect (최근 1주) / npm run connect:weeks (최근 12주까지)
+// 매일 밤 작업은 --goods를 붙여 물건을 추천한 답도 받는다. 질문이 많아 하루 횟수를 거의 다 쓰므로, 연결만 확인할 때는 받지 않는다.
 import { existsSync } from 'node:fs'; import { join } from 'node:path';
 import { completedWeeks, createClient } from './genrank.mjs';
 import { countWeek, DATA, writeJson } from './count.mjs';
+import { updateGoods } from './goods.mjs';
 import { SLUGS } from '../src/questions.js';
 const count = Number(process.argv.find((a) => a.startsWith('--weeks='))?.slice(8) || 1);
 const status = (extra) => writeJson(join(DATA, 'status.json'), { checkedAt: new Date().toISOString(), ...extra });
@@ -28,6 +30,8 @@ try {
     console.log(`  ${week} 주: 질문 ${SLUGS.length}개를 받아서 셌어요.`);
   }
   status({ ok: true, week: weeks[0] });
+  // 물건 답을 받지 못해도 변호사 답과 연결 상태는 그대로 둔다. 화면에는 물건 답을 받은 주를 따로 적는다.
+  if (process.argv.includes('--goods')) console.log(`  ${await updateGoods(client, weeks[0]).catch((e) => `물건 답을 받지 못했어요(${e.code || e.message}). 다음 날 다시 받아요.`)}`);
   console.log(`요청 ${client.requests}번. 오늘 남은 횟수 ${client.left.day ?? '확인 못 함'}, 이번 달 남은 횟수 ${client.left.month ?? '확인 못 함'}`);
 } catch (e) {
   const code = e.code || 'UNKNOWN';
