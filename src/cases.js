@@ -1,10 +1,17 @@
-// 기한과 조문은 2026-12-22 국가법령정보센터 현행 원문으로 확인했다(상속은 2026-11-10, 전세 보증금·산재·학교폭력과 경정청구의 주의할 점은 2026-12-25).
+// 기한과 조문은 2026-12-22 국가법령정보센터 현행 원문으로 확인했다(상속은 2026-11-10, 택배 반품·전세 보증금·산재·학교폭력과 경정청구의 주의할 점은 2026-12-25).
 // months: 달로 세는 기한, days: 날로 세는 기한. 한 일에 하나만 적는다.
 // said, total: GenRank.com 답 중 기한을 말한 답과 전체 답의 수. measured.js는 build가 data/weeks에서 만든다.
 import { MEASURED } from './measured.js';
 export const WEEK = MEASURED.week;
 const measured = (slug) => MEASURED.questions[slug];
 const LIST = [
+  // goods: 물건을 추천한 답에서 센 일. 질문 하나가 아니라 물건 분야 전체의 답이라 slug가 없고, 변호사 대신 쇼핑몰에 글로 알린다.
+  { id: 'parcel', goods: true, short: '받은 택배의 반품은', row: '받은 택배의 반품', name: '택배 반품', phrase: '쇼핑몰에서 산 물건을 받았어요', days: 7, from: '택배를 받은 날',
+    start: '택배를 받은 날을 넣어요.', right: '마음이 바뀌어도 반품할 수 있는 마지막 날',
+    law: '전자상거래법 제17조 제1항', lawUrl: 'https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률/제17조',
+    text: '제13조제2항에 따른 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일',
+    trap: '상자를 열어 확인한 것은 괜찮지만, 입거나 써서 값이 크게 떨어지면 반품하지 못할 수 있어요. 개인에게 산 중고에는 이 7일이 없고, 쇼핑몰이 더 길게 정했으면 그날까지예요.',
+    steps: ['물건과 상자, 붙어 온 표를 그대로 두기', '쇼핑몰에 반품한다고 글로 남기기', '물건을 보내고 송장 번호 적어 두기'], tel: ['1372', '소비자상담센터'] },
   { id: 'wage', short: '못 받은 월급은', row: '월급날에 못 받은 월급', name: '못 받은 월급', phrase: '월급을 못 받았어요', months: 36, example: '2024-01-10',
     slug: 'legal-labor-best-unpaid-wages', ask: '임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘',
     start: '못 받은 월급의 원래 월급날을 넣어요.', right: '이 월급을 달라고 할 수 있는 마지막 날', every: true,
@@ -91,7 +98,7 @@ const LIST = [
     trap: '몰랐더라도 처분이 있었던 날부터 180일이 지나면, 정당한 사유가 없는 한 청구하지 못해요. 청구만으로는 처분이 멈추지 않아요.',
     steps: ['처분 통지서와 심의 회의록 받기', '처분을 멈춰야 하면 집행정지도 함께 신청하기', '교육청 행정심판위원회에 청구하기'], tel: ['132', '대한법률구조공단'] },
 ];
-export const CASES = LIST.map((c) => ({ ...c, ...measured(c.slug) }));
+export const CASES = LIST.map((c) => ({ ...c, ...(c.goods ? { names: [], all: MEASURED.goods } : measured(c.slug)) }));
 // 발견: 기한 길이별로 기한을 말한 답의 수. 앞의 넷은 90일이나 3개월, 나머지는 2년 이상.
 export const COUNTED = [
   { name: '상속포기·한정승인', period: '3개월', slug: 'legal-estate-best-renunciation', law: '민법 제1019조 제1항', lawUrl: 'https://www.law.go.kr/법령/민법/제1019조', from: '상속이 시작된 걸 안 날', caseId: 'inherit' },
@@ -113,6 +120,6 @@ export const COUNTED = [
 ].map((c) => ({ ...c, ...measured(c.slug) }));
 export const SHORT_COUNT = 4;
 /** 이 일의 기한을 언제부터 세는지. */
-export const fromOf = (item) => COUNTED.find((c) => c.caseId === item.id).from;
+export const fromOf = (item) => item.from || COUNTED.find((c) => c.caseId === item.id).from;
 /** 이 일로 전화할 수 있는 이름: 이 일의 질문에서 나온 이름에, 같은 일을 다르게 물은 질문(임금체불과 통상임금 등)에서 나온 이름을 더한다. */
 export const namesFor = (item) => [...item.names, ...COUNTED.filter((c) => c.caseId === item.id && c.slug !== item.slug).flatMap((c) => c.names)];

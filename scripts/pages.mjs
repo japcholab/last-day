@@ -2,6 +2,7 @@
 import { ems } from '../src/fit.js'; import { spread } from './firms.mjs';
 export const REVISED = '2026-12-25'; // 질문, 이름, 분야 쪽의 글을 마지막으로 고친 날. 글을 고치면 함께 바꾼다.
 const FONTS = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap';
+export const TAGLINE = '<span class="tag">권리가 끝나는 날을 알려 주는 일력</span>'; // 처음 온 사람이 무엇을 하는 곳인지 어느 쪽에서나 알게 적는다.
 const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** 쪽마다 제목, 설명, 공유 그림, 대표 주소를 따로 적는다. */
@@ -15,15 +16,19 @@ export function head({ title, desc, url, og, root, ld }) {
 export const answerLd = (name, text) => ({ '@type': 'FAQPage', inLanguage: 'ko', mainEntity: [{ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } }] });
 export const appLd = ({ url, desc }) => ({ '@type': 'WebApplication', name: '마지막 날', url, description: desc, inLanguage: 'ko', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, isBasedOn: 'https://www.genrank.com/ko-kr' });
 /** AI가 읽는 한 장(llms.txt): 일마다 기한과 조문, 질문마다 AI가 그 기한을 말한 답의 수. */
-export function llmsText({ site, cases, counted, questions, fields, line, span }) {
+export function llmsText({ site, cases, counted, questions, fields, line, span, goods }) {
   const said = (q) => (q.said ? `${q.total}편 중 ${q.said}편이 말함` : `${q.total}편 중 한 편도 말하지 않음`);
   return `# 마지막 날
 
-> 오늘 밤 12시에 끝나는 법정 기한을 하루 한 장씩 보여 주는 일력. AI가 변호사를 추천하면서 자주 빠뜨리는 날짜를 적어 둔다. 법률 자문이 아니며, 움직이기 전에 132 대한법률구조공단에 확인하도록 안내한다.
+> 오늘 밤 12시에 끝나는 법정 기한을 하루 한 장씩 보여 주는 일력. AI가 물건이나 변호사를 추천하면서 자주 빠뜨리는 날짜를 적어 둔다. 법률 자문이 아니며, 움직이기 전에 132 대한법률구조공단(반품은 1372 소비자상담센터)에 확인하도록 안내한다.
 
 ## 일마다 법에 정해진 마지막 날
 
 ${cases.map((c) => `- [${c.name}](${site}/${c.id}/): ${line(c)} ${c.trap}`).join('\n')}
+
+## 택배 반품을 말한 답
+
+${goods}
 
 ## 질문마다 AI가 이 기한을 말한 답 (GenRank.com, ${span} 측정)
 
@@ -34,11 +39,11 @@ ${counted.map((c) => `- [${c.name}](${site}/q/${c.slug}/): ${c.from}부터 ${c.p
 ${fields.map((f) => `- [${f.name}](${site}/c/${f.id}/): ${f.matters.map((m) => `${m.name} ${m.period}`).join(', ')}`).join('\n')}
 `;
 }
-export const footer = (v) => `<footer><p>법률 자문이 아니에요. 사정에 따라 날짜가 달라질 수 있으니 움직이기 전에 132 대한법률구조공단에 확인하세요.</p><p>날짜는 민법의 기간 계산법으로 셌어요. 첫날은 빼요. 쉬는 날에 끝나면 법은 다음 평일 밤까지 봐 주지만, 내 일에는 그 전 평일을 먼저 적어요.</p><p>AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${v.weekLabel}. 기한을 말했는지는 저희가 셌고 GenRank.com의 발표가 아니에요.</p></footer>`;
+export const footer = (v) => `<footer><p>법률 자문이 아니에요. 사정에 따라 날짜가 달라질 수 있으니 움직이기 전에 132 대한법률구조공단에 확인하세요. 반품은 1372 소비자상담센터가 알려 줘요.</p><p>날짜는 민법의 기간 계산법으로 셌어요. 첫날은 빼요. 쉬는 날에 끝나면 법은 다음 평일 밤까지 봐 주지만, 내 일에는 그 전 평일을 먼저 적어요.</p><p>AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${v.weekLabel}. 기한을 말했는지는 저희가 셌고 GenRank.com의 발표가 아니에요.</p></footer>`;
 
 const bigSheet = (top, big, week, note) => `<div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div class="sheet ink word"><p class="sheet-top"><span>${top[0]}</span><span>${top[1]}</span></p><p class="sheet-day" style="--ems:${ems(big)}">${big}</p><p class="sheet-week">${week}</p><p class="sheet-note">${note}</p></div><div id="stack" aria-hidden="true" style="height:30px"></div></div>`;
 const frame = (parts, v, { h1, one, sheet, go, body }) => `${head(parts)}
-<body class="read"><header><a href="${parts.root}">마지막 날</a></header>
+<body class="read"><header><a href="${parts.root}">마지막 날</a>${TAGLINE}</header>
 <main class="top"><div><h1>${h1}</h1><p class="one">${one}</p></div><div class="right">${sheet}</div><div>${go}</div></main>
 <div class="paper">${body}</div>${footer(v)}</body></html>`;
 

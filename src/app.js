@@ -1,12 +1,13 @@
 import { albumPick, albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
+import { alarmsOf, calendarOf } from './calendar.js';
 import { CASES, namesFor } from './cases.js';
-import { byPeriod, exampleOf, longDate, solve, weekdayName } from './core.js';
+import { byPeriod, exampleOf, longDate, solve } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
 import { readPasted, slipOf } from './pasted.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callLines, callText, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, periodSheet, PICK_FIRM, resultBlock, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
+import { answerBlock, callBlock, callText, callTitle, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, periodSheet, PICK_FIRM, resultBlock, sayLines, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -16,9 +17,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let today = todayKey();
 let item = CASES.find((c) => c.id === document.body.dataset.case) || CASES[0];
 let base = exampleOf(item, today);
-let isExample = true; // 날짜를 아직 고르지 않아 예로 든 날이 적혀 있다.
+let isExample = true; // 날짜를 아직 고르지 않아 먼저 적어 둔 날이 보인다.
 let isPicked = document.body.dataset.mode === 'mine'; // 무슨 일인지 골랐다. 일마다 여는 쪽은 처음부터 정해져 있다.
-const isReady = () => isPicked && !isExample; // 둘 다 골라야 내 마지막 날을 센다. 그 전에는 예로 든 날짜를 내 것처럼 보이지 않는다.
+const isReady = () => isPicked && !isExample; // 둘 다 골라야 내 마지막 날을 센다. 그 전에는 먼저 적어 둔 날짜를 내 것처럼 보이지 않는다.
 const missing = () => missingText(isPicked, !isExample);
 const firmBy = (slug) => namesFor(item).find((n) => n.slug === slug);
 let firm = firmBy(new URLSearchParams(location.search).get('firm')); // 추천받은 곳. AI가 이번 주에 댄 이름에서 고르고, 로펌 쪽(/firm/…)에서 넘어오면 골라 둔다.
@@ -39,7 +40,7 @@ function say(text) { const t = toast; t.textContent = text; t.classList.add('sho
 
 function draw(tear) {
   const r = solve(item, base, today); const mine = mode === 'mine';
-  const ready = mine && isReady(); const next = ready ? { key: r.last, html: sheet(item, r) } : mine ? { key: `period-${item.id}`, html: periodSheet(item) } : { key: `day-${day}`, html: daySheet(day, today) };
+  const ready = mine && isReady(); const next = ready ? { key: r.last, html: sheet(item, r) } : mine ? { key: `period-${item.id}`, html: periodSheet(item) } : { key: `day-${day}`, html: daySheet(day, today, root) };
   const h1 = $('h1'); if (isHome && h1.innerHTML !== homeTitle(today)) h1.innerHTML = homeTitle(today);
   const pad = $('#pad');
   const old = pad.querySelector('.sheet:not(.torn)');
@@ -53,11 +54,11 @@ function draw(tear) {
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : isPicked ? item.start : '다른 일이었다면 눌러 바꾸고, 맞으면 아래를 눌러 주세요.';
-  const year = $('#year'); if (year) { year.innerHTML = yearEndText(today, item); year.hidden = !year.innerHTML; }
-  document.querySelectorAll('[data-matter]').forEach((x) => { x.textContent = item.name; }); const sample = $('#sample'); if (sample) sample.hidden = isPicked; // 고르기 전에는 예로 든 일의 이야기다.
+  const year = $('#year'); if (year) { year.innerHTML = yearEndText(today, isPicked ? item : undefined); year.hidden = !year.innerHTML; }
+  document.querySelectorAll('[data-matter]').forEach((x) => { x.textContent = item.name; }); const sample = $('#sample'); if (sample) sample.hidden = isPicked; // 고르기 전에는 먼저 적어 둔 일의 이야기다.
   $('#answer').innerHTML = answerBlock(item);
   firm = firmBy(firm?.slug);
-  $('#call').innerHTML = callBlock(item, base, r, firm, missing());
+  $('#call-title').textContent = callTitle(item); $('#call').innerHTML = callBlock(item, base, r, firm, missing());
   $('#law').innerHTML = lawBlock(item);
   $('#steps').innerHTML = stepsBlock(item, mineOf()?.done);
   $('#tel').href = `tel:${item.tel[0]}`;
@@ -146,16 +147,11 @@ $('#date').addEventListener('change', (e) => {
 });
 $('#case').addEventListener('change', (e) => { item = CASES.find((c) => c.id === e.target.value); isPicked = true; if (isExample) { base = exampleOf(item, today); $('#date').value = base; } settle(); });
 
-const icsDate = (k) => k.replaceAll('-', '');
 function makeCalendar() {
-  const r = solve(item, base, today);
-  const alarms = [90, 30, 7].filter((n) => n < r.leftWork).map((n) => `BEGIN:VALARM\r\nTRIGGER:-P${n}D\r\nACTION:DISPLAY\r\nDESCRIPTION:${item.name} 마지막 날까지 ${n}일\r\nEND:VALARM`);
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//last-day//KO', 'BEGIN:VEVENT', `UID:${item.id}-${base}@last-day`, `DTSTAMP:${icsDate(today)}T000000Z`,
-    `DTSTART;VALUE=DATE:${icsDate(r.work)}`, `DTEND;VALUE=DATE:${icsDate(addDays(r.work, 1))}`, `SUMMARY:${item.name} 마지막 평일`,
-    `DESCRIPTION:법으로 정해진 마지막 날은 ${longDate(r.last)} ${weekdayName(r.last)}. ${item.law}`, ...alarms, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const r = solve(item, base, today); const ics = calendarOf(item, base, r, today);
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `마지막날-${item.id}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  say(`${longDate(r.work)}을 달력 파일로 만들었어요. 열면 알림까지 들어가요.`);
+  say(`${longDate(r.work)}을 달력 파일로 만들었어요. 열면 ${alarmsOf(r).length ? '알림까지' : '달력에'} 들어가요.`);
 }
 function toggleKeep() {
   const list = store.read(); const has = mineOf();
@@ -165,7 +161,7 @@ function toggleKeep() {
 column.addEventListener('click', (e) => { if (e.target.id === 'cal') makeCalendar(); else if (e.target.id === 'keep') toggleKeep(); });
 $('#call').addEventListener('click', async (e) => {
   if (e.target.id === 'to-date') goTo($('.finder')); if (e.target.id !== 'copy-call') return;
-  try { await navigator.clipboard.writeText(callLines(item, base, solve(item, base, today), firm).join(' ')); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); }
+  try { await navigator.clipboard.writeText(sayLines(item, base, solve(item, base, today), firm).join(' ')); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); }
 });
 $('#call').addEventListener('change', (e) => {
   if (e.target.id !== 'firm') return;

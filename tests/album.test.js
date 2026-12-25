@@ -1,5 +1,5 @@
 import { describe, expect, it } from './expect.js';
-import { albumSummary, albumWall, MAX_PHOTOS, readAlbum, SAMPLES, sortAlbum } from '../dist/js/album.js';
+import { albumSummary, albumWall, MAX_PHOTOS, PARCEL_SAMPLES, readAlbum, SAMPLES, sortAlbum } from '../dist/js/album.js';
 const TODAY = '2026-12-23'; const photo = (day) => ({ day, src: 'blob:x' });
 describe('사진첩에서 끝나는 날 찾기', () => {
   it('끝나는 날이 가까운 사진부터 걸고 지난 사진은 뒤로 보낸다', () => {
@@ -19,5 +19,6 @@ describe('사진첩에서 끝나는 날 찾기', () => {
     const got = await readAlbum(Array.from({ length: MAX_PHOTOS + 20 }, (_, i) => ({ name: String(i) })), read);
     expect(got.length).toBe(MAX_PHOTOS); expect(got[1].day).toBe(null); expect(got[2].file.name).toBe('2'); expect(most <= 8).toBe(true);
   });
+  it('택배는 이레짜리 기한에 맞는 그림을 따로 걸고, 아직 오지 않은 날에 찍은 사진을 걸지 않는다', () => { expect(PARCEL_SAMPLES.every((s) => s.ago <= 7 && s.label && s.art.startsWith('<svg'))).toBe(true); expect(PARCEL_SAMPLES.filter((s) => s.ago < 0).length).toBe(1); });
   it('예시 그림에도 날짜와 설명이 붙는다', () => { const wall = albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: '2024-01-10' })), TODAY)); expect(wall.match(/<li>/g).length).toBe(SAMPLES.length); expect(wall.includes('2024년 1월 10일에 찍은 사진, 급여 명세서. 3년 기한이면 마지막 날은 2027년 1월 10일')).toBe(true); });
 });

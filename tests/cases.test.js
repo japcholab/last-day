@@ -21,10 +21,10 @@ describe('날로 세는 기한과 10년', () => {
   it('질문 표에 적은 기한과 계산기가 세는 기한이 같고, 변호사 질문은 모두 내 날짜로 셀 수 있다', () => { for (const c of COUNTED.filter((x) => x.caseId)) expect([c.name, periodOf(of(c.caseId))]).toEqual([c.name, c.period]); expect(COUNTED.filter((c) => !c.caseId).map((c) => c.slug)).toEqual([TAX_SLUG]); });
 });
 describe('법 조문', () => {
-  it('조문 자리에는 기한이 적힌 법 문장이 나온다', () => CASES.forEach((c) => { expect([c.id, /(\d년|3개월|3월|90일)/.test(c.text) && c.text.endsWith('다.')]).toEqual([c.id, true]); expect(c.text === c.ask || c.text === c.asked).toBe(false); }));
+  it('조문 자리에는 기한이 적힌 법 문장이 나온다', () => CASES.forEach((c) => { expect([c.id, /(\d년|3개월|3월|90일)/.test(c.text) ? c.text.endsWith('다.') : c.text.endsWith('날부터 7일')]).toEqual([c.id, true]); expect(c.text === c.ask || c.text === c.asked).toBe(false); }));
 });
 describe('더 늦게 끝날 수 있는 일', () => {
-  it('날짜가 멈춘다는 말은 법 문장에 시효라고 적힌 일에만 하고, 나머지에는 다른 길을 물어보라고 한다', () => { const passed = { left: -3 }; const say = (word) => CASES.filter((c) => adviceText(passed, c).includes(word)).map((c) => c.id); expect(say('날짜가 멈춘')).toEqual(['wage', 'premium', 'medical', 'traffic', 'affair', 'insurance', 'deposit']); expect(say('다른 길이')).toEqual(['divorce', 'dismissal', 'inherit', 'industrial', 'school']); });
+  it('날짜가 멈춘다는 말은 법 문장에 시효라고 적힌 일에만 하고, 나머지에는 다른 길을 물어보라고 한다', () => { const passed = { left: -3 }; const say = (word) => CASES.filter((c) => adviceText(passed, c).includes(word)).map((c) => c.id); expect(say('날짜가 멈춘')).toEqual(['wage', 'premium', 'medical', 'traffic', 'affair', 'insurance', 'deposit']); expect(say('다른 길이')).toEqual(['divorce', 'dismissal', 'inherit', 'industrial', 'school']); expect(say('설명과 다른 물건이면')).toEqual(['parcel']); });
 });
 describe('AI 답에서 기한 찾기', () => {
   it('폐기한, 제기한은 기한이 아니다', () => { expect(findDeadlineTalk('고정성을 폐기한 이후 소송이 늘었다').length).toBe(0); expect(findDeadlineTalk('소를 제기한 사람').length).toBe(0); });
@@ -41,7 +41,7 @@ describe('센 결과', () => {
   it('로펌 이름 목록은 가장 최근 주에만 남기고 지난 주 파일에는 수와 짧은 인용만 둔다', () => { const [now, ...old] = savedWeeks(); expect(Object.values(now.questions).every((q) => Array.isArray(q.names))).toBe(true); expect(old.filter((w) => Object.values(w.questions).some((q) => q.names || q.category)).map((w) => w.week)).toEqual([]); });
   it('화면의 수는 코드에 적지 않고 data/weeks에서만 온다', () => { for (const f of ['questions', 'cases', 'view', 'app']) expect(/\b(said|where|when|total|named): ?[1-9]/.test(readFileSync(`src/${f}.js`, 'utf8'))).toBe(false); });
   it('표의 순서와 질문 순서가 같다', () => expect(COUNTED.map((c) => c.slug)).toEqual(SLUGS));
-  it('첫 화면의 수와 표의 수가 같다', () => CASES.forEach((c) => { const t = COUNTED.find((x) => x.slug === c.slug); expect([t.said, t.total]).toEqual([c.said, c.total]); }));
+  it('첫 화면의 수와 표의 수가 같다', () => CASES.filter((c) => !c.goods).forEach((c) => { const t = COUNTED.find((x) => x.slug === c.slug); expect([t.said, t.total]).toEqual([c.said, c.total]); }));
 });
 describe('오늘 밤 끝나는 기한', () => {
   const ends = (id, day) => endingOn(CASES, day).find((x) => x.item.id === id)?.bases;

@@ -4,7 +4,10 @@ import { HOLIDAY_YEARS, isOffDay, nextWorkingDay } from './holidays.js';
 const WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 export const weekdayName = (key) => WEEKDAYS[weekday(key)];
 export const longDate = (key) => { const [y, m, d] = parts(key); return `${y}년 ${m}월 ${d}일`; };
+export const monthDay = (key) => { const [, m, d] = parts(key); return `${m}월 ${d}일`; };
 export const shortDate = (key) => { const [, m, d] = parts(key); return `${m}월 ${d}일 ${weekdayName(key)}`; };
+/** 답을 받은 주: '11월 1일~12월 20일 주, 8주'. */
+export const weeksText = ({ from, to, weeks }) => (weeks > 1 ? `${monthDay(from)}~${monthDay(to)} 주, ${weeks}주` : `${monthDay(to)} 주`);
 export const comma = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
 
 /** 기준일부터 센 마지막 날. 90일처럼 날로 정한 기한도 첫날은 빼고 센다(민법 제157조). */
@@ -22,6 +25,7 @@ export function solve(item, base, today) {
 const EXAMPLE_LEFT = 7;
 /** 처음에 보기로 적어 두는 날짜. 마지막 날이 이레 안으로 다가오면 한 달씩 뒤로 옮긴다. 보기가 지난 날이 되면 "지났어요"부터 보이기 때문이다. */
 export function exampleOf(item, today) {
+  if (item.days <= EXAMPLE_LEFT) return endingOn([item], nextWorkingDay(today))[0].bases.at(-1); // 이레짜리를 뒤로 옮기면 아직 오지 않은 날이 된다. 다가오는 밤 12시에 끝나는 날을 적는다.
   const [y, m, d] = parts(item.example); let base = item.example;
   for (let k = 1; solve(item, base, today).left < EXAMPLE_LEFT; k += 1) { const t = shiftMonth(y, m, k); base = dayKey(t.year, t.month, Math.min(d, daysInMonth(t.year, t.month))); }
   return base;

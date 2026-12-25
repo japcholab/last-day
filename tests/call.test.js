@@ -28,9 +28,9 @@ describe('전화할 말', () => {
   it('오늘이 마지막 평일이면 오늘 안에, 지난 뒤에는 날짜가 멈춘 일이 있었는지 묻는다', () => { expect(say(ENDS_SUNDAY, '2027-01-08').at(-1)).toBe('오늘 안에 맡아 주실 수 있을까요?'); expect(say(ENDS_SUNDAY, '2027-01-12').slice(1)).toEqual(['제가 센 마지막 날은 2027년 1월 11일 월요일이라 이미 지났어요.', '그사이 날짜가 멈춘 일이 있었는지 봐 주실 수 있을까요?']); });
   it('시효가 아닌 기한이 지났으면 멈춘 일이 아니라 남은 방법을 묻는다', () => { const fired = CASES.find((c) => c.id === 'dismissal'); expect(callLines(fired, '2026-08-03', solve(fired, '2026-08-03', TODAY)).at(-1)).toBe('다른 방법이 남아 있는지 봐 주실 수 있을까요?'); });
   it('1년 넘게 남은 날은 해까지 말한다', () => expect(say('2025-06-10', TODAY)[1]).toBe('제가 센 마지막 날은 2028년 6월 10일 토요일이에요.'));
-  it('날짜나 일을 고르기 전에는 예로 든 말이라고 먼저 적고, 무엇을 골라야 하는지 알려 주며, 복사는 고른 뒤에 하게 한다', () => {
+  it('날짜나 일을 고르기 전에는 어느 날로 적었는지 먼저 말하고, 무엇을 골라야 하는지 알려 주며, 복사는 고른 뒤에 하게 한다', () => {
     const r = solve(wage, ENDS_SUNDAY, TODAY); const shown = (matter, date) => callText(wage, ENDS_SUNDAY, r, undefined, missingText(matter, date)); const note = (html) => html.slice(0, html.indexOf('<blockquote')).replace(/<[^>]+>/g, '');
-    expect([shown(false, false), shown(true, false), shown(false, true), shown(true, true)].map(note)).toEqual(['예로 든 말이에요. 날짜와 일을 고르면 바뀌어요.', '예로 든 말이에요. 날짜를 고르면 바뀌어요.', '예로 든 말이에요. 무슨 일인지 고르면 바뀌어요.', '']);
+    expect([shown(false, false), shown(true, false), shown(false, true), shown(true, true)].map(note)).toEqual(['2024년 1월 10일의 일로 적어 뒀어요. 날짜와 일을 고르면 바뀌어요.', '2024년 1월 10일의 일로 적어 뒀어요. 날짜를 고르면 바뀌어요.', '못 받은 월급으로 적어 뒀어요. 무슨 일인지 고르면 바뀌어요.', '']);
     expect([shown(true, false), shown(true, true)].map((html) => [html.includes('id="copy-call"'), html.includes('id="to-date"')])).toEqual([[false, true], [true, false]]);
   });
   it('이번 주 답에 이름이 하나도 없으면 고르는 칸을 보이지 않는다', () => { const r = solve(wage, ENDS_SUNDAY, TODAY); const block = callBlock({ ...wage, names: [] }, ENDS_SUNDAY, r); expect(block.includes('id="firm"')).toBe(false); expect(block.includes('누구에게 전화하든 이 말부터 하세요.')).toBe(true); });

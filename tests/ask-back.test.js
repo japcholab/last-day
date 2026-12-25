@@ -1,5 +1,5 @@
 import { describe, expect, it } from './expect.js';
-import { findAskBack } from '../dist/js/ask-back.js'; import { countedBlock, daySheet, endings, genrank, heardLine, sheet, startedAsking, untilAsked } from '../dist/js/view.js'; import { CASES } from '../dist/js/cases.js'; import { solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js';
+import { findAskBack } from '../dist/js/ask-back.js'; import { categoryPage, countedBlock, daySheet, endings, genrank, heardLine, sheet, startedAsking, untilAsked } from '../dist/js/view.js'; import { CASES } from '../dist/js/cases.js'; import { solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js';
 const LAST_WEEK = `${Number(MEASURED.week.slice(5, 7))}월 ${Number(MEASURED.week.slice(8))}일 주`; // 새 주의 답을 받아도 시험이 그대로 통과하게 잰 주에서 만든다.
 const has = (text) => { const f = findAskBack(text); return [Boolean(f.where), Boolean(f.when)]; };
 describe('AI가 되물은 것 세기', () => {
@@ -39,12 +39,12 @@ describe('AI가 묻기 시작한 주', () => {
   it('AI별 주간 수를 더하면 전체와 같다', () => { for (const key of ['where', 'when', 'total']) { expect(MEASURED.law.weeks.reduce((n, w) => n + w[key], 0)).toBe(MEASURED.law[key]); expect(MEASURED.ais.reduce((n, a) => n + a.weeks.reduce((m, w) => m + w[key], 0), 0)).toBe(MEASURED.law[key]); } });
 });
 describe('첫 장의 순서', () => {
-  it('AI가 기한을 자주 빠뜨린 일부터 적는다', () => { const rate = endings('2026-12-22').map(({ item }) => { const { all } = MEASURED.questions[item.slug]; return all.said / all.total; }); expect(rate).toEqual([...rate].sort((a, b) => a - b)); expect(rate.length > 3).toBe(true); });
+  it('AI가 기한을 자주 빠뜨린 일부터 적는다', () => { const rate = endings('2026-12-22').map(({ item }) => Math.round((item.all.said / item.all.total) * 100)); expect(rate).toEqual([...rate].sort((a, b) => a - b)); expect(rate.length > 3).toBe(true); });
 });
 describe('GenRank.com 답으로 가는 길', () => {
-  it('첫 장의 줄마다 8주 답의 수를 글로 적고 자주 빠뜨린 일이 위에 온다', () => { const html = daySheet('2026-12-23', '2026-12-23'); const told = [...html.matchAll(/class="told"><small>AI 답 (\d+)편 중<\/small>알려 준 답 <b>(\d+)편/g)].map((m) => m[2] / m[1]); expect(told.length).toBe(endings('2026-12-23').length); expect(told).toEqual([...told].sort((a, b) => a - b)); });
+  it('첫 장의 줄마다 8주 답의 수를 글로 적고 자주 빠뜨린 일이 위에 온다', () => { const html = daySheet('2026-12-23', '2026-12-23'); const told = [...html.matchAll(/class="told"[^>]*><small>AI 답 ([\d,]+)편 중<\/small><span>알려 준 답 <b>([\d,]+)편/g)].map((m) => Math.round((m[2].replace(',', '') / m[1].replace(',', '')) * 100)); expect(told.length).toBe(endings('2026-12-23').length); expect(told).toEqual([...told].sort((a, b) => a - b)); });
   it('수가 무엇을 센 것인지 줄마다 적고, 따로 머리글을 두지 않는다. 오늘이 아닌 장에는 남은 시간 자리도 없다', () => { expect(daySheet('2026-12-23', '2026-12-23').includes('기한을 말한 AI 답')).toBe(false); expect(daySheet('2026-12-24', '2026-12-23').includes('class="by"')).toBe(false); });
   it('센 숫자 옆에는 언제 잰 답인지도 적는다', () => { expect(sheet(CASES[0], solve(CASES[0], '2026-12-01', '2026-12-23')).includes(LAST_WEEK)).toBe(true); expect(countedBlock('').match(/<\/ul><p class="src">[^<]*/)[0].includes(LAST_WEEK)).toBe(true); });
-  it('내 마지막 날 장마다 AI가 이 기한을 말한 답의 수와 그 질문 링크를 적는다', () => { for (const item of CASES) { const { all } = MEASURED.questions[item.slug]; const html = sheet(item, solve(item, '2026-12-01', '2026-12-23')); expect(html.includes(`href="${genrank(item.slug)}"`)).toBe(true); expect(heardLine(item).includes(`${all.total}편 중`)).toBe(true); expect(heardLine(item).includes(all.said ? `${all.said}편이에요` : '없어요')).toBe(true); } });
+  it('내 마지막 날 장마다 AI가 이 기한을 말한 답의 수와 그 질문 링크를 적는다', () => { for (const item of CASES) { const { all } = item; const html = sheet(item, solve(item, '2026-12-01', '2026-12-23')); expect(html.includes(`href="${item.goods ? categoryPage('products') : genrank(item.slug)}"`)).toBe(true); expect(heardLine(item).includes(`${all.total.toLocaleString('ko-KR')}편 중`)).toBe(true); expect(heardLine(item).includes(all.said ? `${all.said}편이에요` : '없어요')).toBe(true); } });
   it('합쳐 센 숫자 옆에 센 질문이 모두 링크로 있고 그 합이 전체와 같다', () => { const read = countedBlock('').match(/<p class="ask-links">.*?<\/p>/)[0]; const slugs = [...read.matchAll(/ko-kr\/q\/([^"]+)/g)].map((m) => m[1]); expect(slugs.length).toBe(11); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.total, 0)).toBe(MEASURED.law.total); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.where, 0)).toBe(MEASURED.law.where); expect(slugs.reduce((n, s) => n + MEASURED.questions[s].all.when, 0)).toBe(MEASURED.law.when); });
 });

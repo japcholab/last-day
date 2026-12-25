@@ -17,6 +17,8 @@ p,li{text-wrap:pretty}
 main,header,footer{max-width:480px;margin:0 auto;padding:0 24px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:2px;font-size:15px}
 header a{text-decoration:none;font-weight:700;display:flex;align-items:center;min-height:44px}
+.tag{font-size:13px;color:#3b3420}
+header:has(#mine-count:not([hidden])) .tag{display:none}
 h1,h2,h3{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.045em;line-height:1.28;text-wrap:balance}
 h1{font-size:31px;margin-top:14px}
 h2{font-size:25px}
@@ -32,6 +34,7 @@ h3{font-size:20px;margin-top:40px}
 .start{font-size:14px;color:#3b3420;margin-top:4px}
 /* AI가 말했는지 */
 .gap{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:18px;padding-top:14px;border-top:2px solid var(--ink);font-size:15px;line-height:1.6}
+.gap>span:only-child{grid-column:1/-1}
 .gap .six{display:grid;grid-template-columns:repeat(3,15px);margin-top:3px}
 .gap small{font-size:13px;color:#3b3420;white-space:nowrap}
 /* 일력: 이 서비스의 얼굴. 쇠못, 검은 띠, 절취선, 남은 장의 두께까지 그림 없이 CSS로 그린다. */
@@ -64,11 +67,18 @@ h3{font-size:20px;margin-top:40px}
 .rest{color:var(--ink);font-size:14px;line-height:1.5}
 .by{line-height:1.6}
 .ends{list-style:none;padding:0;color:var(--ink)}
-.ends a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;font-weight:700;line-height:1.4;border-bottom:1px solid var(--edge)}
-.ends small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
-.ends li:last-child a{border-bottom:0}
-.ends .told{flex:none;font-size:14px;font-weight:400;text-align:right;white-space:nowrap}
+.ends li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge)}
+.ends li:last-child{border-bottom:0}
+.ends a{display:flex;flex-direction:column;justify-content:center;min-height:56px;line-height:1.4;text-decoration:none}
+.ends small{font-weight:400;font-size:13px;color:var(--soft)}
+.ends .what{flex:1;font-weight:700}
+.ends .told{flex:none;font-size:14px;text-align:right;white-space:nowrap}
+.ends .told span{text-decoration:underline;text-underline-offset:3px}
 .ends .told b{font:900 19px/1.2 "Noto Serif KR",serif}
+/* 더 보기와 출처는 한 줄을 나눠 쓴다. 더 보기를 열면 출처가 늘어난 줄 아래로 내려간다. */
+.foot{position:relative;color:var(--ink)}
+.source{display:flex;align-items:center;justify-content:flex-end;min-height:44px;font-size:14px;color:var(--soft)}
+details:not([open])+.source{position:absolute;right:0;top:0}
 .day details{color:var(--ink);border-top:1px solid var(--edge)}
 .day summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;list-style:none}
 .day details[open] summary{display:none}
