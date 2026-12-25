@@ -21,8 +21,8 @@ export const claim = `물건을 추천한 <a href="${PRODUCTS}" aria-label="AI �
 /** 센 수에서 그 답이 있는 GenRank.com 쪽으로 바로 간다. 수를 적은 문장마다 하나씩 단다. */
 export const source = (url, words) => `<a href="${url}">${words}</a>`;
 const INJURY = categoryPage('services-legal-personal-injury'); // 교통사고와 의료사고 질문이 모인 분야
-/** 맨 위에 적은 편수가 어떤 질문의 답인지. */
-export const basis = `맨 위의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 ${source(PRODUCTS, `질문 ${goods.questions}개`)}의 답이에요.`;
+/** 장에 적은 편수가 어떤 질문의 답인지. 일마다 대표 질문 하나만 세어서, 비슷한 질문을 더한 아래쪽 표와 분모가 다르다. */
+export const basis = `맨 위의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 ${source(PRODUCTS, `질문 ${goods.questions}개`)}의 답이고, 그 아래는 일마다 질문 하나에 AI ${MEASURED.ais.length}곳이 한 답이에요.`;
 /** 물건 답과 변호사 답은 받은 주가 다르다. */
 export const measuredLine = `물건 답은 ${goodsSpan}, 변호사 답은 ${spanLabel} 측정`;
 /** 이 일의 기한을 말했는지 센 답과, 그 답을 읽을 수 있는 GenRank.com 쪽, 답을 받은 주. */
@@ -104,10 +104,10 @@ const USUAL_YEARS = 3; const DECEMBER = 12; const YEAR_MONTHS = 12; // 가장 �
 /** 그해 12월 31일에 끝날 기한이 실제로 끝나는 날. 그날이 쉬는 날이면 다음 해 첫 평일이 된다. */
 const yearsEnd = (year) => dueDay(`${year}-12-31`);
 const isUsual = (item) => item.months === USUAL_YEARS * YEAR_MONTHS;
-/** 12월에만 적는 한 줄: 3년 전 해에 생긴 일은 그해 마지막 장과 함께 모두 끝난다. 기한이 3년이 아닌 일을 골랐으면 적지 않는다. */
+/** 12월에만 적는 한 줄: 3년 전 해부터 세는 기한은 그해 마지막 장과 함께 모두 끝난다. 의료사고나 외도는 나중에 안 날부터 세므로 '생긴 일'이라고 적지 않는다. 기한이 3년이 아닌 일을 골랐으면 적지 않는다. */
 export function yearEndText(today, item) {
   const [y, m] = parts(today); if (m !== DECEMBER || (item && !isUsual(item))) return '';
-  return `<b>${y - USUAL_YEARS}년</b>에 생긴 일이면 ${USUAL_YEARS}년인 기한은 이미 지났거나, 늦어도 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 끝나요.`; // 봄에 생긴 일도 연말까지 남은 것처럼 읽히지 않게 '늦어도'라고 적는다.
+  return `<b>${y - USUAL_YEARS}년</b>부터 세는 ${USUAL_YEARS}년 기한은 이미 지났거나, 늦어도 ${yearsEnd(y) === today ? '오늘' : md(yearsEnd(y))} 밤 12시에 끝나요.`; // 봄에 생긴 일도 연말까지 남은 것처럼 읽히지 않게 '늦어도'라고 적는다.
 }
 /** 이 장과 함께 모두 끝나는 해. 없으면 undefined. */
 const closing = (due) => { const [y] = parts(due); const year = [y, y - 1].find((x) => yearsEnd(x) === due); return year && year - USUAL_YEARS; };
