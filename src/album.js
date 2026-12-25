@@ -24,9 +24,10 @@ export function albumSummary({ alive, past, soon, tonight, noDay }, item = THREE
   const near = tonight ? `<b>${tonight}장</b>이 오늘 밤 끝나요.` : soon ? `<b>${soon}장</b>이 한 달 안에 끝나요.` : alive.length ? `가장 가까운 사진이 <b>${comma(alive[0].left)}일</b> 남았어요.` : `모두 ${periodOf(item)}이 지났어요.`;
   return `날짜가 있는 사진 ${comma(all)}장 중 ${near}${noDay ? ` 날짜가 없는 사진 ${comma(noDay)}장은 뺐어요.` : ''}`;
 }
+/** 여기서 '장'은 사진을 세는 말이다. 남은 날까지 '18장'이라고 적으면 사진 장수로 읽히므로 날수와 끝나는 날을 적는다. */
 const leaf = (p, period) => {
-  const when = p.left < 0 ? '지났어요' : p.left === 0 ? '오늘 밤' : `${comma(p.left)}장`;
-  return `<li><button type="button" class="leaf${p.left < 0 ? ' gone' : p.left <= SOON_DAYS ? ' near' : ''}" data-day="${p.day}" data-from="${p.from || ''}" aria-label="${longDate(p.day)}에 찍은 사진${p.label ? `, ${p.label}` : ''}. ${period} 기한이면 마지막 날은 ${longDate(p.last)}">${p.art || `<img src="${p.src}" alt="" loading="lazy">`}<b>${when}</b><small>${p.last.slice(2).replaceAll('-', '.')}</small></button></li>`;
+  const when = p.left < 0 ? '지났어요' : p.left === 0 ? '오늘 밤' : `${comma(p.left)}일`; const until = `${p.last.slice(2).replaceAll('-', '.')}${p.left < 0 ? '' : '까지'}`;
+  return `<li><button type="button" class="leaf${p.left < 0 ? ' gone' : p.left <= SOON_DAYS ? ' near' : ''}" data-day="${p.day}" data-from="${p.from || ''}" aria-label="${longDate(p.day)}에 찍은 사진${p.label ? `, ${p.label}` : ''}. ${period} 기한이면 마지막 날은 ${longDate(p.last)}">${p.art || `<img src="${p.src}" alt="" loading="lazy">`}<b>${when}</b><small>${until}</small></button></li>`;
 };
 export const albumWall = ({ alive, past }, item = THREE_YEARS) => [...alive, ...past].slice(0, SHOWN).map((p) => leaf(p, periodOf(item))).join('');
 /** 사진에는 날짜만 있고 무슨 일인지는 없다. 일을 고르면 그 기한으로 벽을 다시 건다. */

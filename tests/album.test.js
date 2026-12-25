@@ -10,6 +10,10 @@ describe('사진첩에서 끝나는 날 찾기', () => {
   it('날짜가 하나도 없으면 직접 고르는 길을 알려 준다', () => expect(albumSummary(sortAlbum([photo(null)], TODAY))).toBe('날짜가 남아 있는 사진이 없어요. 아래에서 날짜를 직접 골라 주세요.'));
   it('오늘 밤 끝나는 사진을 가장 먼저 말한다', () => expect(albumSummary(sortAlbum([photo('2023-12-23'), photo('2024-01-10')], TODAY)).includes('<b>1장</b>이 오늘 밤 끝나요')).toBe(true));
   it('무슨 일인지 고르면 그 일의 기한으로 다시 걸고, 글에도 그 기한을 적는다', () => { const item = { name: '산재 불승인', days: 90 }; const album = sortAlbum([{ day: '2026-11-20' }, { day: '2026-08-01' }], '2026-12-25', item); expect([album.alive.map((p) => p.last), album.past.length]).toEqual([['2027-02-18'], 1]); expect(albumWall(album, item).includes('90일 기한이면')).toBe(true); expect(albumSummary({ ...album, alive: [] }, item)).toBe('날짜가 있는 사진 1장 중 모두 90일이 지났어요.'); });
+  it('남은 날은 사진 장수로 읽히지 않게 며칠인지와 언제까지인지로 적는다', () => {
+    const wall = albumWall(sortAlbum([photo('2023-12-23'), photo('2024-01-10'), photo('2020-01-01')], TODAY)); const leaves = [...wall.matchAll(/<b>([^<]+)<\/b><small>([^<]+)<\/small>/g)].map((m) => [m[1], m[2]]);
+    expect(leaves).toEqual([['오늘 밤', '26.12.23까지'], ['18일', '27.01.10까지'], ['지났어요', '23.01.02']]);
+  });
   it('한 장이 망가져도 나머지를 읽고, 고른 순서를 지키고, 500장까지만 읽는다', async () => {
     let reading = 0; let most = 0; const read = async (f) => { reading += 1; most = Math.max(most, reading); await new Promise((d) => setTimeout(d, 0)); reading -= 1; if (f.name === '1') throw new Error('망가진 사진'); return { day: '2024-01-10', from: 'photo' }; };
     const got = await readAlbum(Array.from({ length: MAX_PHOTOS + 20 }, (_, i) => ({ name: String(i) })), read);
