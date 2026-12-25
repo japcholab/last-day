@@ -215,11 +215,12 @@ export function monthly(item, base, today) {
   return rows && `<div class="monthly"><p>월급마다 마지막 날이 달라요. 오래된 월급부터 한 달씩 사라져요.</p><ul>${rows}</ul></div>`;
 }
 
-/** AI마다 무엇이라고 했는지. 답이 비었거나 측정에 실패한 AI도 숨기지 않는다. */
+/** AI마다 무엇이라고 했는지. 기한을 말한 답은 그 말을 하나씩 적고, 말하지 않은 AI는 까닭마다 한 줄에 모은다. 답이 비었거나 측정에 실패한 AI도 숨기지 않는다. */
 function whoSaid(item) {
   if (!item.answers) return '';
-  const line = (a) => (a.status !== 'ok' ? `<span class="none">${emptyAnswer}</span>` : a.said ? `<q>${escapeHtml(a.quote)}</q>` : `<span class="none">${a.vague ? vagueAnswer : noDeadline}</span>`);
-  return `<ul class="who">${item.answers.map((a) => `<li class="${a.said ? 'on' : ''}"><b>${escapeHtml(a.model)}</b>${line(a)}</li>`).join('')}</ul>`;
+  const quiet = new Map(); const spoke = item.answers.filter((a) => a.status === 'ok' && a.said);
+  for (const a of item.answers) if (!spoke.includes(a)) { const why = a.status !== 'ok' ? emptyAnswer : a.vague ? vagueAnswer : noDeadline; quiet.set(why, [...(quiet.get(why) || []), escapeHtml(a.model)]); }
+  return `<ul class="who">${spoke.map((a) => `<li><b>${escapeHtml(a.model)}</b><q>${escapeHtml(a.quote)}</q></li>`).join('')}${[...quiet].map(([why, names]) => `<li class="quiet"><b>${names.join(', ')}</b><span class="none">${why}</span></li>`).join('')}</ul>`;
 }
 function pastWeeks(item) {
   if (!item.weeks || item.weeks.length < 2) return '';

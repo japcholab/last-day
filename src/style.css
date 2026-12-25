@@ -84,8 +84,10 @@ details:not([open])+.source{position:absolute;right:0;top:0}
 .day details[open] summary{display:none}
 .who{list-style:none;padding:0;margin:14px 0 4px;border-top:2px solid var(--ink)}
 .who li{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--edge);font-size:15px;line-height:1.55}
-.who b{font-weight:500}
-.who .on b{font-weight:700}
+.who b{font-weight:700}
+.who .quiet{display:block}
+.who .quiet b{font-weight:500}
+.who .quiet .none{display:block}
 .who .none{color:var(--soft)}
 .who q{quotes:none}
 .weeks{font-size:15px;margin-top:10px}

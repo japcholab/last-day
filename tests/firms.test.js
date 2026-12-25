@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from './expect.js';
 import { fieldsOf, firmsOf, isOffice, ogName, periodDays } from '../scripts/firms.mjs';
-import { CASES, COUNTED, namesFor } from '../dist/js/cases.js'; import { answerBlock, callBlock, gapLine } from '../dist/js/view.js'; import { solve } from '../dist/js/core.js';
+import { CASES, COUNTED, namesFor } from '../dist/js/cases.js'; import { answerBlock, callBlock, gapLine } from '../dist/js/view.js'; import { solve } from '../dist/js/core.js'; import { emptyAnswer, noDeadline, vagueAnswer } from '../dist/js/states.js';
 const named = (...names) => names.map((name) => ({ name, slug: name.replace(/[()\s]+/g, '-'), by: 1 }));
 const asked = (slug, period, names, category = 'services-legal-labor') => ({ slug, name: slug, period, from: '그날', law: '법', names, category, said: 1, total: 6, all: { said: 2, total: 48 } });
 const page = (path) => readFileSync(`dist/${path}index.html`, 'utf8');
@@ -40,6 +40,15 @@ describe('없는 주소', () => {
   it('오늘 장으로 가는 길을 적고, 어느 깊이에서 열려도 주소가 맞는다', () => { const h = readFileSync('dist/404.html', 'utf8'); expect(h.includes('이번 주 AI 답에 나오지 않은 이름')).toBe(true); const inside = [...h.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, u]) => u).filter((u) => !/^https?:|^tel:/.test(u)); expect(inside.length > 3).toBe(true); expect(inside.every((u) => u.startsWith('/'))).toBe(true); });
 });
 describe('질문 쪽의 주의할 점', () => {
+  it('기한을 말하지 않은 AI는 까닭마다 한 줄에 모은다: 같은 말이 여섯 번 되풀이되면 빈 칸처럼 보인다', () => {
+    for (const c of COUNTED) {
+      const list = answerBlock(c).match(/<ul class="who">.*?<\/ul>/s)?.[0]; if (!list) continue; const said = c.answers.filter((a) => a.status === 'ok' && a.said);
+      expect([c.slug, (list.match(/<q>/g) || []).length]).toEqual([c.slug, said.length]); expect([c.slug, c.answers.filter((a) => !list.includes(a.model)).map((a) => a.model)]).toEqual([c.slug, []]); // 숨기는 AI는 없다.
+      for (const why of [noDeadline, vagueAnswer, emptyAnswer]) expect([c.slug, why, list.split(why).length - 1 <= 1]).toEqual([c.slug, why, true]);
+    }
+    const mixed = answerBlock({ slug: 'a', said: 1, total: 3, weeks: [], answers: [{ model: 'GPT', status: 'ok', said: false }, { model: 'Claude', status: 'ok', said: true, quote: '3년 안에' }, { model: 'Gemini', status: 'ok', said: false }, { model: '구글 AI 개요', status: 'empty', said: false }] }).match(/<ul class="who">.*?<\/ul>/s)[0].replace(/<\/li>/g, '|').replace(/<[^>]+>/g, '');
+    expect(mixed).toBe(`Claude3년 안에|GPT, Gemini${noDeadline}|구글 AI 개요${emptyAnswer}|`);
+  });
   it('절반이 넘는 답이 기한을 말했으면 적다는 뜻의 만을 붙이지 않는다', () => { const line = (said, total) => answerBlock({ slug: 'a', said, total, answers: [], weeks: [] }).replace(/<\/?a\b[^>]*>/g, '').match(/<span>AI 답 ([^<]+)<\/span>/)[1]; expect([5, 3, 6, 0].map((said) => line(said, 6))).toEqual(['6편 중 5편이 정확한 기한을 말했어요.', '6편 중 3편만 정확한 기한을 말했어요.', '6편 중 6편 모두 정확한 기한을 말했어요.', '6편 중 한 편도 몇 년, 며칠인지 말하지 않았어요.']); const places = (said) => gapLine({ slug: 'a', said, total: 6 }).match(/<b>([^<]+)<\/b>/)[1]; expect([5, 2].map(places)).toEqual(['5곳이', '2곳만']); });
   it('일마다 적은 주의할 점이 그 일의 질문 쪽과 구조화 데이터에도 있다', () => { for (const c of COUNTED.filter((x) => x.caseId)) { const { trap } = CASES.find((k) => k.id === c.caseId); const h = page(`q/${c.slug}/`); expect([c.slug, h.split(trap).length - 1 >= 2]).toEqual([c.slug, true]); } });
 });
