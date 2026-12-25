@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module'; import { mkdirSync, writeFileSync } from 'node:fs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 const SIZES = [[320, 568], [360, 740], [375, 667], [390, 844], [412, 915], [430, 932]];
-const PAGES = [['첫 화면, 평일', '', '2026-12-24'], ['첫 화면, 쉬는 날', '', '2026-12-26'], ['일: 못 받은 월급', 'wage/'], ['질문: 교통사고', 'q/legal-personal-injury-best-traffic-accident/'], ['질문: 부당해고', 'q/labor-lawyers-unfair-dismissal-cases-ko/'], ['이름: 법무법인 대륜', 'firm/법무법인-대륜/'], ['분야: 노동', 'c/labor/'], ['AI: Claude', 'ai/claude/'], ['날짜: 12월 28일', 'd/2026-12-28/']];
+const PAGES = [['첫 화면, 평일', '', '2026-12-24'], ['첫 화면, 쉬는 날', '', '2026-12-26'], ['일: 택배 반품', 'parcel/'], ['일: 못 받은 월급', 'wage/'], ['질문: 교통사고', 'q/legal-personal-injury-best-traffic-accident/'], ['질문: 부당해고', 'q/labor-lawyers-unfair-dismissal-cases-ko/'], ['이름: 법무법인 대륜', 'firm/법무법인-대륜/'], ['분야: 노동', 'c/labor/'], ['AI: Claude', 'ai/claude/'], ['날짜: 12월 28일', 'd/2026-12-28/']];
 const LIMIT = { tap: 44, font: 13, contrast: 4.5, skew: 1 };
 /** 화면 안에서 실행한다. 문장 속 링크는 누르는 자리 크기를 재지 않는다(WCAG 2.5.8의 예외). */
 function measure() {
@@ -39,7 +39,7 @@ writeFileSync('docs/phone.md', `# 휴대폰에서 잰 값
 
 \`scripts/phone-check.mjs\`가 쪽 ${PAGES.length}가지를 휴대폰 폭 ${SIZES.length}가지로 열어 잰 값입니다. 접어 둔 표도 모두 펼치고 쟀습니다. 문장 속 링크는 WCAG 2.5.8의 예외라 누르는 자리에서 뺐습니다. 기준은 화면과 종이 밖으로 넘침 0px, 글자 ${LIMIT.font}px 이상, 누르는 자리 높이 ${LIMIT.tap}px 이상, 글자 대비 ${LIMIT.contrast}:1 이상, 머리글과 제목의 왼쪽 끝 차이 ${LIMIT.skew}px 이하입니다. ${rows.length}칸 중 **${rows.length - bad.length}칸이 통과**했습니다.
 
-![왼쪽부터 첫 화면, 사진첩 벽, 추천받은 이름으로 찾기, 내 마지막 날, 전화할 말](phone.png)
+![첫 화면, 택배를 받은 날을 골랐을 때, 쇼핑몰에 보낼 글, 사진첩 벽, 추천받은 이름으로 찾기, 로펌에 전화할 말](phone.png)
 
 ## 첫 화면의 배치 (390×844)
 
