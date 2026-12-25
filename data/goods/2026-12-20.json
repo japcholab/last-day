@@ -1,0 +1,127 @@
+{
+ "week": "2026-12-20",
+ "kinds": [
+  {
+   "key": "products-electronics",
+   "questions": 91,
+   "answers": {
+    "Claude": { "total": 91, "talk": 0, "said": 0, "named": 812 },
+    "Gemini": { "total": 91, "talk": 0, "said": 0, "named": 747 },
+    "GPT": { "total": 91, "talk": 1, "said": 0, "named": 282 },
+    "구글 AI 개요": { "total": 91, "talk": 1, "said": 0, "named": 473 },
+    "네이버 AI탭": { "total": 91, "talk": 0, "said": 0, "named": 603 },
+    "네이버 AI 브리핑": { "total": 91, "talk": 0, "said": 0, "named": 381 }
+   }
+  },
+  {
+   "key": "products-home",
+   "questions": 156,
+   "answers": {
+    "Claude": { "total": 156, "talk": 4, "said": 0, "named": 1126 },
+    "Gemini": { "total": 156, "talk": 1, "said": 0, "named": 1086 },
+    "GPT": { "total": 156, "talk": 4, "said": 0, "named": 488 },
+    "구글 AI 개요": { "total": 156, "talk": 3, "said": 0, "named": 784 },
+    "네이버 AI탭": { "total": 156, "talk": 0, "said": 0, "named": 1039 },
+    "네이버 AI 브리핑": { "total": 156, "talk": 0, "said": 0, "named": 530 }
+   }
+  },
+  {
+   "key": "products-fashion",
+   "questions": 108,
+   "answers": {
+    "Claude": { "total": 108, "talk": 2, "said": 0, "named": 947 },
+    "Gemini": { "total": 108, "talk": 0, "said": 0, "named": 1026 },
+    "GPT": { "total": 108, "talk": 0, "said": 0, "named": 442 },
+    "구글 AI 개요": { "total": 108, "talk": 2, "said": 0, "named": 722 },
+    "네이버 AI탭": { "total": 108, "talk": 0, "said": 0, "named": 689 },
+    "네이버 AI 브리핑": { "total": 108, "talk": 1, "said": 0, "named": 643 }
+   }
+  },
+  {
+   "key": "products-beauty",
+   "questions": 146,
+   "answers": {
+    "Claude": { "total": 146, "talk": 1, "said": 0, "named": 1108 },
+    "Gemini": { "total": 146, "talk": 0, "said": 0, "named": 978 },
+    "GPT": { "total": 146, "talk": 1, "said": 0, "named": 437 },
+    "구글 AI 개요": { "total": 146, "talk": 0, "said": 0, "named": 720 },
+    "네이버 AI탭": { "total": 146, "talk": 0, "said": 0, "named": 1042 },
+    "네이버 AI 브리핑": { "total": 146, "talk": 0, "said": 0, "named": 675 }
+   }
+  },
+  {
+   "key": "products-baby",
+   "questions": 104,
+   "answers": {
+    "Claude": { "total": 104, "talk": 2, "said": 0, "named": 884 },
+    "Gemini": { "total": 104, "talk": 0, "said": 0, "named": 864 },
+    "GPT": { "total": 104, "talk": 0, "said": 0, "named": 359 },
+    "구글 AI 개요": { "total": 104, "talk": 0, "said": 0, "named": 573 },
+    "네이버 AI탭": { "total": 104, "talk": 0, "said": 0, "named": 737 },
+    "네이버 AI 브리핑": { "total": 104, "talk": 0, "said": 0, "named": 486 }
+   }
+  },
+  {
+   "key": "products-pets",
+   "questions": 71,
+   "answers": {
+    "Claude": { "total": 71, "talk": 2, "said": 0, "named": 515 },
+    "Gemini": { "total": 71, "talk": 0, "said": 0, "named": 437 },
+    "GPT": { "total": 71, "talk": 0, "said": 0, "named": 176 },
+    "구글 AI 개요": { "total": 71, "talk": 1, "said": 0, "named": 296 },
+    "네이버 AI탭": { "total": 71, "talk": 0, "said": 0, "named": 464 },
+    "네이버 AI 브리핑": { "total": 71, "talk": 0, "said": 0, "named": 241 }
+   }
+  },
+  {
+   "key": "products-sports",
+   "questions": 61,
+   "answers": {
+    "Claude": { "total": 61, "talk": 0, "said": 0, "named": 591 },
+    "Gemini": { "total": 61, "talk": 0, "said": 0, "named": 610 },
+    "GPT": { "total": 61, "talk": 0, "said": 0, "named": 216 },
+    "구글 AI 개요": { "total": 61, "talk": 0, "said": 0, "named": 343 },
+    "네이버 AI탭": { "total": 60, "talk": 0, "said": 0, "named": 419 },
+    "네이버 AI 브리핑": { "total": 61, "talk": 0, "said": 0, "named": 244 }
+   }
+  },
+  {
+   "key": "products-office",
+   "questions": 20,
+   "answers": {
+    "Claude": { "total": 20, "talk": 0, "said": 0, "named": 172 },
+    "Gemini": { "total": 20, "talk": 0, "said": 0, "named": 184 },
+    "GPT": { "total": 20, "talk": 0, "said": 0, "named": 73 },
+    "구글 AI 개요": { "total": 20, "talk": 0, "said": 0, "named": 104 },
+    "네이버 AI탭": { "total": 20, "talk": 0, "said": 0, "named": 131 },
+    "네이버 AI 브리핑": { "total": 20, "talk": 0, "said": 0, "named": 84 }
+   }
+  },
+  {
+   "key": "products-music",
+   "questions": 6,
+   "answers": {
+    "Claude": { "total": 6, "talk": 0, "said": 0, "named": 48 },
+    "Gemini": { "total": 6, "talk": 0, "said": 0, "named": 45 },
+    "GPT": { "total": 6, "talk": 0, "said": 0, "named": 28 },
+    "구글 AI 개요": { "total": 6, "talk": 0, "said": 0, "named": 43 },
+    "네이버 AI탭": { "total": 6, "talk": 0, "said": 0, "named": 39 },
+    "네이버 AI 브리핑": { "total": 6, "talk": 0, "said": 0, "named": 33 }
+   }
+  },
+  {
+   "key": "products-health-sleep",
+   "questions": 4,
+   "answers": {
+    "Claude": { "total": 4, "talk": 1, "said": 0, "named": 35 },
+    "Gemini": { "total": 4, "talk": 0, "said": 0, "named": 29 },
+    "GPT": { "total": 4, "talk": 2, "said": 0, "named": 11 },
+    "구글 AI 개요": { "total": 4, "talk": 0, "said": 0, "named": 20 },
+    "네이버 AI탭": { "total": 4, "talk": 0, "said": 0, "named": 39 },
+    "네이버 AI 브리핑": { "total": 4, "talk": 0, "said": 0, "named": 21 }
+   }
+  }
+ ],
+ "quotes": [],
+ "countedAt": "2026-12-25T03:13:02.271Z"
+}

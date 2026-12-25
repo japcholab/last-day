@@ -1,5 +1,5 @@
 /** 링크는 글자만 남기고 주소는 지운다. 주소 속 마침표에서 문장이 끊기는 것을 막는다. */
-const plainText = (answer) => answer.replace(/!?\[([^\]]*)\]\((?:[^()\s]|\([^()]*\))*\)/g, '$1').replace(/https?:\/\/\S+/g, '');
+export const plainText = (answer) => answer.replace(/!?\[([^\]]*)\]\((?:[^()\s]|\([^()]*\))*\)/g, '$1').replace(/https?:\/\/\S+/g, '');
 
 /** AI 답에 기한 이야기가 있는 문장. '폐기한', '무기한'처럼 기한이 아닌 말은 뺀다. */
 export function findDeadlineTalk(answer) {

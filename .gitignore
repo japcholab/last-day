@@ -4,3 +4,4 @@ dist/
 .env.local
 data/raw/
 data/status.json
+data/raw-goods/

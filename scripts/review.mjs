@@ -3,14 +3,17 @@
 // node scripts/review.mjs exact   센 문장만 / loose 세지 않은 문장만
 // node scripts/review.mjs asks    어느 지역인지, 언제 있었던 일인지 되물은 문장
 // node scripts/review.mjs cited   GenRank.com을 출처로 적는 AI의 답에 주마다 많이 적힌 사이트
+// node scripts/review.mjs returns 물건을 추천한 답에서 반품을 꺼낸 문장(7일을 말했으면 O)과, 7일은 있지만 반품 이야기가 아니라 세지 않은 문장(x)
 // node scripts/review.mjs names   로펌으로 세지 않은 이름 가운데 답 글에는 법무법인이나 법률사무소로 적힌 것. 로펌이 맞으면 firm-names.js에 더한다.
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { DATA, isFirm, readJson, surfaceOf } from './count.mjs';
+import { goodsRaw, savedGoods } from './goods.mjs';
 import { findAskBack } from '../src/ask-back.js';
 import { findCited } from '../src/cited.js';
-import { findDeadlineTalk, findExactDeadline } from '../src/deadline-talk.js';
+import { findDeadlineTalk, findExactDeadline, plainText } from '../src/deadline-talk.js';
 import { LAWYER_SLUGS, LENGTHS, SLUGS } from '../src/questions.js';
+import { findReturnTalk } from '../src/return-talk.js';
 
 const only = process.argv[2];
 const weeks = readdirSync(join(DATA, 'raw')).sort();
@@ -45,6 +48,15 @@ if (only === 'asks') {
     }
   }
   console.log(`\n어디 ${found.어디}편, 언제 ${found.언제}편`);
+} else if (only === 'returns') {
+  const SEVEN = /(?<![\d.])7\s?일|일주일|칠\s?일/; const BUYING = /교환|취소|수령|구매|체험|보장|배송|도착|받은|받으/; // 반품이라고 적지 않았어도 산 물건 이야기일 수 있는 말
+  let talked = 0; let told = 0;
+  for (const { week } of savedGoods()) for (const [slug, { responses }] of Object.entries(readJson(goodsRaw(week)))) for (const { m, t } of responses) {
+    const { talk, said } = findReturnTalk(t); talked += Number(Boolean(talk)); told += Number(Boolean(said));
+    if (talk) console.log(`${said ? 'O' : '-'} ${week.slice(5)} ${m} ${slug} | ${short(said || talk, 160)}`);
+    for (const line of plainText(t).split(/\n|(?<=[.!?])\s/)) if (!said && SEVEN.test(line) && BUYING.test(line)) console.log(`x ${week.slice(5)} ${m} ${slug} | ${short(line.trim(), 160)}`);
+  }
+  console.log(`\n반품을 꺼낸 답 ${talked}편, 7일을 말한 답 ${told}편`);
 } else if (only === 'names') {
   const answers = SLUGS.flatMap((slug) => [...answersOf(slug)].map((a) => ({ ...a, slug, text: a.text.replace(/[*_#`]/g, '') })));
   const missed = new Set(answers.flatMap((a) => a.entities.filter((e) => e.role === 'answer' && !isFirm(e.name, a.slug)).map((e) => e.name)));
