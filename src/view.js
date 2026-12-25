@@ -16,15 +16,16 @@ export const weekLabel = `${WM}월 ${WD}일 주 측정`;
 const LONG = COUNTED.slice(SHORT_COUNT); const add = (list) => list.reduce((a, c) => ({ said: a.said + c.said, total: a.total + c.total }), { said: 0, total: 0 });
 const { span, goods } = MEASURED; const md = monthDay;
 export const spanLabel = weeksText(span);
-/** 첫 화면에서 가장 먼저 읽는 말: AI가 물건은 추천하면서 언제까지 돌려보낼 수 있는지는 말하지 않은 정도. API 답을 센 수로 만든다. */
-export const claim = `물건을 추천한 <a href="${PRODUCTS}" aria-label="AI 답 ${comma(goods.total)}편, 출처 GenRank.com">AI 답 ${comma(goods.total)}편</a> 중 반품 기한 7일을 말한 답은 <b>${goods.said ? `${comma(goods.said)}편</b>이에요` : '한 편도 없어요</b>'}. AI가 빠뜨린 마지막 날을 하루 한 장씩 알려 드려요.`;
+/** 첫 화면에서 가장 먼저 읽는 말: AI가 어느 지역인지는 물으면서 언제 있었던 일인지는 거의 묻지 않은 정도(API 답을 센 수)와, 그 '언제'를 이 일력이 찾는 방법. */
+const { law: asked } = MEASURED;
+export const claim = `변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 어느 지역인지는 ${comma(asked.where)}편이 물었지만, <b>언제 있었던 일인지는 ${asked.when ? `${comma(asked.when)}편</b>만 물었어요` : '한 편도</b> 묻지 않았어요'}. 언제였는지는 내 사진첩이 알아요.`;
 /** 센 수에서 그 답이 있는 GenRank.com 쪽으로 바로 간다. 수를 적은 문장마다 하나씩 단다. */
 export const source = (url, words) => `<a href="${url}">${words}</a>`;
 const INJURY = categoryPage('services-legal-personal-injury'); // 교통사고와 의료사고 질문이 모인 분야
 /** 장에 적은 편수가 어떤 질문의 답인지. 일마다 대표 질문 하나만 세어서, 비슷한 질문을 더한 아래쪽 표와 분모가 다르다. */
-export const basis = `맨 위의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 ${source(PRODUCTS, `질문 ${goods.questions}개`)}의 답이고, 그 아래는 일마다 질문 하나에 AI ${MEASURED.ais.length}곳이 한 답이에요.`;
+export const basis = `택배의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 ${source(PRODUCTS, `질문 ${goods.questions}개`)}의 답이고, 나머지는 일마다 질문 하나에 AI ${MEASURED.ais.length}곳이 한 답이에요.`;
 /** 물건 답과 변호사 답은 받은 주가 다르다. */
-export const measuredLine = `물건 답은 ${goodsSpan}, 변호사 답은 ${spanLabel} 측정`;
+export const measuredLine = `변호사 답은 ${spanLabel}, 물건 답은 ${goodsSpan} 측정`;
 /** 이 일의 기한을 말했는지 센 답과, 그 답을 읽을 수 있는 GenRank.com 쪽, 답을 받은 주. */
 const answersOf = (item) => item.all;
 const answersPage = (item) => (item.goods ? PRODUCTS : genrank(item.slug));
@@ -88,9 +89,9 @@ export function periodSheet(item) {
 </div>`;
 }
 const SHOW = 3;
-/** 그날 밤 끝나는 일을, GenRank.com 답에서 AI가 기한을 자주 빠뜨린 순서로 적는다. 비율은 1%까지만 견주고, 같으면 더 많은 답이 빠뜨린 일을 먼저 적는다. */
+/** 그날 밤 끝나는 일을, GenRank.com 답에서 AI가 기한을 자주 빠뜨린 순서로 적는다. 비율은 1%까지만 견주고, 같으면 오래된 일을 먼저 적는다. */
 const toldPercent = (item) => { const t = answersOf(item); return Math.round((t.said / (t.total || 1)) * 100); };
-export const endings = (day) => endingOn(CASES, day).sort((a, b) => toldPercent(a.item) - toldPercent(b.item) || answersOf(b.item).total - answersOf(a.item).total);
+export const endings = (day) => endingOn(CASES, day).sort((a, b) => toldPercent(a.item) - toldPercent(b.item) || a.bases[0].localeCompare(b.bases[0]));
 /** 여러 날은 물결표로 묶는다. '25일부터 28일'이라고 적으면 시작한 날과 끝나는 날로 읽힌다. */
 const spanDates = (b) => { const first = longDate(b[0]); const end = b.at(-1); return b.length === 1 ? first : b[0].slice(0, 7) === end.slice(0, 7) ? `${first.slice(0, -1)}~${parts(end)[2]}일` : `${first}~${b[0].slice(0, 4) === end.slice(0, 4) ? md(end) : longDate(end)}`; };
 /** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 날로 세는 기한은 '90일 전'으로, 여러 날이 모였으면 날짜로 적는다. */

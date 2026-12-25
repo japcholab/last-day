@@ -57,13 +57,13 @@ const sampleWall = (item) => { const shown = item?.goods ? PARCEL_SAMPLES : item
 /** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
 const PHOTO_INPUT = '<input type="file" id="photo" accept="image/*" multiple>';
 const firmList = () => (firms.length ? `<section class="block no-print" id="firms"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 질문 둘 이상에 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `질문 ${f.matters.length}개` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
-/** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. 일을 고르기 전에는 첫 줄에 오는 택배 반품으로 적어 둔다. */
+/** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. 일을 고르기 전에는 첫 문장처럼 변호사를 추천받은 일(못 받은 월급)로 적어 둔다. */
 function page(item, { day = null } = {}) {
   const isHome = !item; const home = isHome && !day; item ??= CASES[0]; const at = day || today;
   const root = home ? './' : day ? '../../' : '../'; const base = exampleOf(item, today); const r = solve(item, base, today); const yearEnd = v.yearEndText(today, isHome ? undefined : item);
   const due = day && v.dueDay(day); // 쉬는 날 쪽은 기한이 넘어간 다음 평일을 제목에 적는다.
   const title = home ? '마지막 날: 밤 12시에 끝나는 법정 기한, 하루 한 장' : day ? (due === day ? `${longDate(day)} 밤 12시에 끝나는 법정 기한 | 마지막 날` : `${longDate(day)}은 쉬는 날, 기한은 ${v.monthDay(due)} 밤 12시에 끝나요 | 마지막 날`) : `${item.name}, 마지막 날은 언제일까요? | 마지막 날`;
-  const desc = home ? '택배 반품 7일, 못 받은 월급 3년, 전세 보증금 10년. 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요. AI가 물건이나 변호사를 추천하면서 빠뜨린 날짜예요.' : day ? v.dayDesc(day) : `${v.periodLine(item)} 날짜를 고르면 며칠 남았는지 보여 드려요. ${v.heardWithSource(item)}`;
+  const desc = home ? 'AI가 변호사를 추천하면서 묻지 않은 ‘언제’를 내 사진첩에서 찾아, 못 받은 월급 3년, 전세 보증금 10년처럼 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.' : day ? v.dayDesc(day) : `${v.periodLine(item)} 날짜를 고르면 며칠 남았는지 보여 드려요. ${v.heardWithSource(item)}`;
   const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
   const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
   const sections = {
@@ -74,7 +74,7 @@ function page(item, { day = null } = {}) {
     call: `<section class="block" data-part="call"><h2 id="call-title">${v.callTitle(item)}</h2><div id="call">${v.callBlock(item, base, r, undefined, v.missingText(!isHome, false))}</div></section>`,
     steps: `<section class="block" data-part="steps"><h2><span data-matter>${item.name}</span>, 마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>`,
     law: `<section class="block" data-part="law"><h2>법에는 이렇게 적혀 있어요</h2><div id="law">${v.lawBlock(item)}</div></section>`,
-    paste: `<section class="block no-print" id="paste-here" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">물건이나 변호사를 추천받은 답을 통째로 붙여 넣으세요. 무슨 일인지, 마지막 날이 빠졌는지, 이어서 무엇을 할지 찾아 드려요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
+    paste: `<section class="block no-print" id="paste-here" data-part="paste"><h2>AI에게 받은 답을 봐 드려요</h2><p class="lead">변호사나 물건을 추천받은 답을 통째로 붙여 넣으세요. 무슨 일인지, 마지막 날이 빠졌는지, 이어서 무엇을 할지 찾아 드려요. 글은 이 기기 밖으로 나가지 않아요.</p><textarea id="paste" aria-label="AI에게 받은 답" placeholder="AI에게 받은 답 전체"></textarea><button class="btn" id="check" type="button" style="width:100%">마지막 날이 있는지 찾기</button><div id="paste-out" aria-live="polite"><p class="src">답에 기한이 있으면 그 문장을, 없으면 끼워 둘 한 줄을 여기에 적어 드려요.</p></div></section>`,
   };
   const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 ${item.goods ? '할' : '청구할'} 수 있나요?`, `${v.periodLine(item)} ${item.trap}`);
   return `${head({ title, desc, url, og, root, ld })}
@@ -84,9 +84,9 @@ function page(item, { day = null } = {}) {
 </div>
 <div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today, root) : v.periodSheet(item)}</div><div id="stack" aria-hidden="true" style="height:30px"></div></div>
 ${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩에서 끝나는 날 찾기</label>
+<div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="ask-links" id="shortcuts"><a href="#paste-here">AI 답 붙여 넣기</a>${home && firms.length ? '<a href="#firms">추천받은 이름으로 찾기</a>' : ''}</p>
 <p class="except" id="except">${v.mayStopText}</p>
-<div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. 왼쪽을 누르면 내 날짜로 세고, 오른쪽을 누르면 GenRank.com에서 그 답을 읽을 수 있어요. 며칠, 몇 년인지까지 말한 답만 셌어요. ${v.basis} ${v.measuredLine}</p>` : ''}</div>
 <div><section class="finder"><h2>내 일은 언제 끝날까요?</h2>${yearEnd && `<p class="start" id="year">${yearEnd}</p>`}<div class="say"><span class="pick"><span id="date-text">${longDate(base)}</span><input type="date" id="date" min="2015-01-01" value="${base}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
