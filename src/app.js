@@ -100,7 +100,7 @@ enableSwipe($('#pad'), () => mode === 'day', tear);
 const CLOCK_MS = 10_000;
 function drawClock() {
   const by = mode === 'day' && day === today && $('#pad .sheet:not(.torn) .by'); if (!by) return;
-  if (!by.querySelector('.clock')) by.insertAdjacentHTML('afterbegin', '<b class="clock"></b>');
+  if (!by.querySelector('.clock')) by.insertAdjacentHTML('beforeend', '<b class="clock"></b>');
   by.querySelector('.clock').textContent = clockText(by.closest('.sheet').dataset.until, new Date());
 }
 setInterval(() => {

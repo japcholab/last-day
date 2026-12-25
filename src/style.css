@@ -65,7 +65,7 @@ h3{font-size:20px;margin-top:40px}
 .day-side b{font-size:25px;letter-spacing:.02em}
 .tonight{margin-top:11px;font:900 min(23px,6.3vw)/1.35 "Noto Serif KR",serif;letter-spacing:-.04em;color:var(--red)}
 .rest{color:var(--ink);font-size:14px;line-height:1.5}
-.by{line-height:1.6}
+.by{color:var(--ink);font-size:14px;line-height:1.6}
 .ends{list-style:none;padding:0;color:var(--ink)}
 .ends li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge)}
 .ends li:last-child{border-bottom:0}
