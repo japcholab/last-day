@@ -21,7 +21,7 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve  # http://localhost:4173
-npm test  # 243개
+npm test  # 245개
 npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
 ```
 
@@ -58,7 +58,7 @@ npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
 <a href="https://www.genrank.com/ko-kr/q/legal-realestate-best-general"><small>AI 답 48편 중</small> 알려 준 답 <b>0편</b></a>
 ```
 
-- **새 주 갱신**: `.github/workflows/daily.yml`이 매일 0시 5분에 `scripts/fetch-week.mjs`를 돌려 없는 주만 받아 저장합니다.
+- **새 주 갱신**: `.github/workflows/daily.yml`이 하루 두 번 `scripts/fetch-week.mjs --goods`를 돌려 변호사 답과 물건 답을 없는 주만 받아 저장합니다.
 
 ```js
 for (const week of await completedWeeks(client, count)) {
@@ -69,7 +69,7 @@ for (const week of await completedWeeks(client, count)) {
 
 ## 빈 결과, 느린 응답, 오류
 
-매일 작업이 `data/status.json`에 남긴 API의 성공이나 오류를 화면이 읽어 알립니다(`src/source-status.js`에서 줄여 옮김).
+그 작업이 API의 성공이나 오류를 사이트의 `data/status.json`에 남기고, 화면이 읽어 알립니다(`src/source-status.js`에서 줄여 옮김).
 
 ```js
 const slow = setTimeout(() => show(text.slow), slowMs); // 1.5초 넘게 늦을 때
@@ -89,7 +89,7 @@ try {
 | 빈 답 | 이번 주 답이 비어 있었어요 |
 | 쉬는 날 | 쉬는 날 몫까지 나흘 치가 한꺼번에 끝나요. |
 
-시험은 `tests/source-status.test.js`, 화면은 [docs/states.png](docs/states.png)입니다.
+못 받은 때에는 화면의 답이 어느 주의 값인지 이어 적습니다. 시험은 `tests/source-status.test.js`, 화면은 [docs/states.png](docs/states.png)입니다.
 
 ## 따로 열리는 주소
 

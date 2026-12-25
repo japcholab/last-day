@@ -17,10 +17,10 @@
 | 요일 | 372px | 74×36px | Noto Serif KR 900 | 25px |
 | 오늘 밤 12시에 끝나요 | 447px | 302×31px | Noto Serif KR 900 | 23px |
 | 남은 시간 | 479px | 100×22px | IBM Plex Sans KR 700 | 15px |
-| 끝나는 일 첫 줄 | 504px | 302×57px | IBM Plex Sans KR 400 | 16px |
-| 기한을 알려 준 AI 답의 수 | 504px | 88×56px | IBM Plex Sans KR 400 | 14px |
-| 남은 장의 두께 | 723px | 336×30px | - | - |
-| 사진첩 버튼 | 767px | 342×54px | IBM Plex Sans KR 700 | 17px |
+| 끝나는 일 첫 줄 | 503px | 302×57px | IBM Plex Sans KR 400 | 16px |
+| 기한을 알려 준 AI 답의 수 | 503px | 88×56px | IBM Plex Sans KR 400 | 14px |
+| 남은 장의 두께 | 722px | 336×30px | - | - |
+| 사진첩 버튼 | 766px | 342×54px | IBM Plex Sans KR 700 | 17px |
 
 ## 여섯 폭에서 잰 값
 
