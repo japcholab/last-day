@@ -20,7 +20,7 @@ function measure() {
   return { skew: Math.round(skew), over: Math.max(out, document.documentElement.scrollWidth - innerWidth), font: Math.min(...texts.map((e) => parseFloat(getComputedStyle(e).fontSize))), tap: small[0], contrast: low, first: [...document.querySelectorAll('.sheet-day, .tonight, .ends li, .go, .left')].filter((e) => e.getBoundingClientRect().bottom <= innerHeight).length };
 }
 /** 첫 화면에 위에서부터 무엇이 어떤 크기로 놓이는지. 그림을 열지 않아도 배치를 알 수 있게 글로 남긴다. */
-const PARTS = [['제목', 'h1'], ['한 줄 설명', '.one'], ['일력을 묶은 검은 띠', '.bind'], ['오늘 날짜', '.day .sheet-day'], ['요일', '.day-side b'], ['오늘 밤 12시에 끝나요', '.tonight'], ['남은 시간', '.clock'], ['끝나는 일 첫 줄', '.ends li'], ['기한을 말한 AI 답의 수', '.ends .told'], ['남은 장의 두께', '#stack'], ['사진첩 버튼', '#album-open']];
+const PARTS = [['제목', 'h1'], ['한 줄 설명', '.one'], ['일력을 묶은 검은 띠', '.bind'], ['오늘 날짜', '.day .sheet-day'], ['요일', '.day-side b'], ['오늘 밤 12시에 끝나요', '.tonight'], ['남은 시간', '.clock'], ['끝나는 일 첫 줄', '.ends li'], ['기한을 알려 준 AI 답의 수', '.ends .told'], ['남은 장의 두께', '#stack'], ['사진첩 버튼', '#album-open']];
 const layout = (parts) => parts.map(([name, sel]) => { const e = document.querySelector(sel); const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { name, top: Math.round(r.top), left: Math.round(r.left), width: Math.round(r.width), height: Math.round(r.height), font: c.fontFamily.split(',')[0].replaceAll('"', ''), size: Math.round(parseFloat(c.fontSize)), weight: c.fontWeight, text: e.innerText.trim().length > 0 }; });
 const b = await chromium.launch(); const rows = []; let parts = [];
 // 폭 여섯 가지를 동시에 잰다. 한 폭 안에서는 쪽을 차례로 열어 컴퓨터에 부담을 주지 않는다.

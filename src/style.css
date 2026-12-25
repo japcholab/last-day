@@ -62,13 +62,12 @@ h3{font-size:20px;margin-top:40px}
 .day-side b{font-size:25px;letter-spacing:.02em}
 .tonight{margin-top:11px;font:900 min(23px,6.3vw)/1.35 "Noto Serif KR",serif;letter-spacing:-.04em;color:var(--red)}
 .rest{color:var(--ink);font-size:14px;line-height:1.5}
-.by{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px}
-.by small{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap}
+.by{line-height:1.6}
 .ends{list-style:none;padding:0;color:var(--ink)}
 .ends a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;font-weight:700;line-height:1.4;border-bottom:1px solid var(--edge)}
 .ends small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .ends li:last-child a{border-bottom:0}
-.ends .told{flex:none;font-size:14px;font-weight:400;white-space:nowrap}
+.ends .told{flex:none;font-size:14px;font-weight:400;text-align:right;white-space:nowrap}
 .ends .told b{font:900 19px/1.2 "Noto Serif KR",serif}
 .day details{color:var(--ink);border-top:1px solid var(--edge)}
 .day summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;list-style:none}
