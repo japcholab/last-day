@@ -35,15 +35,15 @@ const scrolled = async (p, selector, above) => { await p.evaluate(([s, gap]) => 
 /** 가장 많은 질문에 이름이 나온 로펌에서 못 받은 월급을 누르고 날짜를 고른 쪽. */
 const FIRM = await (await phone()).evaluate(() => [...document.querySelectorAll('#firms li')].map((li) => [li.querySelector('a').getAttribute('href'), Number(li.querySelector('.tallied').textContent.match(/\d+/)[0])]).sort((x, y) => y[1] - x[1])[0][0]);
 const counted = async () => { const p = await phone(FIRM); await p.click('#matters a[href*="/wage/"]'); await p.waitForSelector('#date'); await p.evaluate(() => document.fonts.ready); await p.addStyleTag({ content: '#toast{display:none!important}' }); await p.fill('#date', '2024-01-10'); await p.waitForTimeout(900); return p; };
-/** 택배를 받은 날을 고른 쪽. */
-const parcel = async () => { const p = await phone('parcel/'); await p.fill('#date', '2026-12-22'); await p.waitForTimeout(900); return p; };
+/** 일마다 여는 쪽에서 날짜를 고른 화면. */
+const dated = async (path, day) => { const p = await phone(path); await p.fill('#date', day); await p.waitForTimeout(900); return p; };
 const views = await Promise.all([
   ['첫 화면', async () => { const p = await phone(); await p.screenshot({ path: 'docs/first.png' }); return p.screenshot(); }],
-  ['택배를 받은 날을 골랐을 때', async () => scrolled(await parcel(), '.wall', 0)],
-  ['쇼핑몰에 보낼 글', async () => scrolled(await parcel(), '#call-title', 26)],
   ['사진첩 벽 (고르기 전)', async () => scrolled(await phone(), '#album h2', 0)],
-  ['추천받은 이름으로 찾기', async () => (await phone(FIRM)).screenshot()],
+  ['내 마지막 날', async () => scrolled(await dated('wage/', '2024-01-10'), '.wall', 0)],
   ['로펌에 전화할 말', async () => scrolled(await counted(), 'section:has(#call) h2', 26)],
+  ['추천받은 이름으로 찾기', async () => (await phone(FIRM)).screenshot()],
+  ['쇼핑몰에 보낼 글', async () => scrolled(await dated('parcel/', '2026-12-22'), '#call-title', 26)],
 ].map(async ([name, take]) => [name, (await take()).toString('base64')]));
 await sheetOf('phone', 390, 844, 3, views);
 await sheetOf('states', 390, 270, 3, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));
