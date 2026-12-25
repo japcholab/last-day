@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from './expect.js';
+import { describe, expect, it } from './expect.js'; import { unlinked } from './unlinked.js';
 import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED, fromOf } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js';
 const MEASURED_AIS = AIS.filter((a) => MEASURED.ais.some((x) => x.model === a.model)); // GenRank.com이 재는 AI가 줄어도 매일 갱신이 멈추지 않게, 이번 주에 잰 AI만 본다.
 import * as states from '../dist/js/states.js'; import { notUsualText, PARTS, sourceText } from '../dist/js/view.js'; import { isOffDay, periodOf } from '../dist/js/core.js';
@@ -12,17 +12,10 @@ describe('따로 열리는 주소', () => {
   it('공유 그림 파일이 실제로 있다', () => { const all = pick(/og:image" content="[^"]*?\/(og\/[^"]+)/); expect(all.every((f) => f && existsSync(`dist/${f}`))).toBe(true); });
   it('검색을 막지 않고, 쪽마다 GenRank.com 출처와 측정 주가 첫 HTML에 있다', () => { for (const h of html.values()) { expect(/noindex/.test(h)).toBe(false); expect(h.includes('AI 답 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>')).toBe(true); expect(/\d+월 \d+일 주 측정/.test(h)).toBe(true); } });
   it('검색 결과와 공유 글에 뜨는 설명에 편수를 적으면 언제 잰 것인지도 함께 적는다', () => { for (const [p, h] of html) { const desc = h.match(/name="description" content="([^"]+)/)[1]; if (/\d편/.test(desc)) expect([p, /\d+월 \d+일 주(, \d+주)? 측정/.test(desc)]).toEqual([p, true]); } });
-  it('AI 답을 센 문장마다 그 답이 있는 GenRank.com 쪽이 그 문장이나 바로 다음 문단에서 열린다', () => {
-    const COUNT = /[\d,]+(<\/b>)?(편|번 댔)/; const PIECE = /<(p|ul|table|h2|h3|details|blockquote|div)\b[^>]*>(?:(?!<(?:p|ul|table|h2|h3|details|blockquote|div)\b)[\s\S])*/g; const missing = [];
-    for (const [p, h] of html) {
-      const pieces = h.slice(h.indexOf('<main'), h.indexOf('<footer')).match(PIECE) || [];
-      pieces.forEach((piece, i) => { if (COUNT.test(piece.replace(/<a [^>]*>/g, '')) && ![piece, pieces[i + 1] || ''].some((x) => x.includes('https://www.genrank.com/ko-kr/'))) missing.push(`${p || '첫 쪽'}: ${piece.replace(/<[^>]+>/g, '').slice(0, 60)}`); });
-    }
-    expect(missing).toEqual([]);
-  });
+  it('AI 답을 센 문장마다 그 답이 있는 GenRank.com 쪽이 그 문장이나 바로 다음 문단에서 열린다', () => { for (const [p, h] of html) expect([p, unlinked(h)]).toEqual([p, []]); });
   it('질문 쪽은 그 질문의 GenRank.com 답으로 간다', () => COUNTED.forEach((c) => expect(html.get(`q/${c.slug}/`).includes(`https://www.genrank.com/ko-kr/q/${c.slug}`)).toBe(true)));
   it('sitemap.xml에는 쉬는 날을 뺀 모든 쪽이 한 번씩 있다', () => { const listed = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>https?:\/\/[^/]+\/(?:last-day\/)?([^<]*)<\/loc>/g)].map(([, p]) => decodeURI(p)); expect(new Set(listed).size).toBe(listed.length); expect([...listed].sort()).toEqual(paths.filter((p) => !(p.startsWith('d/') && isOffDay(p.slice(2, 12)))).sort()); expect(listed.length > 60).toBe(true); });
-  it('안에서 거는 주소가 모두 열린다', () => { for (const [p, h] of html) for (const [, href] of h.matchAll(/href="(\.\.?\/[^"#]*)"/g)) { const to = decodeURIComponent(new URL(href, `http://x/${p}`).pathname.slice(1)); expect([p, href, existsSync(`dist/${to}`)]).toEqual([p, href, true]); } });
+  it('안에서 거는 주소가 모두 열린다', () => { for (const [p, h] of html) for (const [, href] of h.matchAll(/(?:href|src)="(?!https?:|tel:|data:)([^"#]+)"/g)) { const to = decodeURIComponent(new URL(href, `http://x/${p}`).pathname.slice(1)); expect([p, href, existsSync(`dist/${to}`)]).toEqual([p, href, true]); } });
 });
 describe('첫 HTML의 글', () => {
   it('내용 없는 칸과 예시 문구가 없다', () => { for (const [p, h] of html) { const body = h.slice(h.indexOf('<body')).replace(/<(span|div|i)[^>]*(aria-hidden="true"|style="width:[^"]*%")[^>]*><\/\1>|<span class="six".*?<\/span>/g, ''); expect([p, body.match(/<(p|a|ul|ol|li|div|span|section|h2|b|small|td|th)\b[^>]*>\s*<\/\1>/)?.[0]]).toEqual([p, undefined]); expect([p, /예시/.test(body)]).toEqual([p, false]); } });

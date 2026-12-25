@@ -30,10 +30,10 @@ describe('물건을 추천한 답', () => {
   const { goods } = MEASURED; const block = goodsBlock(); const saved = savedGoods();
   const sum = (key) => saved.flatMap((w) => w.kinds.flatMap((k) => Object.values(k.answers))).reduce((n, a) => n + a[key], 0);
   it('화면의 수는 세어 둔 주를 더한 것이고, 분야를 더해도 같다', () => { for (const key of ['total', 'talk', 'said', 'named']) { expect([key, goods[key]]).toEqual([key, sum(key)]); expect([key, goods.kinds.reduce((n, k) => n + k[key], 0)]).toEqual([key, goods[key]]); } expect(goods.weeks).toBe(saved.length); });
-  it('분야마다 수를 적고 그 분야의 GenRank.com 쪽으로 간다', () => { for (const k of goods.kinds) expect([k.key, block.includes(`<a href="https://www.genrank.com/ko-kr/c/${k.key}"`), plain(block).includes(`${comma(k.total)}편 중 ${k.said}편`)]).toEqual([k.key, true, true]); });
+  it('분야마다 수를 적고 그 분야의 GenRank.com 쪽으로 간다', () => { for (const k of goods.kinds) expect([k.key, block.includes(`<a href="https://www.genrank.com/ko-kr/c/${k.key}"`), plain(block).includes(`${comma(k.total)}편 중 ${comma(k.said)}편`)]).toEqual([k.key, true, true]); });
   it('7일을 말한 답이 있으면 그 말과 답으로 가는 링크를 적는다', () => { if (!goods.heard) return; expect(block.includes(goods.heard.quote)).toBe(true); expect(block.includes(`https://www.genrank.com/ko-kr/q/${goods.heard.slug}`)).toBe(true); });
   it('30일처럼 다른 날수를 말한 답도 있으므로, 센 것이 7일이라고 못 박아 적는다', () => { const home = plain(page('')); expect(home.includes('반품 기한 7일을 말한 답은')).toBe(true); expect(home.includes('산 물건을 7일 안에 돌려보낼 수 있다고 말한 답은')).toBe(true); expect(home.includes('며칠 안인지는 적지 않았어요')).toBe(false); });
-  it('택배 쪽과 첫 화면에 같은 수가 적힌다', () => { const said = `물건을 추천한 AI 답 ${comma(goods.total)}편 중 이 기한을 말한 답은 ${goods.said ? `${goods.said}편이에요` : '없어요'}`; expect(heardLine(parcel)).toBe(said); expect(page('parcel/').includes(said)).toBe(true); expect(page('').match(/<p class="one">(.*?)<\/p>/)[1].includes(`${comma(goods.total)}편`)).toBe(true); });
+  it('택배 쪽과 첫 화면에 같은 수가 적힌다', () => { const said = `물건을 추천한 AI 답 ${comma(goods.total)}편 중 이 기한을 말한 답은 ${goods.said ? `${comma(goods.said)}편이에요` : '없어요'}`; expect(heardLine(parcel)).toBe(said); expect(page('parcel/').includes(said)).toBe(true); expect(page('').match(/<p class="one">(.*?)<\/p>/)[1].includes(`${comma(goods.total)}편`)).toBe(true); });
 });
 describe('달력 파일', () => {
   const ics = (id, base, today) => { const item = CASES.find((c) => c.id === id); return calendarOf(item, base, solve(item, base, today), today); }; const alarms = (text) => [...text.matchAll(/TRIGGER:(\S+)/g)].map((m) => m[1]);

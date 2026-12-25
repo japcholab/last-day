@@ -1,17 +1,18 @@
 // API 답이 바뀌면 화면이 따라 바뀌는지 본다. 받은 답을 바꿔 넣고 쪽을 다시 만들어 견준다. 코드에 적어 둔 답이나 수가 있으면 여기서 걸린다.
 import { execFileSync } from 'node:child_process'; import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url';
-import { describe, expect, it } from './expect.js';
+import { describe, expect, it } from './expect.js'; import { unlinked } from './unlinked.js';
 import { LAWYER_SLUGS } from '../src/questions.js';
-const WAGE = 'legal-labor-best-unpaid-wages'; const WEEKDAY = '2026-12-23'; // 언제 돌려도 같은 장을 견주게 날짜를 정해 둔다.
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000; const WAGE = 'legal-labor-best-unpaid-wages'; const WEEKDAY = '2026-12-23'; // 언제 돌려도 같은 장을 견주게 날짜를 정해 둔다.
 /** 센 답을 바꿔 임시 폴더에 쪽을 만든다. 저장해 둔 답과 dist는 건드리지 않는다. */
-async function buildWith(change, changeGoods = () => {}) {
+async function buildWith(change, changeGoods = () => {}, { nextWeek = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'last-day-')); const weeks = join(dir, 'data', 'weeks'); cpSync('data/weeks', weeks, { recursive: true }); const goods = join(dir, 'data', 'goods'); cpSync('data/goods', goods, { recursive: true });
+  if (nextWeek) { const last = readdirSync(weeks).sort().at(-1); const next = new Date(new Date(last.slice(0, 10)).getTime() + WEEK_MS).toISOString().slice(0, 10); writeFileSync(join(weeks, `${next}.json`), JSON.stringify({ ...JSON.parse(readFileSync(join(weeks, last), 'utf8')), week: next })); }
   for (const file of readdirSync(weeks)) { const path = join(weeks, file); const week = JSON.parse(readFileSync(path, 'utf8')); change(week.questions); writeFileSync(path, JSON.stringify(week)); }
   for (const file of readdirSync(goods)) { const path = join(goods, file); const week = JSON.parse(readFileSync(path, 'utf8')); changeGoods(week); writeFileSync(path, JSON.stringify(week)); }
   execFileSync(process.execPath, ['scripts/build.mjs'], { env: { ...process.env, DATA_DIR: join(dir, 'data'), OUT_DIR: join(dir, 'dist') }, stdio: 'ignore' });
   const view = await import(pathToFileURL(join(dir, 'dist', 'js', 'view.js')).href); const page = (path) => readFileSync(join(dir, 'dist', path, 'index.html'), 'utf8');
-  const built = { sheet: view.daySheet(WEEKDAY, WEEKDAY), home: page(''), wage: page('wage'), question: page(`q/${WAGE}`), parcel: page('parcel') }; rmSync(dir, { recursive: true, force: true });
+  const built = { sheet: view.daySheet(WEEKDAY, WEEKDAY), home: page(''), wage: page('wage'), question: page(`q/${WAGE}`), parcel: page('parcel'), dated: page('d/2026-12-28') }; rmSync(dir, { recursive: true, force: true });
   return built;
 }
 const orderOf = (sheet) => [...sheet.matchAll(/genrank\.com\/ko-kr\/q\/([^"]+)"/g)].map(([, slug]) => slug);
@@ -22,11 +23,17 @@ describe('화면은 GenRank.com API 답으로 만든다', () => {
     expect(orderOf(now.sheet).at(-1) === WAGE).toBe(false); expect(orderOf(told.sheet).at(-1)).toBe(WAGE);
     expect(now.wage.includes('바꿔 넣은 답')).toBe(false); expect(told.wage.includes('바꿔 넣은 답: 3년 안에 청구하세요.')).toBe(true); expect(told.question.includes('기한은 <b>한 편도 말하지 않았어요</b>')).toBe(false);
   });
-  it('물건 답이 모두 7일을 말했다고 바꾸면, 택배 반품이 첫 줄에서 맨 뒤로 가고 첫 문장과 분야마다의 수가 바뀐다', async () => {
+  it('물건 답이 모두 7일을 말했다고 바꾸면, 택배 반품이 첫 줄에서 맨 뒤로 가고 첫 문장과 인용이 바뀐다', async () => {
     const first = (sheet) => sheet.match(/<a class="what" href="\.\/([a-z]+)\/"/)[1]; const last = (sheet) => [...sheet.matchAll(/<a class="what" href="\.\/([a-z]+)\/"/g)].at(-1)[1];
-    const now = await buildWith(() => {}); const told = await buildWith(() => {}, (w) => { for (const k of w.kinds) for (const a of Object.values(k.answers)) Object.assign(a, { said: a.total, talk: a.total }); w.quotes = [{ slug: 'x', model: 'GPT', quote: '바꿔 넣은 답: 7일 안에 반품하세요.' }]; });
+    // 어떤 주의 답이 들어와 있어도 같은 것을 견주게, 변호사 답은 모두 기한을 말하지 않은 것으로 두고 물건 답만 바꾼다.
+    const quiet = (q) => Object.values(q).flatMap(({ answers: list }) => list).forEach((a) => { a.said = false; }); const setGoods = (said, quotes) => (w) => { for (const k of w.kinds) for (const a of Object.values(k.answers)) Object.assign(a, { said: said(a), talk: a.total }); w.quotes = quotes; };
+    const now = await buildWith(quiet, setGoods(() => 0, [])); const told = await buildWith(quiet, setGoods((a) => a.total, [{ slug: 'x', model: 'GPT', quote: '바꿔 넣은 답: 7일 안에 반품하세요.' }]));
     expect(first(now.sheet)).toBe('parcel'); expect(last(told.sheet)).toBe('parcel'); const one = (home) => home.match(/<p class="one">(.*?)<\/p>/)[1]; expect(one(now.home) === one(told.home)).toBe(false);
     expect(told.parcel.includes('바꿔 넣은 답: 7일 안에 반품하세요.')).toBe(true); expect(now.parcel.includes('바꿔 넣은 답')).toBe(false);
+  });
+  it('다음 주 답이 들어와 화면의 문장이 바뀌어도, 답을 센 문장마다 GenRank.com 링크가 있다', async () => {
+    const next = await buildWith((q) => answers(q, LAWYER_SLUGS).forEach((a) => { a.when = false; }), undefined, { nextWeek: true });
+    expect(next.home.includes('이 일력을 출처로 적은 답은')).toBe(true); expect(next.home.includes('언제 있었던 일인지 물은 답이 <b>한 편도 없었어요</b>')).toBe(true); expect([unlinked(next.home), unlinked(next.dated)]).toEqual([[], []]);
   });
   it('되물은 답과 이름을 바꾸면, 어디와 언제를 센 문장과 전화할 말 앞의 수가 바뀐다', async () => {
     const quiet = await buildWith((q) => { answers(q, LAWYER_SLUGS).forEach((a) => { a.where = false; a.when = a.model === 'GPT'; }); q[WAGE].firms = 77; q[WAGE].names = [{ name: '바꿔 넣은 로펌', slug: '바꿔-넣은-로펌', by: 3 }]; });
