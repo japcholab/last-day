@@ -53,7 +53,7 @@ h3{font-size:20px;margin-top:40px}
 .sheet-day{font:400 min(58vw,250px)/.92 "Abril Fatface","Noto Serif KR",serif;letter-spacing:-.05em;margin:12px 0 10px;font-variant-numeric:lining-nums}
 .sheet-week{font:900 25px/1.2 "Noto Serif KR",serif;letter-spacing:.12em;text-indent:.12em}
 .sheet-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);color:var(--ink);font-size:15px;font-weight:500;line-height:1.5}
-.heard{display:block;padding:11px 0;color:var(--ink);font-size:15px;font-weight:700;line-height:22px}
+.heard{display:block;padding:11px 0;color:var(--ink);font-size:15px;font-weight:700;line-height:22px;text-wrap:balance}
 .heard small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .torn{position:absolute;inset:0;z-index:2;transform-origin:12% 0;animation:tear 460ms cubic-bezier(.4,0,.8,.4) forwards}
 @keyframes tear{18%{transform:rotate(-2.4deg) translateY(6px)}82%{opacity:1}100%{transform:rotate(17deg) translate(46%,125%);opacity:0}}
