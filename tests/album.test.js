@@ -1,5 +1,5 @@
 import { describe, expect, it } from './expect.js';
-import { albumSummary, albumWall, MAX_PHOTOS, PARCEL_SAMPLES, readAlbum, SAMPLES, sortAlbum } from '../dist/js/album.js';
+import { albumSummary, albumWall, MAX_PHOTOS, PARCEL_SAMPLES, readAlbum, SAMPLES, sampleWall, sortAlbum } from '../dist/js/album.js'; import { longDate, nextWorkingDay } from '../dist/js/core.js'; import { addDays } from '../dist/js/dates.js';
 const TODAY = '2026-12-23'; const photo = (day) => ({ day, src: 'blob:x' });
 describe('사진첩에서 끝나는 날 찾기', () => {
   it('끝나는 날이 가까운 사진부터 걸고 지난 사진은 뒤로 보낸다', () => {
@@ -21,4 +21,5 @@ describe('사진첩에서 끝나는 날 찾기', () => {
   });
   it('택배는 이레짜리 기한에 맞는 그림을 따로 걸고, 아직 오지 않은 날에 찍은 사진을 걸지 않는다', () => { expect(PARCEL_SAMPLES.every((s) => s.ago <= 7 && s.label && s.art.startsWith('<svg'))).toBe(true); expect(PARCEL_SAMPLES.filter((s) => s.ago < 0).length).toBe(1); });
   it('예시 그림에도 날짜와 설명이 붙는다', () => { const wall = albumWall(sortAlbum(SAMPLES.map((s) => ({ ...s, day: '2024-01-10' })), TODAY)); expect(wall.match(/<li>/g).length).toBe(SAMPLES.length); expect(wall.includes('2024년 1월 10일에 찍은 사진, 급여 명세서. 3년 기한이면 마지막 날은 2027년 1월 10일')).toBe(true); });
+  it('사진을 고르기 전의 벽도 여는 날에 맞춘다: 첫 장은 언제 열든 제목의 밤에 끝나는 3년 전 오늘의 사고 사진이다', () => { for (let i = 0; i < 400; i += 1) { const day = addDays(TODAY, i); const [first] = sampleWall(day).match(/aria-label="[^"]+"/); expect([day, first]).toEqual([day, `aria-label="${longDate(`${Number(day.slice(0, 4)) - 3}${day.slice(4)}`)}에 찍은 사진, 찌그러진 범퍼. 3년 기한이면 마지막 날은 ${longDate(nextWorkingDay(day))}"`]); } });
 });

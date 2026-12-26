@@ -1,4 +1,4 @@
-import { albumPick, albumSummary, albumWall, MAX_PHOTOS, readAlbum, sortAlbum } from './album.js';
+import { albumPick, albumSummary, albumWall, MAX_PHOTOS, readAlbum, sampleWall, sortAlbum } from './album.js';
 import { alarmsOf, calendarOf } from './calendar.js';
 import { CASES, namesFor } from './cases.js';
 import { byPeriod, exampleOf, longDate, solve } from './core.js';
@@ -7,7 +7,7 @@ import { readPasted, slipOf } from './pasted.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
 import { enableSwipe } from './tear.js';
-import { answerBlock, callBlock, callText, callTitle, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, periodSheet, PICK_FIRM, resultBlock, sayLines, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
+import { albumTold, answerBlock, callBlock, callText, callTitle, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, periodSheet, PICK_FIRM, resultBlock, sayLines, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
@@ -106,7 +106,7 @@ function drawClock() {
 setInterval(() => {
   const now = todayKey(); if (now === today) { drawClock(); return; }
   const onToday = mode === 'day' && day === today; today = now; $('#date').max = today; if (onToday) day = today;
-  draw(true); drawMine(); if (onToday) say('밤 12시가 지나 한 장이 뜯겼어요.');
+  draw(true); drawMine(); hangSamples(); if (onToday) say('밤 12시가 지나 한 장이 뜯겼어요.');
 }, CLOCK_MS);
 
 /** 그날 일이 있던 사람에게 그날 장을 보낸다. 날짜마다 주소가 따로 있다. */
@@ -124,9 +124,13 @@ const usePhotoDay = (day, from, matter) => {
   say(`${from === 'name' ? '파일 이름에 적힌 날은' : '사진을 찍은 날은'} ${longDate(base)}이에요.${isReady() ? '' : ' 무슨 일이었는지 골라 주세요.'}`);
 };
 let shots = []; let shotItem; // 벽에 건 사진과, 그 사진들이 무슨 일인지. 고르기 전에는 3년으로 센다.
+/** 쪽을 만든 날이 지났으면 고르기 전의 벽도 오늘에 맞춰 다시 건다. 첫 장이 첫 문장의 '3년 전 오늘' 사진이라 하루만 어긋나도 말이 맞지 않는다. */
+const samplesFor = document.body.dataset.mode === 'mine' ? item : undefined;
+function hangSamples() { const wall = $('#album-wall'); if (shots.length || wall.dataset.today === today) return; wall.innerHTML = sampleWall(today, samplesFor); wall.dataset.today = today; }
+hangSamples();
 function hang() {
   const album = sortAlbum(shots, today, shotItem); $('#album-pick')?.remove(); $('#album-lead').innerHTML = albumSummary(album, shotItem); $('#album-lead').insertAdjacentHTML('afterend', albumPick(CASES, shotItem));
-  $('#album-wall').innerHTML = albumWall(album, shotItem); $('#album-note').textContent = shotItem ? `찍은 날부터 ${byPeriod(shotItem)} 셌어요.` : `찍은 날부터 3년으로 셌어요. ${notUsualText}`;
+  $('#album-wall').innerHTML = albumWall(album, shotItem); const told = $('#album-told'); if (told) told.innerHTML = albumTold(shotItem); $('#album-note').textContent = shotItem ? `찍은 날부터 ${byPeriod(shotItem)} 셌어요.` : `찍은 날부터 3년으로 셌어요. ${notUsualText}`;
 }
 $('#photo').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;

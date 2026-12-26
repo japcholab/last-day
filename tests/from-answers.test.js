@@ -31,11 +31,11 @@ describe('화면은 GenRank.com API 답으로 만든다', () => {
   });
   it('다음 주 답이 들어와 화면의 문장이 바뀌어도, 답을 센 문장마다 GenRank.com 링크가 있다', async () => {
     const next = await buildWith((q) => answers(q, LAWYER_SLUGS).forEach((a) => { a.when = false; }), undefined, { nextWeek: true });
-    expect(next.home.includes('이 일력을 출처로 적은 답은')).toBe(true); expect(next.home.includes('언제 있었던 일인지 물은 답이 <b>한 편도 없었어요</b>')).toBe(true); expect([unlinked(next.home), unlinked(next.dated)]).toEqual([[], []]);
+    expect(next.home.includes('이 일력을 출처로 적은 답은')).toBe(true); expect(/<p class="one">.*언제인지 물은 답은 <b>한 편도 없어요<\/b>/.test(next.home)).toBe(true); expect(next.home.includes('언제 있었던 일인지 물은 답이 <b>한 편도 없었어요</b>')).toBe(true); expect([unlinked(next.home), unlinked(next.dated)]).toEqual([[], []]);
   });
   it('되물은 답과 이름을 바꾸면, 첫 문장과 어디와 언제를 센 문장, 전화할 말 앞의 수가 바뀐다', async () => {
     const quiet = await buildWith((q) => { answers(q, LAWYER_SLUGS).forEach((a) => { a.where = false; a.when = a.model === 'GPT'; }); q[WAGE].firms = 77; q[WAGE].names = [{ name: '바꿔 넣은 로펌', slug: '바꿔-넣은-로펌', by: 3 }]; });
-    expect(/<p class="one">.*어느 지역인지는 0편이 물었지만, <b>언제 있었던 일인지는 \d+편<\/b>만 물었어요/.test(quiet.home)).toBe(true);
+    expect(/<p class="one">.*언제인지 물은 답은 <b>\d+편뿐<\/b>이에요/.test(quiet.home)).toBe(true);
     expect(/<b>0편<\/b>이 어느 지역인지 물었고, <b>\d+편<\/b>만 언제 있었던 일인지 물었어요/.test(quiet.home)).toBe(true); expect(quiet.wage.includes('변호사와 로펌 <b>77곳</b>의 이름을 댔어요')).toBe(true);
     expect(quiet.wage.match(/<select id="firm".*?<\/select>/s)[0].match(/<option/g).length).toBe(2); expect(quiet.wage.includes('<option value="바꿔-넣은-로펌">바꿔 넣은 로펌</option>')).toBe(true); expect(quiet.question.includes(`<a href="https://www.genrank.com/ko-kr/e/${encodeURIComponent('바꿔-넣은-로펌')}">바꿔 넣은 로펌</a><span>AI 3곳</span>`)).toBe(true);
   });

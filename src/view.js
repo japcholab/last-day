@@ -16,9 +16,12 @@ export const weekLabel = `${WM}월 ${WD}일 주 측정`;
 const LONG = COUNTED.slice(SHORT_COUNT); const add = (list) => list.reduce((a, c) => ({ said: a.said + c.said, total: a.total + c.total }), { said: 0, total: 0 });
 const { span, goods } = MEASURED; const md = monthDay;
 export const spanLabel = weeksText(span);
-/** 첫 화면에서 가장 먼저 읽는 말: AI가 어느 지역인지는 물으면서 언제 있었던 일인지는 거의 묻지 않은 정도(API 답을 센 수)와, 그 '언제'를 이 일력이 찾는 방법. */
+/** 첫 화면에서 가장 먼저 읽는 말: 사진첩의 '3년 전 오늘'과 제목의 밤을 잇고, AI가 그 '언제'를 거의 묻지 않은 정도(API 답을 센 수)를 붙인다. 3년 전 같은 날의 사고는 언제 열어도 제목의 밤에 끝난다. */
 const { law: asked } = MEASURED;
-export const claim = `변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 어느 지역인지는 ${comma(asked.where)}편이 물었지만, <b>언제 있었던 일인지는 ${asked.when ? `${comma(asked.when)}편</b>만 물었어요` : '한 편도</b> 묻지 않았어요'}. 언제였는지는 내 사진첩이 알아요.`;
+const thatDay = (isToday) => `${USUAL_YEARS}년 전 ${isToday ? '오늘' : '이날'}`;
+export const claimOf = (isToday) => `사진첩에 <b>${thatDay(isToday)} 찍은 사고 사진</b>이 있다면 배상도 보험금도 그때 끝나요. 변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 언제인지 물은 답은 ${asked.when ? `<b>${comma(asked.when)}편뿐</b>이에요` : '<b>한 편도 없어요</b>'}.`;
+/** 제목 옆에 걸어 둔 그 사진. 누르면 사진첩 벽에서 같은 사진이 며칠 남았는지 보인다. */
+export const snapOf = (isToday, root) => `<a class="snap" href="#album" aria-label="${thatDay(isToday)} 찍은 사고 사진. 내 사진첩에서 끝나는 날 찾는 법 보기"><img src="${root}photo.svg" width="100" height="80" alt=""><b>${thatDay(isToday)}</b></a>`;
 /** 센 수에서 그 답이 있는 GenRank.com 쪽으로 바로 간다. 수를 적은 문장마다 하나씩 단다. */
 export const source = (url, words) => `<a href="${url}">${words}</a>`;
 const INJURY = categoryPage('services-legal-personal-injury'); // 교통사고와 의료사고 질문이 모인 분야
@@ -63,6 +66,12 @@ export const thickness = (left) => (left <= 0 ? 0 : Math.max(5, Math.min(44, Mat
 export function heardLine(item) {
   const t = answersOf(item);
   return `${item.goods ? '물건을 추천한 ' : ''}AI 답 ${comma(t.total)}편 중 이 기한을 말한 답은 ${t.said ? `${comma(t.said)}편이에요` : '없어요'}`;
+}
+/** 사진첩 벽 아래에 적는 말: 사진에서 찾은 기한을 AI는 말했을까. 무슨 일인지 고르기 전에는 벽을 3년으로 걸었으므로 3년인 일을 모두 세고, 고르면 그 일의 답만 센다. */
+export function albumTold(item) {
+  const usual = CASES.filter(isUsual); const all = add(usual.map(answersOf));
+  const line = item ? heardLine(item) : `${USUAL_YEARS}년인 일 ${usual.length}가지로 변호사를 추천받은 AI 답 ${comma(all.total)}편 중 이 기한을 말한 답은 ${all.said ? `${comma(all.said)}편이에요` : '없어요'}`;
+  return `${line.replace(/AI 답 [\d,]+편/, (words) => source(item ? answersPage(item) : categoryPage(), words))}. <small>${item ? weeksOf(item) : spanLabel} 측정</small>`;
 }
 const heardLink = (item) => `<a class="heard" href="${answersPage(item)}" aria-label="${heardLine(item)}. ${weeksOf(item)} 측정. GenRank.com에서 답 보기">${heardLine(item)}<small>GenRank.com, ${weeksOf(item)} 측정</small></a>`;
 /** 검색 설명에 적는 출처. */

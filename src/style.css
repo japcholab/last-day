@@ -24,6 +24,15 @@ h1{font-size:31px;margin-top:14px}
 h2{font-size:25px}
 h3{font-size:20px;margin-top:40px}
 .one{margin-top:8px;color:#3b3420}
+/* 제목 옆에 걸어 둔 사진 한 장: 첫 문장의 '3년 전 오늘 찍은 사고 사진'. 아주 좁은 화면에서는 제목에 자리를 내준다. */
+.with-snap{display:grid;grid-template-columns:1fr auto;align-items:start}
+.with-snap>*{grid-column:1/-1}
+.with-snap h1{grid-column:1;font-size:clamp(26px,7.55vw,31px)}
+.snap{grid-column:2;grid-row:1;position:relative;width:19vw;max-width:80px;margin:8px -8px -20px 0;padding:5px 5px 0;background:var(--paper);font-size:13px;font-weight:700;text-align:center;text-decoration:none;transform:rotate(4deg)}
+.snap::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
+.snap img{display:block;width:100%;height:auto}
+.snap b{display:block;padding:5px 0 6px;line-height:16px;letter-spacing:-.05em;white-space:nowrap}
+@media (max-width:340px){.snap{display:none}}
 /* 입력칸 대신 문장 속 밑줄을 눌러 날짜와 일을 고른다. */
 .say{margin-top:22px;font-size:21px;font-weight:700;line-height:1.75;letter-spacing:-.03em}
 .pick{position:relative;display:inline-block;padding:4px 20px 4px 0;line-height:1.7;border-bottom:2px solid var(--ink);cursor:pointer}
@@ -193,6 +202,7 @@ a.line{display:inline-flex;align-items:center;text-decoration:none}
 .leaf.gone svg,.leaf.gone img{filter:grayscale(1) opacity(.45)}
 .leaf.gone b{color:var(--soft)}
 .leaf:active{transform:rotate(-1.5deg)}
+#album-told small{display:block;font-size:13px;color:var(--soft)}
 /* AI가 되물은 것: 막대 하나가 답의 수 */
 .asks{list-style:none;padding:0;margin-top:18px;display:grid;gap:14px}
 .asks li{display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px 12px;font-size:15px}
@@ -245,7 +255,12 @@ footer p+p{margin-top:8px}
 .top{display:grid;grid-template-columns:1fr 400px;gap:0 64px;max-width:1000px;align-items:start;grid-template-rows:auto 1fr}
 .top .right{grid-column:2;grid-row:1/span 2}
 header,footer{max-width:1000px}
-h1{font-size:48px}
+h1,.with-snap h1{font-size:48px}
+.with-snap{grid-template-columns:1fr 112px;column-gap:28px}
+.with-snap h1{grid-column:1/-1}
+.with-snap .one{grid-column:1;grid-row:2}
+.snap{grid-row:2;width:112px;max-width:none;margin:16px 0 0;padding:7px 7px 0;font-size:17px}
+.snap b{padding:7px 0 9px;line-height:20px}
 .sheet-day{font-size:250px}
 .day .sheet-day{font-size:150px}
 .block{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:64px;align-items:start;max-width:1000px;padding-bottom:56px}

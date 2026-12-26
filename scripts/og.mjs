@@ -7,16 +7,20 @@ const AT_ONCE = 6; const jobs = []; // 그림을 모아 두었다가 창 여섯 
 const only = process.argv[2]; const paint = (file, html) => { if (!only || file.startsWith(only)) jobs.push({ file, html }); };
 const allWeeks = `${spanLabel} 측정`; // 여러 주를 더한 수에는 기간을 적는다. 일 쪽의 여섯 칸만 가장 최근 주 값이다.
 const said = (c) => (c.said === 0 ? '한 곳도 말하지 않았어요' : c.said === c.total ? `${c.total}곳 모두 말했어요` : `${onlyOf(c.said, c.total, '곳')} 말했어요`);
-/** 첫 쪽과 날짜 쪽이 쓰는 문장. 첫 화면의 첫 문장과 같은 수다. */
+/** 날짜 쪽이 쓰는 문장. 첫 화면에서 센 수와 같다. */
 const { goods, law } = MEASURED; const askLine = `변호사를 추천한 AI 답 ${comma(law.total)}편 중<br><b>‘어디’는 ${comma(law.where)}편, ‘언제’는 ${law.when ? `${comma(law.when)}편이` : '한 편도'} ${law.when ? '물었어요' : '묻지 않았어요'}</b>`;
 /** 택배 쪽이 쓰는 문장. */
 const goodsLine = `물건을 추천한 AI 답 ${comma(goods.total)}편 중<br><b>${goods.said ? `반품 기한 7일을 말한 답은 ${comma(goods.said)}편이에요` : '반품 기한 7일을 말한 답은 없어요'}</b>`; const goodsWeeks = `${goodsSpan} 측정`;
-for (const c of [null, ...CASES]) {
-  const byGoods = Boolean(c?.goods); const line = byGoods ? goodsLine : c ? `AI ${c.total}곳에 변호사를 추천받았더니<br><b>기한은 ${said(c)}</b>` : askLine; const foot = byGoods ? goodsWeeks : c ? weekLabel : allWeeks;
-  const big = c ? periodOf(c) : '언제'; const t = c ? c.name : '밤 12시에 끝나는<br>법정 기한';
-  paint(c ? c.id : 'index', `<div style="width:1200px;height:630px;background:#e9b52e;display:grid;grid-template-columns:1fr 410px;gap:60px;padding:64px 72px;align-items:center">
-<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:${c && c.name.length > 7 ? 72 : 82}px;margin:22px 0 26px">${t}</h1><div class="og6" style="font-size:31px;line-height:1.5">${line}</div>${byGoods || !c ? '' : `<div style="transform:scale(2);transform-origin:left;margin-top:34px">${six(c.said, c.total)}</div>`}<p style="font-size:20px;margin-top:${byGoods || !c ? 22 : 44}px">GenRank.com, ${foot}</p></div>
-<div><div class="bind"></div><div class="sheet ${c && (c.days || c.months < 12) ? 'red' : 'ink'}" style="padding:26px 24px"><p class="sheet-day" style="font-size:${big.length > 2 ? 118 : 170}px;font-family:'Abril Fatface','Noto Serif KR',serif;font-weight:900;white-space:nowrap;line-height:1.5">${big}</p><p class="sheet-week" style="font-size:30px;letter-spacing:0;text-indent:0">${c ? '안에 움직이세요' : '까지인지 아세요?'}</p></div><div id="stack" style="height:32px"></div></div></div>`);
+/** 첫 쪽의 그림: 첫 화면의 첫 문장과, 일력에 건 그 사진. */
+paint('index', `<div style="width:1200px;height:630px;background:#e9b52e;display:grid;grid-template-columns:1fr 410px;gap:52px;padding:64px 72px;align-items:center">
+<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:82px;margin:22px 0 26px">밤 12시에 끝나는<br>법정 기한</h1><div style="font-size:31px;line-height:1.5">사진첩에 <b>3년 전 오늘 찍은 사고 사진</b>이<br>있다면 배상도 보험금도 그때 끝나요</div><p style="font-size:20px;line-height:1.6;margin-top:26px">변호사를 추천한 AI 답 ${comma(law.total)}편 중 언제인지 물은 답은 ${law.when ? `${comma(law.when)}편` : '한 편도 없어요'}<br>GenRank.com, ${allWeeks}</p></div>
+<div><div class="bind"></div><div class="sheet ink" style="padding:22px 22px 20px"><img src="./photo.svg" alt="" style="display:block;width:100%"><p class="sheet-week" style="font-size:54px;letter-spacing:-.045em;text-indent:0;margin-top:16px">3년 전 오늘</p></div><div id="stack" style="height:32px"></div></div></div>`);
+for (const c of CASES) {
+  const byGoods = Boolean(c.goods); const line = byGoods ? goodsLine : `AI ${c.total}곳에 변호사를 추천받았더니<br><b>기한은 ${said(c)}</b>`; const foot = byGoods ? goodsWeeks : weekLabel;
+  const big = periodOf(c);
+  paint(c.id, `<div style="width:1200px;height:630px;background:#e9b52e;display:grid;grid-template-columns:1fr 410px;gap:60px;padding:64px 72px;align-items:center">
+<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:${c.name.length > 7 ? 72 : 82}px;margin:22px 0 26px">${c.name}</h1><div class="og6" style="font-size:31px;line-height:1.5">${line}</div>${byGoods ? '' : `<div style="transform:scale(2);transform-origin:left;margin-top:34px">${six(c.said, c.total)}</div>`}<p style="font-size:20px;margin-top:${byGoods ? 22 : 44}px">GenRank.com, ${foot}</p></div>
+<div><div class="bind"></div><div class="sheet ${c.days || c.months < 12 ? 'red' : 'ink'}" style="padding:26px 24px"><p class="sheet-day" style="font-size:${big.length > 2 ? 118 : 170}px;font-family:'Abril Fatface','Noto Serif KR',serif;font-weight:900;white-space:nowrap;line-height:1.5">${big}</p><p class="sheet-week" style="font-size:30px;letter-spacing:0;text-indent:0">안에 움직이세요</p></div><div id="stack" style="height:32px"></div></div></div>`);
 }
 /** 질문, AI, 날짜 쪽의 그림: 왼쪽에 한 문장, 오른쪽에 큰 글자 한 장. */
 const card = (file, small, big, line, word, foot, color = 'ink') => {
@@ -34,6 +38,6 @@ for (const f of firmsOf(COUNTED)) card(ogName(f), `${f.name}에 전화하기 전
 for (let d = 1; d <= 31; d += 1) card(`day-${d}`, `${d}일 밤 12시에 끝나는 기한`, String(d), askLine, '밤 12시까지', '');
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } }); await p.goto('http://localhost:4173/', { waitUntil: 'load' });
-  for (let job = jobs.shift(); job; job = jobs.shift()) { await p.evaluate((h) => { document.body.innerHTML = h; }, job.html); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `assets/og/${job.file}.png` }); }
+  for (let job = jobs.shift(); job; job = jobs.shift()) { await p.evaluate((h) => { document.body.innerHTML = h; }, job.html); await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())])); await p.screenshot({ path: `assets/og/${job.file}.png` }); }
 }));
 await b.close();
