@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from './expect.js';
 import { CASES } from '../dist/js/cases.js'; import { endingOn, exampleOf, nextWorkingDay, solve } from '../dist/js/core.js'; import { addDays } from '../dist/js/dates.js'; import { MEASURED } from '../dist/js/measured.js';
-import { adviceText, callBlock, callTitle, daySheet, endings, heardLine, sayLines } from '../dist/js/view.js'; import { goodsBlock } from '../dist/js/goods.js'; import { calendarOf } from '../dist/js/calendar.js'; import { savedGoods } from '../scripts/goods.mjs';
+import { adviceText, callBlock, callTitle, daySheet, endings, heardLine, sayLines } from '../dist/js/view.js'; import { goodsBlock, goodsSpan } from '../dist/js/goods.js'; import { calendarOf } from '../dist/js/calendar.js'; import { savedGoods } from '../scripts/goods.mjs';
 const parcel = CASES.find((c) => c.id === 'parcel'); const PRODUCTS = 'https://www.genrank.com/ko-kr/c/products'; const CHRISTMAS = '2026-12-25'; const comma = (n) => n.toLocaleString('ko-KR');
 const plain = (html) => html.replace(/<[^>]+>/g, ''); const page = (path) => readFileSync(`dist/${path}index.html`, 'utf8');
 const lines = (base, today) => sayLines(parcel, base, solve(parcel, base, today));
@@ -15,7 +15,9 @@ describe('택배 반품의 마지막 날', () => {
 describe('오늘 장의 택배 줄', () => {
   const { goods } = MEASURED; const sheet = daySheet('2026-12-28', '2026-12-26', './'); const rows = [...sheet.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
   const mine = rows.find((r) => r.includes('./parcel/')); const percent = ({ item }) => Math.round((item.all.said / item.all.total) * 100);
-  it('기한을 말한 답의 비율(1% 단위)이 같으면 오래된 일부터 적는다', () => { const list = endings('2026-12-28'); expect(list.every((e, i) => !i || percent(list[i - 1]) < percent(e) || (percent(list[i - 1]) === percent(e) && list[i - 1].bases[0] <= e.bases[0]))).toBe(true); expect(plain(mine).includes(`AI 답 ${comma(goods.total)}편 중`)).toBe(true); expect(plain(mine).includes(`알려 준 답 ${comma(goods.said)}편`)).toBe(true); });
+  it('첫 문장이 변호사 이야기라 변호사 일을 먼저 적고, 물건 답에서 센 택배는 어느 날이든 맨 뒤에 적는다', () => { for (let day = '2026-12-28', i = 0; i < 400; i += 1, day = nextWorkingDay(addDays(day, 1))) { const ids = endings(day).map(({ item }) => item.id); expect([day, ids.indexOf('parcel') === ids.length - 1, ids.length > 3]).toEqual([day, true, true]); } });
+  it('택배의 편수가 어떤 답인지는 그 줄 바로 아래에 적는다', () => { const hidden = plain(sheet.match(/<details>.*?<\/details>/s)[0]); expect(hidden.includes(`택배의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 질문 ${goods.questions}개의 답이에요. ${goodsSpan} 측정`)).toBe(true); expect(hidden.indexOf('택배의 ') > hidden.indexOf('받은 택배의 반품')).toBe(true); });
+  it('기한을 말한 답의 비율(1% 단위)이 같으면 오래된 일부터 적는다', () => { const list = endings('2026-12-28').filter(({ item }) => !item.goods); expect(list.every((e, i) => !i || percent(list[i - 1]) < percent(e) || (percent(list[i - 1]) === percent(e) && list[i - 1].bases[0] <= e.bases[0]))).toBe(true); expect(plain(mine).includes(`AI 답 ${comma(goods.total)}편 중`)).toBe(true); expect(plain(mine).includes(`알려 준 답 ${comma(goods.said)}편`)).toBe(true); });
   it('줄마다 왼쪽은 그 일로 세어 보는 쪽, 오른쪽은 그 수가 나온 GenRank.com 쪽으로 간다', () => { const links = rows.map((r) => [...r.matchAll(/href="([^"]+)"/g)].map((m) => m[1])); expect(links.find(([left]) => left === './parcel/')).toEqual(['./parcel/', PRODUCTS]); expect(links.every(([mine, theirs]) => /^\.\/[a-z]+\/$/.test(mine) && theirs.startsWith('https://www.genrank.com/ko-kr/'))).toBe(true); });
   it('수의 출처를 장 안에도 적는다', () => expect(sheet.includes('<a class="source" href="https://www.genrank.com/ko-kr">출처 GenRank.com</a>')).toBe(true));
 });

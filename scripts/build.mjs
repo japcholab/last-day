@@ -87,7 +87,7 @@ ${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩
 <div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="ask-links" id="shortcuts"><a href="#paste-here">AI 답 붙여 넣기</a>${home && firms.length ? '<a href="#firms">추천받은 이름으로 찾기</a>' : ''}</p>
 <p class="except" id="except">${v.mayStopText}</p>
-<p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. 왼쪽을 누르면 내 날짜로 세고, 오른쪽을 누르면 GenRank.com에서 그 답을 읽을 수 있어요. 며칠, 몇 년인지까지 말한 답만 셌어요. ${v.basis} ${v.measuredLine}</p>` : ''}</div>
+<p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. ${v.basis} 왼쪽을 누르면 내 날짜로 세고, 오른쪽을 누르면 GenRank.com에서 그 답을 읽을 수 있어요. ${v.spanLabel} 측정</p>` : ''}</div>
 <div><section class="finder"><h2>내 일은 언제 끝날까요?</h2>${yearEnd && `<p class="start" id="year">${yearEnd}</p>`}<div class="say"><span class="pick"><span id="date-text">${longDate(base)}</span><input type="date" id="date" min="2015-01-01" value="${base}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
 <label class="btn ghost photo" for="photo">${isHome ? '' : PHOTO_INPUT}날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p>${isHome ? '' : `<a class="line" href="${root}">밤 12시에 끝나는 기한 보기</a>`}</section></div></main>

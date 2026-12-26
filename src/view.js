@@ -23,9 +23,9 @@ export const claim = `변호사를 추천한 <a href="${categoryPage()}" aria-la
 export const source = (url, words) => `<a href="${url}">${words}</a>`;
 const INJURY = categoryPage('services-legal-personal-injury'); // 교통사고와 의료사고 질문이 모인 분야
 /** 장에 적은 편수가 어떤 질문의 답인지. 일마다 대표 질문 하나만 세어서, 비슷한 질문을 더한 아래쪽 표와 분모가 다르다. */
-export const basis = `택배의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 ${source(PRODUCTS, `질문 ${goods.questions}개`)}의 답이고, 나머지는 일마다 질문 하나에 AI ${MEASURED.ais.length}곳이 한 답이에요.`;
-/** 물건 답과 변호사 답은 받은 주가 다르다. */
-export const measuredLine = `변호사 답은 ${spanLabel}, 물건 답은 ${goodsSpan} 측정`;
+export const basis = `일마다 질문 하나에 AI ${MEASURED.ais.length}곳이 한 답이고, 며칠, 몇 년인지까지 말한 답만 셌어요.`;
+/** 택배만 물건 답에서 세어 편수와 받은 주가 다르다. 그 줄 바로 아래에 적는다. */
+const goodsBasis = `<p class="counted">택배의 ${comma(goods.total)}편은 전자기기, 옷, 화장품처럼 택배로 받는 물건을 추천해 달라는 ${source(PRODUCTS, `질문 ${goods.questions}개`)}의 답이에요. ${goodsSpan} 측정</p>`;
 /** 이 일의 기한을 말했는지 센 답과, 그 답을 읽을 수 있는 GenRank.com 쪽, 답을 받은 주. */
 const answersOf = (item) => item.all;
 const answersPage = (item) => (item.goods ? PRODUCTS : genrank(item.slug));
@@ -89,9 +89,9 @@ export function periodSheet(item) {
 </div>`;
 }
 const SHOW = 3;
-/** 그날 밤 끝나는 일을, GenRank.com 답에서 AI가 기한을 자주 빠뜨린 순서로 적는다. 비율은 1%까지만 견주고, 같으면 오래된 일을 먼저 적는다. */
+/** 그날 밤 끝나는 일을, GenRank.com 답에서 AI가 기한을 자주 빠뜨린 순서로 적는다. 비율은 1%까지만 견주고, 같으면 오래된 일을 먼저 적는다. 첫 문장이 변호사를 추천한 답의 이야기라, 물건 답에서 센 택배는 맨 뒤에 둔다. */
 const toldPercent = (item) => { const t = answersOf(item); return Math.round((t.said / (t.total || 1)) * 100); };
-export const endings = (day) => endingOn(CASES, day).sort((a, b) => toldPercent(a.item) - toldPercent(b.item) || a.bases[0].localeCompare(b.bases[0]));
+export const endings = (day) => endingOn(CASES, day).sort((a, b) => Boolean(a.item.goods) - Boolean(b.item.goods) || toldPercent(a.item) - toldPercent(b.item) || a.bases[0].localeCompare(b.bases[0]));
 /** 여러 날은 물결표로 묶는다. '25일부터 28일'이라고 적으면 시작한 날과 끝나는 날로 읽힌다. */
 const spanDates = (b) => { const first = longDate(b[0]); const end = b.at(-1); return b.length === 1 ? first : b[0].slice(0, 7) === end.slice(0, 7) ? `${first.slice(0, -1)}~${parts(end)[2]}일` : `${first}~${b[0].slice(0, 4) === end.slice(0, 4) ? md(end) : longDate(end)}`; };
 /** 꼭 그만큼 전 같은 날이면 '3년 전 오늘'로, 날로 세는 기한은 '90일 전'으로, 여러 날이 모였으면 날짜로 적는다. */
@@ -136,7 +136,7 @@ export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => ad
 export function daySheet(day, today, root = './') {
   const [y, m, d] = parts(day); const due = dueDay(day); const list = endings(due); const days = gathered(due);
   const row = ({ item, bases }) => { const { total, said } = answersOf(item); return `<li><a class="what" href="${root}${item.id}/"><small>${agoText(item, bases, due, today)}</small>${item.row}</a><a class="told" href="${answersPage(item)}" aria-label="AI 답 ${comma(total)}편 중 ${comma(said)}편이 이 기한을 말함. GenRank.com에서 답 보기"><small>AI 답 ${comma(total)}편 중</small><span>알려 준 답 <b>${comma(said)}편</b></span></a></li>`; };
-  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}${closing(due) ? `<p class="rest">${closing(due)}년에 생긴 ${USUAL_YEARS}년 기한은 이 장이 마지막이에요.</p>` : ''}${day === today ? `<p class="by">이런 일이 있었다면 <b class="clock">${daysLeft(due, today)}</b></p>` : ''}<ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul><div class="foot">${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul></details>` : ''}<a class="source" href="${SOURCE}">출처 GenRank.com</a></div>`;
+  const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}${closing(due) ? `<p class="rest">${closing(due)}년에 생긴 ${USUAL_YEARS}년 기한은 이 장이 마지막이에요.</p>` : ''}${day === today ? `<p class="by">이런 일이 있었다면 <b class="clock">${daysLeft(due, today)}</b></p>` : ''}<ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul><div class="foot">${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul>${list.at(-1).item.goods ? goodsBasis : ''}</details>` : ''}<a class="source" href="${SOURCE}">출처 GenRank.com</a></div>`;
   return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}" data-until="${due}">
   <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
   ${body}</div>`;

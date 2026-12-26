@@ -21,7 +21,7 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 ```sh
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve  # http://localhost:4173
-npm test  # 245개
+npm test  # 247개
 npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
 ```
 
@@ -51,7 +51,7 @@ npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
 | `GET /questions/{slug}/results?week=` | 지난 주의 답 받기 |
 | `GET /categories/{key}/questions` | 물건 질문의 목록 |
 
-- **오늘 장에 걸 일을 API 답이 고릅니다.** 그날 밤 끝나는 13가지 가운데 AI가 기한을 가장 자주 빠뜨린 셋입니다(`src/view.js`의 `endings`). 답을 바꾸면 첫 문장과 순서가 바뀌는지 `tests/from-answers.test.js`가 봅니다.
+- **오늘 장에 걸 일을 API 답이 고릅니다.** 변호사를 찾는 일 12가지 가운데 그날 밤 끝나고 AI가 기한을 가장 자주 빠뜨린 셋입니다(`src/view.js`의 `endings`). 답을 바꾸면 첫 문장과 순서가 바뀌는지 `tests/from-answers.test.js`가 봅니다.
 - **답을 센 문장마다 그 답이 있는 GenRank.com 쪽이 열립니다.** 첫 쪽에만 링크가 100개 넘고, 빠진 곳이 없는지 `tests/pages.test.js`가 모든 쪽을 봅니다.
 
 ```html

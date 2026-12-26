@@ -23,12 +23,10 @@ describe('화면은 GenRank.com API 답으로 만든다', () => {
     expect(orderOf(now.sheet).at(-1) === WAGE).toBe(false); expect(orderOf(told.sheet).at(-1)).toBe(WAGE);
     expect(now.wage.includes('바꿔 넣은 답')).toBe(false); expect(told.wage.includes('바꿔 넣은 답: 3년 안에 청구하세요.')).toBe(true); expect(told.question.includes('기한은 <b>한 편도 말하지 않았어요</b>')).toBe(false);
   });
-  it('물건 답이 모두 7일을 말했다고 바꾸면, 택배 반품이 첫 줄에서 맨 뒤로 가고 그 수와 인용이 바뀐다', async () => {
-    const first = (sheet) => sheet.match(/<a class="what" href="\.\/([a-z]+)\/"/)[1]; const last = (sheet) => [...sheet.matchAll(/<a class="what" href="\.\/([a-z]+)\/"/g)].at(-1)[1];
-    // 어떤 주의 답이 들어와 있어도 같은 것을 견주게, 변호사 답은 모두 기한을 말한 것으로 두고 물건 답만 바꾼다. 비율이 같으면 오래된 일이 먼저라 7일인 택배가 맨 뒤로 간다.
-    const loud = (q) => Object.values(q).flatMap(({ answers: list }) => list).filter((a) => a.status === 'ok').forEach((a) => Object.assign(a, { said: true, quote: '3년 안에 청구하세요.' })); const setGoods = (said, quotes) => (w) => { for (const k of w.kinds) for (const a of Object.values(k.answers)) Object.assign(a, { said: said(a), talk: a.total }); w.quotes = quotes; };
-    const now = await buildWith(loud, setGoods(() => 0, [])); const told = await buildWith(loud, setGoods((a) => a.total, [{ slug: 'x', model: 'GPT', quote: '바꿔 넣은 답: 7일 안에 반품하세요.' }]));
-    expect(first(now.sheet)).toBe('parcel'); expect(last(told.sheet)).toBe('parcel'); const counted = (home) => home.match(/산 물건을 7일 안에 돌려보낼 수 있다고 말한 답은 (.*?)\./)[1]; expect(counted(now.home)).toBe('<b>한 편도 없어요</b>'); expect(/^<b>[\d,]+편<\/b>이에요$/.test(counted(told.home))).toBe(true);
+  it('물건 답이 모두 7일을 말했다고 바꾸면, 오늘 장의 택배 줄과 첫 화면의 수, 택배 쪽의 인용이 바뀐다', async () => {
+    const parcelRow = (sheet) => sheet.match(/href="\.\/parcel\/">.*?<\/li>/s)[0].match(/알려 준 답 <b>([\d,]+)편/)[1]; const setGoods = (said, quotes) => (w) => { for (const k of w.kinds) for (const a of Object.values(k.answers)) Object.assign(a, { said: said(a), talk: a.total }); w.quotes = quotes; };
+    const now = await buildWith(() => {}, setGoods(() => 0, [])); const told = await buildWith(() => {}, setGoods((a) => a.total, [{ slug: 'x', model: 'GPT', quote: '바꿔 넣은 답: 7일 안에 반품하세요.' }]));
+    expect(parcelRow(now.sheet)).toBe('0'); expect(Number(parcelRow(told.sheet).replace(/,/g, '')) > 0).toBe(true); const counted = (home) => home.match(/산 물건을 7일 안에 돌려보낼 수 있다고 말한 답은 (.*?)\./)[1]; expect(counted(now.home)).toBe('<b>한 편도 없어요</b>'); expect(/^<b>[\d,]+편<\/b>이에요$/.test(counted(told.home))).toBe(true);
     expect(told.parcel.includes('바꿔 넣은 답: 7일 안에 반품하세요.')).toBe(true); expect(now.parcel.includes('바꿔 넣은 답')).toBe(false);
   });
   it('다음 주 답이 들어와 화면의 문장이 바뀌어도, 답을 센 문장마다 GenRank.com 링크가 있다', async () => {
