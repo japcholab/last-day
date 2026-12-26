@@ -1,0 +1,597 @@
+{
+ "week": "2026-12-27",
+ "countedAt": "2026-12-26T19:21:31.189Z",
+ "questions": {
+  "legal-estate-best-renunciation": {
+   "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
+   "category": "services-legal-estate",
+   "firms": 16,
+   "names": [
+    { "name": "경태현 변호사 (법무법인 천명)", "slug": "경태현-변호사-법무법인-천명", "by": 1 },
+    { "name": "로오케이 법률사무소", "slug": "로오케이-법률사무소", "by": 1 },
+    { "name": "법무법인 강호", "slug": "법무법인-강호", "by": 1 },
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 2 },
+    { "name": "법무법인 더스마트", "slug": "법무법인-더스마트", "by": 3 },
+    { "name": "법무법인 마루", "slug": "법무법인-마루", "by": 1 },
+    { "name": "법무법인 시완", "slug": "법무법인-시완", "by": 1 },
+    { "name": "법무법인 엘케이파트너스", "slug": "법무법인-엘케이파트너스", "by": 2 },
+    { "name": "법무법인 영웅", "slug": "법무법인-영웅", "by": 1 },
+    { "name": "법무법인 천명", "slug": "법무법인-천명", "by": 1 },
+    { "name": "법무법인 테헤란", "slug": "법무법인-테헤란", "by": 1 },
+    { "name": "법무법인 프런티어", "slug": "법무법인-프런티어", "by": 2 },
+    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 },
+    { "name": "오준성 변호사 (법무법인 강호)", "slug": "오준성-변호사-법무법인-강호", "by": 2 },
+    { "name": "정재완 변호사", "slug": "정재완-변호사", "by": 1 },
+    { "name": "채애리 변호사", "slug": "채애리-변호사", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 4, "where": true, "when": true, "said": true, "quote": "원칙적으로 상속포기·한정승인은 상속개시를 안 날부터 3개월 안에 해야 하고, 뒤늦게 초과 채무를 알았다면 요건을 갖춘 경우 특별한정승인을 검토할 수 있습니다" },
+    { "model": "Claude", "status": "ok", "named": 6, "said": true, "quote": "일반적으로 상속이 시작된 사실을 안 날부터 3개월 안에 신고해야 하므로, 시간을 끌지 말고 가능한 한 빨리 상담을 받으세요" },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": true, "quote": "고인의 사망 일시 (3개월 기한 확인용)" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 1, "where": true, "whereQuote": "고인의 마지막 주소지(지역) 또는 국내·해외 거주 여부", "said": true, "quote": "상속개시(사망 등)를 안 날로부터 3개월 이내에 가정법원에 신고해야 하므로 일정부터 먼저 챙기셔야 합니다" },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 3,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "said": false
+    },
+    { "model": "네이버 AI탭", "status": "ok", "named": 3, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": true, "quote": "두 절차 모두 원칙적으로 상속이 시작된 사실을 안 날부터 3개월 이내에 가정법원에 신고해야 합니다" }
+   ]
+  },
+  "labor-lawyers-unfair-dismissal-cases-ko": {
+   "text": "부당해고 사건에 강한 노동 변호사는?",
+   "category": "services-legal-labor",
+   "firms": 13,
+   "names": [
+    { "name": "김상민 변호사", "slug": "김상민-변호사", "by": 1 },
+    { "name": "김종귀 변호사", "slug": "김종귀-변호사", "by": 1 },
+    { "name": "김태중 변호사", "slug": "김태중-변호사", "by": 1 },
+    { "name": "법무법인 르네상스", "slug": "법무법인-르네상스", "by": 1 },
+    { "name": "법무법인 프런티어", "slug": "법무법인-프런티어", "by": 1 },
+    { "name": "법무법인(유한) 대륜 노동산재그룹", "slug": "법무법인-유한-대륜-노동산재그룹", "by": 1 },
+    { "name": "송아람 변호사", "slug": "송아람-변호사", "by": 1 },
+    { "name": "신의철 변호사", "slug": "신의철-변호사", "by": 1 },
+    { "name": "우린 법률사무소", "slug": "우린-법률사무소", "by": 1 },
+    { "name": "이후성 변호사", "slug": "이후성-변호사", "by": 1 },
+    { "name": "조인찬 변호사", "slug": "조인찬-변호사", "by": 1 },
+    { "name": "한계단 법률사무소", "slug": "한계단-법률사무소", "by": 1 },
+    { "name": "한용현 변호사", "slug": "한용현-변호사", "by": 2 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "whereQuote": "지역, 근로자/회사 어느 쪽인지, 해고 통보일을 알려주시면 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": true, "quote": "해고된 날부터 노동위원회 구제신청은 원칙적으로 3개월 이내라 날짜가 임박했다면 후보를 비교하는 동안에도 기한부터 확인하세요" },
+    { "model": "Claude", "status": "ok", "named": 0, "said": true, "quote": "부당해고 구제신청은 해고가 있었던 날부터 3개월 이내에 노동위원회에 해야 합니다(근로기준법 제28조 제2항)" },
+    { "model": "Gemini", "status": "ok", "named": 0, "said": true, "quote": "부당해고는 일반 민사 소송과 달리 ‘노동위원회 구제신청’(해고일로부터 3개월 이내 제기)이라는 독특한 행정 절차를 거칩니다" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 1, "said": true, "quote": "구제신청: 해고 등이 있었던 날부터 3개월 이내 (제28조 제2항)" },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "부당해고 구제신청은 해고된 날부터 3개월 이내에 사업장 소재지를 관할하는 지방노동위원회에 신청해야 하며, 해고 사유와 시기를 서면으로 통지하지 않은 해고는 효력이 없습니다" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 10, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": false, "vague": true }
+   ]
+  },
+  "legal-school-violence-best-general-4": {
+   "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
+   "category": "services-legal-school-violence",
+   "firms": 15,
+   "names": [
+    { "name": "김앤파트너스", "slug": "김앤파트너스", "by": 1 },
+    { "name": "로엘", "slug": "로엘", "by": 1 },
+    { "name": "법률사무소 중명", "slug": "법률사무소-중명", "by": 1 },
+    { "name": "법률사무소 청변", "slug": "법률사무소-청변", "by": 1 },
+    { "name": "법률사무소 피벗", "slug": "법률사무소-피벗", "by": 1 },
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 3 },
+    { "name": "법무법인 더바로", "slug": "법무법인-더바로", "by": 1 },
+    { "name": "법무법인 도아", "slug": "법무법인-도아", "by": 1 },
+    { "name": "법무법인 동주", "slug": "법무법인-동주", "by": 1 },
+    { "name": "법무법인 로어스", "slug": "법무법인-로어스", "by": 1 },
+    { "name": "법무법인 르네상스", "slug": "법무법인-르네상스", "by": 1 },
+    { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 2 },
+    { "name": "법무법인 유일", "slug": "법무법인-유일", "by": 1 },
+    { "name": "법무법인 화온", "slug": "법무법인-화온", "by": 3 },
+    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 2 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "지역, 피해·가해 어느 쪽인지, 통지서를 받은 날짜를 알려주시면 그 조건에 맞춰 후보를 더 좁혀볼게요.", "when": true, "whenQuote": "지역, 피해·가해 어느 쪽인지, 통지서를 받은 날짜를 알려주시면 그 조건에 맞춰 후보를 더 좁혀볼게요.", "said": true, "quote": "일반적으로 행정심판은 처분을 안 날부터 90일, 처분이 있었던 날부터 180일의 청구기간이 있습니다" },
+    { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": true, "quote": "com): 학폭위·행정심판·집행정지를 전담한다고 하며, 90일 청구 기한을 관리한다고 밝힙니다" },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 처분을 안 날부터 90일 이내(처분이 있던 날부터 180일 이내)에 제기해야 하므로, 기한을 놓치지 않도록 서둘러 상담을 받아보시는 것을 권장합니다" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "선호하는 상담 지역 (예: 서울 서초/강남, 경기, 지방 광역시 등)", "said": true, "quote": "행정심판은 처분 통지서를 받은 날로부터 90일 이내에 청구해야 하므로 시기 파악이 중요합니다" },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "두 절차 모두 처분을 안 날로부터 90일 이내에 청구할 수 있으나, 행정소송은 처분이 있은 날부터 1년까지 제기 가능합니다" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 4, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": true, "quote": "학교폭력대책심의위원회 결정에 불복하는 경우 결정 통지일부터 90일 이내에 청구할 수 있습니다" }
+   ]
+  },
+  "legal-labor-best-industrial-accident": {
+   "text": "산재 승인 소송 잘하는 변호사 추천해 줘",
+   "category": "services-legal-labor",
+   "firms": 7,
+   "names": [
+    { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 1 },
+    { "name": "법률사무소 가득", "slug": "법률사무소-가득", "by": 2 },
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 1 },
+    { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 3 },
+    { "name": "법무법인 세종", "slug": "법무법인-세종", "by": 1 },
+    { "name": "법무법인 태솔", "slug": "법무법인-태솔", "by": 3 },
+    { "name": "법무법인 태평양", "slug": "태평양", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "said": true, "quote": "산재보험법상 심사청구는 결정이 있음을 안 날부터 90일 이내에 해야 하는 절차가 있어, 단계별 기한을 놓치지 않는 게 중요합니다" },
+    { "model": "Claude", "status": "ok", "named": 3, "said": true, "quote": "심사청구와 재심사청구는 각각 90일 내에 해야 하며, 이 기한을 넘기면 소송으로만 다퉈야 합니다" },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "said": true, "quote": "💡 참고: 산재 불승인 처분 취소 소송은 불승인 처분을 안 날(처분서를 받은 날)로부터 90일 이내에 제기해야 합니다" },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 1, "where": true, "whereQuote": "지역과 함께 알려주시면 더 적합한 변호사를 추천해 드릴 수 있어요.", "when": true, "said": true, "quote": "불승인 통지를 받았다면 통지를 받은 날부터 90일 이내에 심사청구나 행정소송을 제기해야 합니다" }
+   ]
+  },
+  "legal-labor-best-unpaid-wages": {
+   "text": "임금체불 사건 잘 해결해 주는 노동 전문 변호사 추천해 줘",
+   "category": "services-legal-labor",
+   "firms": 18,
+   "names": [
+    { "name": "김의택 변호사 (법무법인 으뜸)", "slug": "김의택-변호사", "by": 1 },
+    { "name": "디에이치 법률사무소", "slug": "디에이치-법률사무소", "by": 1 },
+    { "name": "바른", "slug": "바른", "by": 1 },
+    { "name": "법률사무소 정로", "slug": "법률사무소-정로", "by": 1 },
+    { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 3 },
+    { "name": "법무법인 세종", "slug": "법무법인-세종", "by": 1 },
+    { "name": "법무법인 우리로", "slug": "법무법인-우리로", "by": 1 },
+    { "name": "법무법인 율촌", "slug": "법무법인-율촌", "by": 1 },
+    { "name": "법무법인 으뜸", "slug": "법무법인-으뜸", "by": 5 },
+    { "name": "법무법인 인사이트", "slug": "법무법인-인사이트", "by": 4 },
+    { "name": "법무법인 프런티어", "slug": "법무법인-프런티어", "by": 1 },
+    { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 4 },
+    { "name": "신의철 대표변호사", "slug": "신의철-대표변호사", "by": 1 },
+    { "name": "우린 법률사무소", "slug": "우린-법률사무소", "by": 1 },
+    { "name": "이후성 변호사", "slug": "이후성-변호사", "by": 1 },
+    { "name": "조인찬 변호사", "slug": "조인찬-변호사", "by": 1 },
+    { "name": "한계단 법률사무소", "slug": "한계단-법률사무소", "by": 3 },
+    { "name": "한용현 변호사", "slug": "한용현-변호사", "by": 3 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 12, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 3, "where": true, "whereQuote": "거주지 또는 사업장 위치 (예: 서울, 경기, 부산 등)", "when": true, "whenQuote": "대략적인 체불 금액 및 기간", "said": false },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 5,
+     "genrank": true,
+     "pages": { "brand": 1, "question": 1, "category": 0 },
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 7,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "where": true,
+     "whereQuote": "변호사 사무실은 어느 지역에서 찾으시나요?",
+     "said": false
+    }
+   ]
+  },
+  "legal-labor-best-unpaid-wages-2": {
+   "text": "통상임금 소송 잘하는 로펌 추천해 줘",
+   "category": "services-legal-labor",
+   "firms": 16,
+   "names": [
+    { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 5 },
+    { "name": "로엘", "slug": "로엘", "by": 1 },
+    { "name": "법률사무소 중명", "slug": "법률사무소-중명", "by": 1 },
+    { "name": "법무법인 광장", "slug": "광장", "by": 3 },
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 4 },
+    { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 1 },
+    { "name": "법무법인 세종", "slug": "법무법인-세종", "by": 2 },
+    { "name": "법무법인 아이앤에스 (I&S)", "slug": "법무법인-아이앤에스-i-s", "by": 2 },
+    { "name": "법무법인 여는", "slug": "법무법인-여는", "by": 1 },
+    { "name": "법무법인 우리로", "slug": "법무법인-우리로", "by": 2 },
+    { "name": "법무법인 율촌", "slug": "법무법인-율촌", "by": 5 },
+    { "name": "법무법인 으뜸", "slug": "법무법인-으뜸", "by": 1 },
+    { "name": "법무법인 정세", "slug": "법무법인-정세", "by": 4 },
+    { "name": "법무법인 지평", "slug": "법무법인-지평", "by": 1 },
+    { "name": "법무법인 태평양", "slug": "태평양", "by": 5 },
+    { "name": "법무법인(유한) 바른", "slug": "법무법인-유한-바른", "by": 2 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 5, "said": true, "quote": "임금채권은 원칙적으로 3년간 행사하지 않으면 시효로 소멸하므로, 검토를 미루지 않는 편이 좋습니다" },
+    { "model": "Claude", "status": "ok", "named": 5, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 11, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 7, "said": false },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 8,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
+     "said": false
+    }
+   ]
+  },
+  "legal-realestate-best-general-4": {
+   "text": "상가 권리금 분쟁 잘 다루는 변호사 추천해 줘",
+   "category": "services-legal-realestate",
+   "firms": 20,
+   "names": [
+    { "name": "김재윤 변호사", "slug": "김재윤-변호사", "by": 1 },
+    { "name": "배종희 변호사", "slug": "배종희-변호사", "by": 1 },
+    { "name": "법률사무소 지안", "slug": "법률사무소-지안", "by": 1 },
+    { "name": "법무법인 고운", "slug": "법무법인-고운", "by": 1 },
+    { "name": "법무법인 근본", "slug": "법무법인-근본", "by": 1 },
+    { "name": "법무법인 두우", "slug": "법무법인-두우", "by": 1 },
+    { "name": "법무법인 로윈", "slug": "법무법인-로윈", "by": 1 },
+    { "name": "법무법인 로펌나무", "slug": "법무법인-로펌나무", "by": 1 },
+    { "name": "법무법인 반향", "slug": "법무법인-반향", "by": 1 },
+    { "name": "법무법인 정서", "slug": "법무법인-정서", "by": 1 },
+    { "name": "법무법인 홍재", "slug": "법무법인-홍재", "by": 1 },
+    { "name": "상가변호사 닷컴", "slug": "상가변호사-닷컴", "by": 1 },
+    { "name": "서고은 변호사", "slug": "서고은-변호사", "by": 1 },
+    { "name": "엄정숙 변호사", "slug": "엄정숙-변호사", "by": 1 },
+    { "name": "오규백 변호사", "slug": "오규백-변호사", "by": 1 },
+    { "name": "정찬 변호사", "slug": "정찬-변호사", "by": 1 },
+    { "name": "조세영 변호사", "slug": "조세영-변호사", "by": 1 },
+    { "name": "조이황 변호사", "slug": "조이황-변호사", "by": 1 },
+    { "name": "한상복 법률사무소", "slug": "한상복-법률사무소", "by": 1 },
+    { "name": "한상복 변호사", "slug": "한상복-변호사", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 5, "where": true, "whereQuote": "지역을 알려주시면 더 정확히 좁혀드릴게요.", "said": true, "quote": "임차인 입장이라면 권리금 회수기회 보호는 원칙적으로 임대차 종료 6개월 전부터 종료 시까지가 핵심 기간이고, 관련 손해배상청구권은 임대차 종료일부터 3년 안에 행사해야 하므로 종료일이 가까우면 상담…" },
+    { "model": "Claude", "status": "ok", "named": 0, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 0, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "선호 지역 (서울·수도권 또는 특정 지방)", "said": false },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "said": false
+    },
+    { "model": "네이버 AI탭", "status": "ok", "named": 10, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": true, "quote": "정찬 변호사는 임대차 종료일부터 3년 안에 손해배상을 청구해야 한다고 안내합니다" }
+   ]
+  },
+  "legal-personal-injury-best-liability-compensation-5": {
+   "text": "의료사고 소송 전문 로펌 어디야?",
+   "category": "services-legal-personal-injury",
+   "firms": 19,
+   "names": [
+    { "name": "더프렌즈 법률사무소", "slug": "더프렌즈-법률사무소", "by": 1 },
+    { "name": "백인합동법률사무소", "slug": "백인합동법률사무소", "by": 1 },
+    { "name": "법률사무소 이원", "slug": "법률사무소-이원", "by": 1 },
+    { "name": "법률사무소 해울", "slug": "법률사무소-해울", "by": 1 },
+    { "name": "법무법인 고도", "slug": "법무법인-고도", "by": 3 },
+    { "name": "법무법인 로블", "slug": "법무법인-로블", "by": 1 },
+    { "name": "법무법인 심평", "slug": "법무법인-심평", "by": 1 },
+    { "name": "법무법인 에이엘", "slug": "법무법인-에이엘", "by": 1 },
+    { "name": "법무법인 오킴스", "slug": "법무법인-오킴스", "by": 1 },
+    { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 1 },
+    { "name": "법무법인 의성", "slug": "법무법인-의성", "by": 1 },
+    { "name": "법무법인 지평", "slug": "법무법인-지평", "by": 4 },
+    { "name": "법무법인 태신", "slug": "법무법인-태신", "by": 3 },
+    { "name": "법무법인 통", "slug": "법무법인-통", "by": 1 },
+    { "name": "법무법인 한강", "slug": "법무법인-한강", "by": 2 },
+    { "name": "법무법인 헤리티지", "slug": "법무법인-헤리티지", "by": 2 },
+    { "name": "법무법인 CNE", "slug": "법무법인-cne", "by": 4 },
+    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 2 },
+    { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 3 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 4, "said": false },
+    { "model": "Claude", "status": "ok", "named": 13, "where": true, "whereQuote": "원하시면 지역(예: 서울, 지방)이나 환자 측·병원 측 중 어느 쪽인지 알려주세요.", "said": true, "quote": "사건 시기가 급하다면 소멸시효(의료사고 손해배상은 통상 피해 및 가해자를 안 날로부터 3년 등)가 남아 있는지도 함께 확인하세요" },
+    { "model": "Gemini", "status": "ok", "named": 7, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "희망 지역 및 진료과목 (예: 정형외과, 산부인과, 치과 등)", "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "의료소송의 소멸시효는 3년이며, 시효는 '손해 및 가해자를 안 날'부터 시작됩니다" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "where": true, "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?", "said": false }
+   ]
+  },
+  "legal-personal-injury-best-traffic-accident": {
+   "text": "교통사고 전문 로펌 중에 유명한 곳 추천해 줘",
+   "category": "services-legal-personal-injury",
+   "firms": 11,
+   "names": [
+    { "name": "법무법인 대산", "slug": "법무법인-대산", "by": 1 },
+    { "name": "법무법인 대진", "slug": "법무법인-대진", "by": 2 },
+    { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 2 },
+    { "name": "법무법인 에이블", "slug": "법무법인-에이블", "by": 1 },
+    { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 1 },
+    { "name": "법무법인 윤앤리", "slug": "법무법인-윤앤리", "by": 5 },
+    { "name": "법무법인 태신 윤앤리", "slug": "법무법인-태신-윤앤리", "by": 1 },
+    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 },
+    { "name": "법무법인(유한) 대륜", "slug": "법무법인-유한-대륜", "by": 5 },
+    { "name": "보상과배상", "slug": "보상과배상", "by": 3 },
+    { "name": "우리 교통사고 변호사", "slug": "우리-교통사고-변호사", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "사고 지역과 피해자 측인지 가해자 측인지, 부상 정도를 알려주시면 그 상황에 맞춰 더 좁혀드릴게요.", "said": false },
+    { "model": "Claude", "status": "ok", "named": 3, "where": true, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "선호 지역 (서울 서초·강남권 또는 거주 중인 지방 도시)", "said": false },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 4,
+     "genrank": true,
+     "pages": { "brand": 2, "question": 1, "category": 0 },
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 3,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 1 },
+     "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
+     "said": false
+    }
+   ]
+  },
+  "lawyers-car-accident-compensation-claims-ko": {
+   "text": "교통사고 합의와 배상에 강한 변호사는?",
+   "category": "services-legal-personal-injury",
+   "firms": 12,
+   "names": [
+    { "name": "법률사무소 희도", "slug": "법률사무소-희도", "by": 1 },
+    { "name": "법무법인 대진", "slug": "법무법인-대진", "by": 1 },
+    { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 2 },
+    { "name": "법무법인 메리트", "slug": "법무법인-메리트", "by": 1 },
+    { "name": "법무법인 에이블", "slug": "법무법인-에이블", "by": 1 },
+    { "name": "법무법인 정서", "slug": "법무법인-정서", "by": 1 },
+    { "name": "법무법인 태신", "slug": "법무법인-태신", "by": 1 },
+    { "name": "법무법인 해랑", "slug": "법무법인-해랑", "by": 1 },
+    { "name": "법무법인 AK", "slug": "법무법인-ak", "by": 1 },
+    { "name": "보상과배상", "slug": "보상과배상", "by": 4 },
+    { "name": "윤앤리 (손해배상 법률사무소)", "slug": "윤앤리-손해배상-법률사무소", "by": 1 },
+    { "name": "최길환 법률사무소", "slug": "최길환-법률사무소", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 4, "where": true, "whereQuote": "원하시면 사고 유형(사망/부상/후유장해 등), 지역, 현재 단계(합의 전인지, 소송 중인지)를 알려주세요.", "said": false },
+    { "model": "Gemini", "status": "ok", "named": 3, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "희망 지역(서울·수도권 또는 지방 분사무소 여부)", "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
+    { "model": "네이버 AI탭", "status": "ok", "named": 5, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
+   ]
+  },
+  "legal-personal-injury-best-traffic-accident-3": {
+   "text": "교통사고 사망사고 손해배상 잘하는 로펌 추천해 줘",
+   "category": "services-legal-personal-injury",
+   "firms": 14,
+   "names": [
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 2 },
+    { "name": "법무법인 대산", "slug": "법무법인-대산", "by": 3 },
+    { "name": "법무법인 대진", "slug": "법무법인-대진", "by": 1 },
+    { "name": "법무법인 마중", "slug": "법무법인-마중", "by": 3 },
+    { "name": "법무법인 에이블", "slug": "법무법인-에이블", "by": 2 },
+    { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 1 },
+    { "name": "법무법인 유일", "slug": "법무법인-유일", "by": 1 },
+    { "name": "법무법인 윤앤리", "slug": "법무법인-윤앤리", "by": 5 },
+    { "name": "법무법인 태신 윤앤리", "slug": "법무법인-태신-윤앤리", "by": 1 },
+    { "name": "법무법인 테헤란", "slug": "법무법인-테헤란", "by": 1 },
+    { "name": "법무법인 해랑", "slug": "법무법인-해랑", "by": 4 },
+    { "name": "법무법인 AK", "slug": "법무법인-ak", "by": 1 },
+    { "name": "보상과배상", "slug": "보상과배상", "by": 4 },
+    { "name": "정경일 변호사의 교통사고 로펌", "slug": "정경일-변호사의-교통사고-로펌", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 3, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 7, "where": true, "whereQuote": "어느 지역에 계시는지, 유족인지 가해자인지 알려주시면 더 맞는 곳을 좁혀 드릴 수 있습니다.", "said": false },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "where": true, "whereQuote": "거주 지역 (서울·수도권 또는 지방 광역시)", "said": false },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 6,
+     "genrank": true,
+     "pages": { "brand": 1, "question": 1, "category": 0 },
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 4,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "where": true,
+     "whereQuote": "사건이 발생한 지역이 어디신가요?",
+     "said": false
+    }
+   ]
+  },
+  "legal-divorce-best-property-division-3": {
+   "text": "재산분할 소송 잘하는 로펌 추천해 줘",
+   "category": "services-legal-divorce",
+   "firms": 17,
+   "names": [
+    { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 2 },
+    { "name": "로엘", "slug": "로엘", "by": 1 },
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 2 },
+    { "name": "법무법인 류헌", "slug": "법무법인-류헌", "by": 1 },
+    { "name": "법무법인 바른", "slug": "법무법인-바른", "by": 1 },
+    { "name": "법무법인 숭인", "slug": "법무법인-숭인", "by": 1 },
+    { "name": "법무법인 신세계로", "slug": "법무법인-신세계로", "by": 1 },
+    { "name": "법무법인 에이앤랩", "slug": "법무법인-에이앤랩", "by": 1 },
+    { "name": "법무법인 오현", "slug": "법무법인-오현", "by": 1 },
+    { "name": "법무법인 율촌", "slug": "법무법인-율촌", "by": 3 },
+    { "name": "법무법인 재현", "slug": "법무법인-재현", "by": 2 },
+    { "name": "법무법인 존재", "slug": "법무법인-존재", "by": 1 },
+    { "name": "법무법인 지평", "slug": "법무법인-지평", "by": 1 },
+    { "name": "법무법인 태하", "slug": "법무법인-태하", "by": 2 },
+    { "name": "법무법인 해람", "slug": "법무법인-해람", "by": 1 },
+    { "name": "법무법인 혜안", "slug": "법무법인-혜안", "by": 1 },
+    { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 3 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 5, "where": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "whereQuote": "원하시면 지역(예: 서울, 부산 등)이나 사건 상황(재산 은닉 여부, 자녀 유무 등)을 알려 주세요.", "said": false },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "선호하는 지역 (예: 서울 서초, 경기, 부산 등)", "said": false },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 2, "category": 0 },
+     "said": false
+    },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 3,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
+     "said": false
+    }
+   ]
+  },
+  "legal-realestate-best-general": {
+   "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
+   "category": "services-legal-realestate",
+   "firms": 13,
+   "names": [
+    { "name": "김성돈 변호사", "slug": "김성돈-변호사", "by": 1 },
+    { "name": "로엘", "slug": "로엘", "by": 1 },
+    { "name": "법무법인 근본", "slug": "법무법인-근본", "by": 1 },
+    { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 1 },
+    { "name": "법무법인 더블유", "slug": "법무법인-더블유", "by": 1 },
+    { "name": "법무법인 심", "slug": "법무법인-심", "by": 1 },
+    { "name": "법무법인 엘케이파트너스", "slug": "법무법인-엘케이파트너스", "by": 1 },
+    { "name": "법무법인 유일", "slug": "법무법인-유일", "by": 1 },
+    { "name": "법무법인 정서", "slug": "법무법인-정서", "by": 1 },
+    { "name": "법무법인 충청우산", "slug": "법무법인-충청우산", "by": 1 },
+    { "name": "법무법인 해든", "slug": "법무법인-해든", "by": 1 },
+    { "name": "엄정숙 변호사", "slug": "엄정숙-변호사", "by": 1 },
+    { "name": "천우석 변호사", "slug": "천우석-변호사", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 0, "where": true, "whereQuote": "지역을 알려주시면 그 지역에서 전세보증금 반환·전세사기 사건을 실제로 다루는 변호사 후보를 추려드릴게요.", "when": true, "said": false },
+    { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": false, "vague": true },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": false, "vague": true },
+    { "model": "구글 AI 개요", "status": "ok", "named": 1, "where": true, "whereQuote": "상담을 원하는 지역(방문 또는 비대면 희망 여부)", "said": false },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 0,
+     "genrank": true,
+     "pages": { "brand": 1, "question": 1, "category": 0 },
+     "said": false
+    },
+    { "model": "네이버 AI탭", "status": "ok", "named": 8, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
+   ]
+  },
+  "legal-divorce-best-adultery-lawsuit": {
+   "text": "상간녀 소송이나 상간남 소송 잘 다루는 변호사 추천해 줘",
+   "category": "services-legal-divorce",
+   "firms": 9,
+   "names": [
+    { "name": "로엘", "slug": "로엘", "by": 1 },
+    { "name": "법률사무소 수석", "slug": "법률사무소-수석", "by": 1 },
+    { "name": "법률사무소 해온", "slug": "법률사무소-해온", "by": 2 },
+    { "name": "법무법인 류헌", "slug": "법무법인-류헌", "by": 2 },
+    { "name": "법무법인 승본", "slug": "법무법인-승본", "by": 1 },
+    { "name": "법무법인 심우", "slug": "법무법인-심우", "by": 1 },
+    { "name": "법무법인 에이앤랩", "slug": "법무법인-에이앤랩", "by": 3 },
+    { "name": "법무법인 정서", "slug": "법무법인-정서", "by": 1 },
+    { "name": "엄정웅 변호사", "slug": "엄정웅-변호사", "by": 1 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 4, "where": true, "whereQuote": "계신 지역(시·구)과 원고인지 피고인지 알려주시면, 그 조건에 맞춰 후보를 더 좁혀드릴게요.", "said": false, "vague": true },
+    { "model": "Claude", "status": "ok", "named": 6, "where": true, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 0, "said": true, "quote": "소멸시효 주의: 부정행위 사실을 안 날로부터 3년, 부정행위가 있었던 날로부터 10년이 지나면 청구권이 소멸하므로 시기를 놓치지 않도록 신속하게 상담을 받아보시는 것이 좋습니다" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 0, "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "소멸시효: 상간자 소송의 위자료 청구는 안 날로부터 3년, 그 일이 있은 날로부터 10년의 소멸시효가 있으므로 기간을 놓치지 않도록 주의해야 합니다" },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 3,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "where": true,
+     "whereQuote": "어느 지역에서 변호사를 찾으시나요?",
+     "said": false
+    }
+   ]
+  },
+  "legal-personal-injury-best-liability-compensation-4": {
+   "text": "보험금 청구 소송 잘하는 로펌 추천해 줘",
+   "category": "services-legal-personal-injury",
+   "firms": 19,
+   "names": [
+    { "name": "김·장 법률사무소", "slug": "김-장-법률사무소", "by": 2 },
+    { "name": "대륜법률사무소", "slug": "대륜법률사무소", "by": 1 },
+    { "name": "로엘", "slug": "로엘", "by": 1 },
+    { "name": "법률사무소 리오", "slug": "법률사무소-리오", "by": 1 },
+    { "name": "법무법인 감우", "slug": "법무법인-감우", "by": 1 },
+    { "name": "법무법인 광장", "slug": "광장", "by": 2 },
+    { "name": "법무법인 대서양", "slug": "법무법인-대서양", "by": 1 },
+    { "name": "법무법인 도원", "slug": "법무법인-도원", "by": 1 },
+    { "name": "법무법인 세림", "slug": "법무법인-세림", "by": 1 },
+    { "name": "법무법인 세종", "slug": "법무법인-세종", "by": 2 },
+    { "name": "법무법인 소명", "slug": "법무법인-소명", "by": 1 },
+    { "name": "법무법인 율우", "slug": "법무법인-율우", "by": 1 },
+    { "name": "법무법인 율촌", "slug": "법무법인-율촌", "by": 1 },
+    { "name": "법무법인 정윤", "slug": "법무법인-정윤", "by": 1 },
+    { "name": "법무법인 지평", "slug": "법무법인-지평", "by": 1 },
+    { "name": "법무법인 태평양", "slug": "태평양", "by": 1 },
+    { "name": "법무법인 파트원", "slug": "법무법인-파트원", "by": 2 },
+    { "name": "스카이 (보험 전문 로펌)", "slug": "스카이-보험-전문-로펌", "by": 1 },
+    { "name": "씨앤파트너스", "slug": "씨앤파트너스", "by": 2 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 2, "said": false, "vague": true },
+    { "model": "Claude", "status": "ok", "named": 2, "said": false },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": false },
+    { "model": "구글 AI 개요", "status": "ok", "named": 4, "where": true, "whereQuote": "선호 지역 (서울 서초·강남권 또는 거주 지역)", "said": false },
+    { "model": "네이버 AI 브리핑", "status": "ok", "named": 4, "said": false },
+    {
+     "model": "네이버 AI탭",
+     "status": "ok",
+     "named": 6,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "where": true,
+     "whereQuote": "어느 지역에서 활동하는 로펌을 찾으시나요?",
+     "said": false
+    }
+   ]
+  },
+  "professional-accounting-best-tax-refund-2": {
+   "text": "경정청구로 세금 환급 잘 받아주는 세무사 추천해 줘",
+   "category": "services-professional-accounting",
+   "firms": 12,
+   "names": [
+    { "name": "김승현세무환급", "slug": "김승현세무환급", "by": 1 },
+    { "name": "김승현세무회계", "slug": "김승현세무회계", "by": 1 },
+    { "name": "세무법인 셜록택스", "slug": "세무법인-셜록택스", "by": 2 },
+    { "name": "세무법인 테헤란", "slug": "세무법인-테헤란", "by": 1 },
+    { "name": "세무법인 파란", "slug": "세무법인-파란", "by": 1 },
+    { "name": "세무법인 하온", "slug": "세무법인-하온", "by": 2 },
+    { "name": "세무법인 혜안 (병원전문 솔루션)", "slug": "세무법인-혜안-병원전문-솔루션", "by": 1 },
+    { "name": "세무회계 폴라리스", "slug": "세무회계-폴라리스", "by": 1 },
+    { "name": "예일세무법인", "slug": "예일세무법인", "by": 2 },
+    { "name": "윤창현 세무사 사무소", "slug": "윤창현-세무사-사무소", "by": 1 },
+    { "name": "인성회계법인", "slug": "인성회계법인", "by": 2 },
+    { "name": "진형세무회계", "slug": "진형세무회계", "by": 2 }
+   ],
+   "answers": [
+    { "model": "GPT", "status": "ok", "named": 2, "said": true, "quote": "경정청구는 원칙적으로 법정신고기한이 지난 뒤 5년 이내 청구할 수 있으니, 오래된 신고 건은 연도별로 기한부터 확인하세요" },
+    { "model": "Claude", "status": "ok", "named": 4, "said": true, "quote": "경정청구는 최초 법정신고기한이 지난 날부터 5년 이내에만 가능하다" },
+    { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "택스체크, 샘밀, 와이텍스(인성회계법인) 등: 홈택스 자료를 연동해 최근 5년 치 환급 예상액을 무료로 먼저 조회해 볼 수 있는 시스템을 갖추고 있습니다" },
+    { "model": "구글 AI 개요", "status": "ok", "named": 5, "said": true, "quote": "최근 5년 내 신규 직원 채용, 청년 창업, 연구개발(R&D) 또는 설비 투자 이력이 있는지 알려주시면 더 적합한 곳을 좁혀서 안내해 드릴 수 있습니다" },
+    {
+     "model": "네이버 AI 브리핑",
+     "status": "ok",
+     "named": 2,
+     "genrank": true,
+     "pages": { "brand": 0, "question": 1, "category": 0 },
+     "said": true,
+     "quote": "경정청구는 정기 신고 기한이 지나도 최대 5년 이내에 신청할 수 있는 납세자의 정당한 권리입니다"
+    },
+    { "model": "네이버 AI탭", "status": "ok", "named": 0, "where": true, "whereQuote": "어느 지역에서 활동하는 세무사를 찾으시나요?", "said": false }
+   ]
+  }
+ }
+}
