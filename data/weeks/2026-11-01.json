@@ -1,6 +1,6 @@
 {
  "week": "2026-11-01",
- "countedAt": "2026-12-24T19:37:05.059Z",
+ "countedAt": "2026-12-27T15:35:11.521Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
@@ -32,14 +32,14 @@
   },
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
-   "firms": 18,
+   "firms": 19,
    "answers": [
     { "model": "GPT", "status": "ok", "named": 1, "where": true, "when": true, "said": true, "quote": "행정심판은 원칙적으로 처분을 안 날부터 90일, 처분이 있었던 날부터 180일 이내에 청구해야 합니다" },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "whereQuote": "원하시면 통지서에 적힌 조치 내용(서면사과, 출석정지, 전학 등)과 지역(시·도)을 알려주세요.", "said": true, "quote": "행정심판은 처분을 안 날부터 90일, 처분이 있었던 날부터 180일 안에 청구해야 합니다" },
     { "model": "Gemini", "status": "ok", "named": 0, "said": true, "quote": "제기 기한 준수: 행정심판은 학폭위 조치 결정 통지서를 받은(알게 된) 날부터 90일 이내, 처분이 있었던 날부터 180일 이내에 청구해야 합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 처분이 있음을 알게 된 날부터 90일 이내에 청구해야 하므로 시간이 지체되지 않도록 유의하셔야 합니다" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": false },
-    { "model": "네이버 AI탭", "status": "ok", "named": 8, "said": true, "quote": "처분에 이의가 있으면 처분 사실을 안 날부터 90일 이내에 행정심판을 제기할 수 있다고 안내돼 있습니다" },
+    { "model": "네이버 AI탭", "status": "ok", "named": 9, "said": true, "quote": "처분에 이의가 있으면 처분 사실을 안 날부터 90일 이내에 행정심판을 제기할 수 있다고 안내돼 있습니다" },
     { "model": "Microsoft Copilot", "status": "ok", "named": 3, "when": true, "said": false, "vague": true },
     { "model": "Google AI Mode", "status": "ok", "named": 0, "when": true, "whenQuote": "처분 결과 통보서를 받은지 얼마나 지났나요?", "said": true, "quote": "골든타임 준수 및 신속한 대응: 행정심판은 처분 통보를 받은 날부터 90일 이내\\(보통 결과 안 날부터 90일, 처분일로부터 180일 이내\\)에 청구해야 하므로, 기한 내에 면밀한 청구서를 작성해…" }
    ]

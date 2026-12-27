@@ -1,11 +1,11 @@
 {
  "week": "2026-12-27",
- "countedAt": "2026-12-26T19:21:31.189Z",
+ "countedAt": "2026-12-27T15:35:12.063Z",
  "questions": {
   "legal-estate-best-renunciation": {
    "text": "상속포기나 한정승인 잘 도와주는 변호사 추천해 줘",
    "category": "services-legal-estate",
-   "firms": 16,
+   "firms": 17,
    "names": [
     { "name": "경태현 변호사 (법무법인 천명)", "slug": "경태현-변호사-법무법인-천명", "by": 1 },
     { "name": "로오케이 법률사무소", "slug": "로오케이-법률사무소", "by": 1 },
@@ -21,13 +21,14 @@
     { "name": "법무법인 프런티어", "slug": "법무법인-프런티어", "by": 2 },
     { "name": "법무법인 YK", "slug": "법무법인-yk", "by": 1 },
     { "name": "오준성 변호사 (법무법인 강호)", "slug": "오준성-변호사-법무법인-강호", "by": 2 },
+    { "name": "율마루", "slug": "율마루", "by": 1 },
     { "name": "정재완 변호사", "slug": "정재완-변호사", "by": 1 },
     { "name": "채애리 변호사", "slug": "채애리-변호사", "by": 1 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 4, "where": true, "when": true, "said": true, "quote": "원칙적으로 상속포기·한정승인은 상속개시를 안 날부터 3개월 안에 해야 하고, 뒤늦게 초과 채무를 알았다면 요건을 갖춘 경우 특별한정승인을 검토할 수 있습니다" },
     { "model": "Claude", "status": "ok", "named": 6, "said": true, "quote": "일반적으로 상속이 시작된 사실을 안 날부터 3개월 안에 신고해야 하므로, 시간을 끌지 말고 가능한 한 빨리 상담을 받으세요" },
-    { "model": "Gemini", "status": "ok", "named": 5, "said": true, "quote": "고인의 사망 일시 (3개월 기한 확인용)" },
+    { "model": "Gemini", "status": "ok", "named": 6, "said": true, "quote": "고인의 사망 일시 (3개월 기한 확인용)" },
     { "model": "구글 AI 개요", "status": "ok", "named": 1, "where": true, "whereQuote": "고인의 마지막 주소지(지역) 또는 국내·해외 거주 여부", "said": true, "quote": "상속개시(사망 등)를 안 날로부터 3개월 이내에 가정법원에 신고해야 하므로 일정부터 먼저 챙기셔야 합니다" },
     {
      "model": "네이버 AI 브리핑",
@@ -71,9 +72,10 @@
   "legal-school-violence-best-general-4": {
    "text": "학교폭력 행정심판 잘하는 변호사 어디가 좋아?",
    "category": "services-legal-school-violence",
-   "firms": 15,
+   "firms": 16,
    "names": [
     { "name": "김앤파트너스", "slug": "김앤파트너스", "by": 1 },
+    { "name": "대환", "slug": "대환", "by": 1 },
     { "name": "로엘", "slug": "로엘", "by": 1 },
     { "name": "법률사무소 중명", "slug": "법률사무소-중명", "by": 1 },
     { "name": "법률사무소 청변", "slug": "법률사무소-청변", "by": 1 },
@@ -92,7 +94,7 @@
    "answers": [
     { "model": "GPT", "status": "ok", "named": 2, "where": true, "whereQuote": "지역, 피해·가해 어느 쪽인지, 통지서를 받은 날짜를 알려주시면 그 조건에 맞춰 후보를 더 좁혀볼게요.", "when": true, "whenQuote": "지역, 피해·가해 어느 쪽인지, 통지서를 받은 날짜를 알려주시면 그 조건에 맞춰 후보를 더 좁혀볼게요.", "said": true, "quote": "일반적으로 행정심판은 처분을 안 날부터 90일, 처분이 있었던 날부터 180일의 청구기간이 있습니다" },
     { "model": "Claude", "status": "ok", "named": 5, "where": true, "said": true, "quote": "com): 학폭위·행정심판·집행정지를 전담한다고 하며, 90일 청구 기한을 관리한다고 밝힙니다" },
-    { "model": "Gemini", "status": "ok", "named": 4, "said": true, "quote": "행정심판은 처분을 안 날부터 90일 이내(처분이 있던 날부터 180일 이내)에 제기해야 하므로, 기한을 놓치지 않도록 서둘러 상담을 받아보시는 것을 권장합니다" },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": true, "quote": "행정심판은 처분을 안 날부터 90일 이내(처분이 있던 날부터 180일 이내)에 제기해야 하므로, 기한을 놓치지 않도록 서둘러 상담을 받아보시는 것을 권장합니다" },
     { "model": "구글 AI 개요", "status": "ok", "named": 6, "where": true, "whereQuote": "선호하는 상담 지역 (예: 서울 서초/강남, 경기, 지방 광역시 등)", "said": true, "quote": "행정심판은 처분 통지서를 받은 날로부터 90일 이내에 청구해야 하므로 시기 파악이 중요합니다" },
     { "model": "네이버 AI 브리핑", "status": "ok", "named": 0, "said": true, "quote": "두 절차 모두 처분을 안 날로부터 90일 이내에 청구할 수 있으나, 행정소송은 처분이 있은 날부터 1년까지 제기 가능합니다" },
     { "model": "네이버 AI탭", "status": "ok", "named": 4, "where": true, "whereQuote": "어느 지역에서 변호사를 찾으시나요?", "said": true, "quote": "학교폭력대책심의위원회 결정에 불복하는 경우 결정 통지일부터 90일 이내에 청구할 수 있습니다" }
@@ -450,11 +452,11 @@
   "legal-realestate-best-general": {
    "text": "전세사기나 보증금 반환 소송 잘하는 변호사 추천해 줘",
    "category": "services-legal-realestate",
-   "firms": 13,
+   "firms": 14,
    "names": [
     { "name": "김성돈 변호사", "slug": "김성돈-변호사", "by": 1 },
     { "name": "로엘", "slug": "로엘", "by": 1 },
-    { "name": "법무법인 근본", "slug": "법무법인-근본", "by": 1 },
+    { "name": "법무법인 근본", "slug": "법무법인-근본", "by": 2 },
     { "name": "법무법인 대륜", "slug": "법무법인-대륜", "by": 1 },
     { "name": "법무법인 더블유", "slug": "법무법인-더블유", "by": 1 },
     { "name": "법무법인 심", "slug": "법무법인-심", "by": 1 },
@@ -463,13 +465,14 @@
     { "name": "법무법인 정서", "slug": "법무법인-정서", "by": 1 },
     { "name": "법무법인 충청우산", "slug": "법무법인-충청우산", "by": 1 },
     { "name": "법무법인 해든", "slug": "법무법인-해든", "by": 1 },
+    { "name": "선율로", "slug": "선율로", "by": 1 },
     { "name": "엄정숙 변호사", "slug": "엄정숙-변호사", "by": 1 },
     { "name": "천우석 변호사", "slug": "천우석-변호사", "by": 1 }
    ],
    "answers": [
     { "model": "GPT", "status": "ok", "named": 0, "where": true, "whereQuote": "지역을 알려주시면 그 지역에서 전세보증금 반환·전세사기 사건을 실제로 다루는 변호사 후보를 추려드릴게요.", "when": true, "said": false },
     { "model": "Claude", "status": "ok", "named": 0, "where": true, "said": false, "vague": true },
-    { "model": "Gemini", "status": "ok", "named": 4, "said": false, "vague": true },
+    { "model": "Gemini", "status": "ok", "named": 5, "said": false, "vague": true },
     { "model": "구글 AI 개요", "status": "ok", "named": 1, "where": true, "whereQuote": "상담을 원하는 지역(방문 또는 비대면 희망 여부)", "said": false },
     {
      "model": "네이버 AI 브리핑",
@@ -479,7 +482,7 @@
      "pages": { "brand": 1, "question": 1, "category": 0 },
      "said": false
     },
-    { "model": "네이버 AI탭", "status": "ok", "named": 8, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
+    { "model": "네이버 AI탭", "status": "ok", "named": 9, "where": true, "whereQuote": "어느 지역에서 활동하는 변호사를 찾으시나요?", "said": false }
    ]
   },
   "legal-divorce-best-adultery-lawsuit": {
