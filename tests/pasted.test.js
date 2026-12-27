@@ -17,6 +17,12 @@ describe('붙여 넣은 답이 추천한 곳', () => {
     const item = { slug: 's', id: 'none', names: [{ name: '법무법인 마중', slug: 'a', by: 1 }, { name: '김의택 변호사 (법무법인 으뜸)', slug: 'b', by: 1 }, { name: '법무법인(유한) 대륜', slug: 'c', by: 1 }] };
     expect(firmsInText('1. **법무법인 대륜** 2. 김의택  변호사', item).map((n) => n.slug)).toEqual(['b', 'c']); expect(firmsInText('법무법인 바다를 추천해요.', item)).toEqual([]);
   });
+  it('괄호 안에 적은 이름도 찾는다. 김앤장과 김·장은 같은 곳이다', () => {
+    const names = ['법무법인 강호', '정재완 변호사', '법무법인(유한) 대륜', '김·장 법률사무소', '법무법인 바다'].map((name, i) => ({ name, slug: String(i), by: 1 })); const found = (text) => firmsInText(text, { slug: 's', id: 'none', names }).map((n) => n.name);
+    expect(found('**오준성 변호사(법무법인 강호)** — 상속포기를 안내해요.')).toEqual(['법무법인 강호']); expect(found('**2. 법무법인 시완 (정재완 변호사)**')).toEqual(['정재완 변호사']);
+    expect(found('법무법인(유한) 대륜과 법무법인 대륜')).toEqual(['법무법인(유한) 대륜']); expect(found('1. 김앤장 법률사무소 (주로 회사 측)')).toEqual(['김·장 법률사무소']); expect(found('김·장 법률사무소')).toEqual(['김·장 법률사무소']);
+    expect(found('법무법인 (바다가 보이는 곳)')).toEqual([]);
+  });
   it('로펌이라는 말이 없는 이름은 띄어 쓴 보통 말과 헷갈리지 않게 적힌 그대로일 때만 찾는다', () => {
     const item = { slug: 's', id: 'none', names: [{ name: '보상과배상', slug: 'a', by: 1 }] }; const found = (text) => firmsInText(text, item).map((n) => n.slug);
     expect(found('상담처로는 **보상과배상**, 법무법인 바다가 있어요.')).toEqual(['a']); expect(found('보상과 배상을 제대로 받으려면 기록을 남기세요.')).toEqual([]);

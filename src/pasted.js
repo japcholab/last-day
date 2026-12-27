@@ -20,11 +20,12 @@ export function matterOf(text) {
   const [first, second] = CASES.map((item) => ({ item, times: timesOf(item, text) })).sort((a, b) => b.times - a.times);
   return first.times > second.times ? first.item : null;
 }
-const bare = (text) => text.replace(/\([^)]*\)/g, '').replace(/[\s·*]+/g, ''); const SHORTEST = 4; // 세 글자 이하인 이름은 다른 낱말 속에서도 나온다.
+const packed = (text) => text.replace(/김앤장/g, '김장').replace(/[\s·*]+/g, ''); const bare = (text) => packed(text.replace(/\([^)]*\)/g, '')); const SHORTEST = 4; // 세 글자 이하인 이름은 다른 낱말 속에서도 나온다.
 const OFFICE = /법무법인|법률사무소|로펌|변호사/; // 이 말이 없는 이름('보상과배상')은 '보상과 배상' 같은 보통 말과 헷갈리지 않게 적힌 그대로만 찾는다.
 /** 이번 주 이 일에 AI가 댄 이름(GenRank.com 답의 entities) 가운데 붙여 넣은 답에도 적힌 곳. */
 export function firmsInText(text, item) {
-  const body = bare(text); const found = namesFor(item).filter((n) => bare(n.name).length >= SHORTEST && (OFFICE.test(n.name) ? body.includes(bare(n.name)) : text.includes(n.name)));
+  const body = `${bare(text)}|${packed(text.replace(/[()]/g, '|'))}`; // '법무법인(유한) 대륜'은 괄호를 빼고, '정재완 변호사(법무법인 강호)'의 로펌은 괄호 안에서 찾는다.
+  const found = namesFor(item).filter((n) => bare(n.name).length >= SHORTEST && (OFFICE.test(n.name) ? body.includes(bare(n.name)) : text.includes(n.name)));
   return [...new Map(found.map((n) => [bare(n.name), n])).values()].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
 }
 /** exact: 기한을 말한 문장. vague: 기한이나 반품 이야기는 있지만 며칠, 몇 년인지는 없다. */
