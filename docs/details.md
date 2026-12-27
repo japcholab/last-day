@@ -13,6 +13,7 @@ README에서 옮긴 자세한 내용입니다. 무엇인지와 실행 방법은 
 | 몇 년 안에 움직여야 하는지 말한 답 | 62편(그중 23편이 Claude) |
 | 답에 나온 변호사·로펌 이름 | 2,412번 |
 
+- AI는 지금 GenRank.com이 재는 여섯 곳만 셉니다. 11월 29일 주까지는 Microsoft Copilot과 Google AI Mode의 답도 있었지만 12월 6일 주부터 없어서, 아홉 주를 같은 조건으로 견주려고 뺐습니다.
 - 어디인지는 이렇게 묻습니다: "사건이 발생한 지역이 어디신가요?" ([네이버 AI탭, 12월 27일 주](https://www.genrank.com/ko-kr/q/legal-personal-injury-best-traffic-accident-3))
 - '언제'에는 "체불 기간", "계약 기간"처럼 넓은 말도 넉넉하게 넣었습니다. 그래도 21편이고, 교통사고·의료사고 답 214편에서는 **1편**입니다.
 - 되물은 말은 `src/ask-back.js`의 규칙으로 셌습니다. 센 문장 284개(어디 263, 언제 21)는 `node scripts/review.mjs asks`로 뽑아 Claude Code가 모두 읽었고, 잘못 센 것은 없었습니다.
