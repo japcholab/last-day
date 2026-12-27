@@ -11,29 +11,32 @@ export const KINDS = [
 ];
 const PAGE = 200; const CHUNK = 50; // API가 한 번에 주는 가장 큰 수: 질문 목록 200개, 답 질문 50개 치
 const SPARE = 20; // 다른 요청에 남겨 두는 횟수
-const ENOUGH = 0.9; // 이만큼 받았으면 그 주를 센다. 새로 생긴 질문 몇 개는 그 주 답이 없을 수 있다.
+const ENOUGH = 0.9; // 이만큼 받았으면 그 주를 센다. 질문 몇 개는 그 주 답이 없을 수 있다.
 
-/** 정해 둔 분야의 살아 있는 질문. */
-export async function listGoods(client) {
+/** 처음 센 질문(767개). GenRank.com의 질문이 늘어도 이것만 세야 주마다 견줄 수 있고, 하루 한도 1,000번 안에 다 받는다. */
+export const countedGoods = () => readJson(join(DATA, 'goods-questions.json'));
+/** 정해 둔 분야의 살아 있는 질문 가운데 처음 센 것. */
+export async function listGoods(client, counted = countedGoods()) {
+  const known = new Set(counted);
   const list = [];
   for (const { key } of KINDS) for (let offset = 0, total = 1; offset < total; offset += PAGE) {
     const page = await client.get(`/categories/${key}/questions`, { limit: String(PAGE), offset: String(offset) }); total = page.total;
-    list.push(...page.questions.filter((q) => q.status === 'active').map(({ slug }) => ({ slug, kind: key })));
+    list.push(...page.questions.filter((q) => q.status === 'active' && known.has(q.slug)).map(({ slug }) => ({ slug, kind: key })));
   }
   return list;
 }
 /** 답 원문은 m(AI), t(글), e(글에 나온 이름)만 남긴다. 저장소에 올리지 않는 data/raw에만 둔다. */
 const slim = ({ models, responses }, kind) => { const nameOf = new Map((models || []).map((m) => [m.model_id, m.name])); return { kind, responses: responses.filter((r) => r.status === 'ok' && r.response_text).map((r) => ({ m: surfaceOf(nameOf.get(r.model_id) || r.model_id), t: r.response_text, e: [...new Set((r.entities || []).map((x) => x.name))] })) }; };
 /** 가장 최근 주의 답을 받는다. 횟수는 질문 수만큼 세므로 오늘 다 받을 수 없으면 받지 않고, 아직 다 재지 않은 주면 세지 않는다(null). 절반만 세면 지난주와 견줄 수 없다. */
-export async function fetchGoods(client, week, have = {}, save = () => {}) {
-  const list = await listGoods(client); const got = { ...have }; const missing = list.filter(({ slug }) => !got[slug]);
+export async function fetchGoods(client, week, have = {}, save = () => {}, counted = countedGoods()) {
+  const list = await listGoods(client, counted); const got = { ...have }; const missing = list.filter(({ slug }) => !got[slug]);
   if (client.left.day !== null && Number(client.left.day) < missing.length + SPARE) return null;
   for (let i = 0; i < missing.length; i += CHUNK) {
     const part = missing.slice(i, i + CHUNK); const { results } = await client.get('/questions/results', { slugs: part.map((q) => q.slug).join(',') });
     for (const r of results) if (r.week_start === week) got[r.question.slug] = slim(r, part.find((q) => q.slug === r.question.slug).kind);
     save(got); // 중간에 끊겨도 받은 만큼은 남는다.
   }
-  return list.filter(({ slug }) => got[slug]).length >= list.length * ENOUGH ? got : null;
+  return list.filter(({ slug }) => got[slug]).length >= counted.length * ENOUGH ? got : null;
 }
 const GAP_MS = 2100; const FOR_NIGHT = 100; // 1분에 30번을 넘지 않게 쉰다. 매일 밤 작업이 쓸 횟수는 남긴다.
 const NOT_MEASURED = ['WEEK_NOT_MEASURED', 'NOT_FOUND']; const rest = (ms) => new Promise((next) => { setTimeout(next, ms); });

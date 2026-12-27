@@ -1,7 +1,7 @@
 // 물건을 추천한 답에서 반품 기한(받은 날부터 7일)을 말했는지 센다. 문장은 GenRank.com으로 받은 실제 답의 말투다.
 import { describe, expect, it } from './expect.js';
 import { findReturnTalk } from '../src/return-talk.js';
-import { countGoods, fetchGoods, fetchPastGoods, KINDS } from '../scripts/goods.mjs';
+import { countedGoods, countGoods, fetchGoods, fetchPastGoods, KINDS, savedGoods } from '../scripts/goods.mjs';
 
 const read = (text) => { const { talk, said } = findReturnTalk(text); return [Boolean(talk), Boolean(said)]; };
 describe('물건을 추천한 답에서 반품 이야기 찾기', () => {
@@ -36,6 +36,7 @@ describe('물건 답 세기', () => {
   it('답 원문은 남기지 않는다', () => expect(JSON.stringify(countGoods('2026-12-20', raw)).includes('러그를 추천합니다')).toBe(false));
 });
 
+const ALL = KINDS.map(({ key }) => `${key}-best`); const NONE = [{}, () => {}]; // 처음 센 질문, 받아 둔 것 없이 시작할 때
 /** 정해 둔 질문을 주는 가짜 GenRank.com. 질문은 분야마다 하나씩 있다. */
 function fake(left) {
   const calls = []; const slugOf = (key) => `${key}-best`;
@@ -48,15 +49,21 @@ function fake(left) {
 }
 describe('새 주의 물건 답 받기', () => {
   it('반품 이야기를 한 답이 있던 수면용품까지, 정해 둔 분야마다 살아 있는 질문만 빈 답을 빼고 받는다', async () => {
-    const { calls, client } = fake('900'); const got = await fetchGoods(client, '2026-12-27');
+    const { calls, client } = fake('900'); const got = await fetchGoods(client, '2026-12-27', ...NONE, ALL);
     expect(KINDS.some((k) => k.key === 'products-health-sleep')).toBe(true); expect(Object.keys(got).length).toBe(KINDS.length); expect(calls.filter((c) => c.path === '/questions/results').length).toBe(1);
     expect(got[`${KINDS[0].key}-best`]).toEqual({ kind: KINDS[0].key, responses: [{ m: 'GPT', t: '이 물건을 추천합니다.', e: ['가'] }] });
   });
   it('이미 받아 둔 질문은 다시 받지 않는다', async () => {
-    const first = `${KINDS[0].key}-best`; const { calls, client } = fake('900'); await fetchGoods(client, '2026-12-27', { [first]: { kind: KINDS[0].key, responses: [] } });
+    const first = `${KINDS[0].key}-best`; const { calls, client } = fake('900'); await fetchGoods(client, '2026-12-27', { [first]: { kind: KINDS[0].key, responses: [] } }, () => {}, ALL);
     expect(calls.find((c) => c.path === '/questions/results').params.slugs.split(',').includes(first)).toBe(false);
   });
-  it('오늘 남은 횟수로 다 받을 수 없으면 하나도 받지 않고 다음 날로 미룬다', async () => { const { calls, client } = fake('5'); expect(await fetchGoods(client, '2026-12-27')).toBe(null); expect(calls.some((c) => c.path === '/questions/results')).toBe(false); });
+  it('오늘 남은 횟수로 다 받을 수 없으면 하나도 받지 않고 다음 날로 미룬다', async () => { const { calls, client } = fake('5'); expect(await fetchGoods(client, '2026-12-27', ...NONE, ALL)).toBe(null); expect(calls.some((c) => c.path === '/questions/results')).toBe(false); });
+  it('GenRank.com에 질문이 늘어도 처음 센 질문만 받는다: 주마다 같은 질문을 견주고, 하루 횟수를 넘지 않는다', async () => {
+    const first = ALL.slice(0, 2); const { calls, client } = fake('25'); const got = await fetchGoods(client, '2026-12-27', ...NONE, first);
+    expect(Object.keys(got)).toEqual(first); expect(calls.filter((c) => c.path === '/questions/results').flatMap((c) => c.params.slugs.split(','))).toEqual(first);
+  });
+  it('처음 센 질문이 많이 사라졌으면 남은 것만으로 세지 않는다', async () => { const { client } = fake('900'); expect(await fetchGoods(client, '2026-12-27', ...NONE, [...ALL, ...ALL.map((slug) => `${slug}-gone`)])).toBe(null); });
+  it('처음 센 질문의 목록은 이미 센 주의 질문 수와 같고, 하루 한도 1,000번 안에 들어온다', () => { const counted = countedGoods(); expect(new Set(counted).size).toBe(counted.length); expect(Math.max(...savedGoods().map((w) => w.kinds.reduce((n, k) => n + k.questions, 0)))).toBe(counted.length); expect(counted.length < 900).toBe(true); });
 });
 describe('지난 주의 물건 답 받기', () => {
   const list = [{ slug: '가', kind: KINDS[0].key }, { slug: '나', kind: KINDS[1].key }, { slug: '다', kind: KINDS[1].key }];
