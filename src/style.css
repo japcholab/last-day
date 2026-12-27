@@ -1,6 +1,6 @@
 /*
  * 마지막 날의 모양
- * - 벽: 노란 벽지 한 색(--wall). 종이: 흰 일력 한 장(--paper). 글자: 먹(--ink). 쉬는 날과 마감만 빨강(--red), 토요일만 파랑(--blue).
+ * - 벽: 노란 벽지 한 색(--wall). 종이: 흰 일력 한 장(--paper). 글자: 먹(--ink). 쉬는 날과 마감, 빠진 기한만 빨강(--red), 토요일만 파랑(--blue).
  * - 글꼴: 날짜 숫자 Abril Fatface, 제목 Noto Serif KR 900, 본문 IBM Plex Sans KR.
  * - 순서: 오늘 날짜 > 밤 12시에 끝나는 일 > 내 일 고르기 > AI가 한 말 > 법 조문. 글 한 줄은 휴대폰에서 480px, 넓은 화면에서 640px를 넘지 않는다.
  * - 쓰지 않는 것: 색이 번지는 그라데이션, 그림자, 둥근 카드, 아이콘, 이모지, 숫자 상자.
@@ -20,19 +20,30 @@ header a{text-decoration:none;font-weight:700;display:flex;align-items:center;mi
 .tag{font-size:13px;color:#3b3420}
 header:has(#mine-count:not([hidden])) .tag{display:none}
 h1,h2,h3{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.045em;line-height:1.28;text-wrap:balance}
-h1{font-size:31px;margin-top:14px}
+h1{font-size:clamp(26px,8vw,31px);margin-top:14px}
 h2{font-size:25px}
 h3{font-size:20px;margin-top:40px}
 .one{margin-top:8px;color:#3b3420}
-/* 제목 옆에 걸어 둔 사진 한 장: 첫 문장의 '3년 전 오늘 찍은 사고 사진'. 아주 좁은 화면에서는 제목에 자리를 내준다. */
-.with-snap{display:grid;grid-template-columns:1fr auto;align-items:start}
-.with-snap>*{grid-column:1/-1}
-.with-snap h1{grid-column:1;font-size:clamp(26px,7.55vw,31px)}
-.snap{grid-column:2;grid-row:1;position:relative;width:19vw;max-width:80px;margin:8px -8px -20px 0;padding:5px 5px 0;background:var(--paper);font-size:13px;font-weight:700;text-align:center;text-decoration:none;transform:rotate(4deg)}
-.snap::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
-.snap img{display:block;width:100%;height:auto}
-.snap b{display:block;padding:5px 0 6px;line-height:16px;letter-spacing:-.05em;white-space:nowrap}
-@media (max-width:340px){.snap{display:none}}
+/* 사진 석 장과 내 사진 고르기: 누르면 아래 일력이 뜯겨 나간다. 고른 사진은 살짝 들려 있다. */
+.strip{list-style:none;padding:0;margin-top:12px;scroll-margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.strip button,.strip label{display:block;width:100%;height:100%;padding:5px 5px 0;border:0;background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;line-height:17px;letter-spacing:-.055em;text-align:center;cursor:pointer;transition:transform 140ms var(--ease)}
+.strip svg{display:block;width:100%;height:56px}
+.strip b{display:block;padding:5px 0 6px;white-space:nowrap}
+.strip label{display:grid;place-content:center;min-height:89px;padding:0;background:var(--ink);color:#fff;font-size:15px;line-height:20px}
+.strip button:active{transform:scale(.96)}
+.strip [aria-pressed=true]{outline:3px solid var(--ink);transform:translateY(-3px) rotate(-2deg)}
+/* 사진이 가리키는 장: 무엇이 끝나는지, AI마다 이 기한을 말했는지. */
+.why{margin-top:10px;font:600 17px/1.55 "Noto Serif KR",serif;letter-spacing:-.035em;color:var(--ink)}
+.why b{font-weight:900;white-space:nowrap}
+.told-by{margin-top:10px;padding-top:10px;border-top:1px solid var(--edge);font-size:14.5px;line-height:1.55;color:var(--ink)}
+.marks{list-style:none;padding:0;margin:8px 0 0;border-bottom:1px solid var(--edge);display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;color:var(--ink)}
+.marks a{display:flex;flex-direction:column;justify-content:center;min-height:52px;border-top:1px solid var(--edge);line-height:1.35;text-decoration:none}
+.marks small{font-size:13px;letter-spacing:-.045em;white-space:nowrap;color:var(--soft)}
+.marks b{font:900 17px/1.3 "Noto Serif KR",serif;color:var(--red);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.marks .told-it{color:var(--ink)}
+.why~.source{padding:8px 0;line-height:1.5;text-align:right;text-wrap:balance}
+.sheet .dial{margin:12px 0 4px;color:var(--ink);line-height:1.5}
+@media (max-width:359px){.marks{grid-template-columns:1fr 1fr}.strip{gap:6px}.strip button,.strip label{letter-spacing:-.08em}}
 /* 입력칸 대신 문장 속 밑줄을 눌러 날짜와 일을 고른다. */
 .say{margin-top:22px;font-size:21px;font-weight:700;line-height:1.75;letter-spacing:-.03em}
 .pick{position:relative;display:inline-block;padding:4px 20px 4px 0;line-height:1.7;border-bottom:2px solid var(--ink);cursor:pointer}
@@ -65,6 +76,8 @@ h3{font-size:20px;margin-top:40px}
 .heard{display:block;padding:11px 0;color:var(--ink);font-size:15px;font-weight:700;line-height:22px;text-wrap:balance}
 .heard small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .torn{position:absolute;inset:0;z-index:2;transform-origin:12% 0;animation:tear 460ms cubic-bezier(.4,0,.8,.4) forwards}
+/* 여러 장을 잇달아 뜯을 때 스쳐 지나가는 장. 차례가 올 때까지 그대로 겹쳐 있다. */
+.passing{z-index:1;animation-fill-mode:both}
 @keyframes tear{18%{transform:rotate(-2.4deg) translateY(6px)}82%{opacity:1}100%{transform:rotate(17deg) translate(46%,125%);opacity:0}}
 /* 하루 한 장: 날짜 숫자가 가장 크고, 그다음 '오늘 밤 12시', 그다음 끝나는 일. */
 .day{text-align:left;padding:14px 20px 4px}
@@ -175,6 +188,7 @@ a.line{display:inline-flex;align-items:center;text-decoration:none}
 .others li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--edge)}
 .others a{display:flex;align-items:center;flex:1;min-height:48px}
 .others span{color:var(--soft);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
 #mine{margin-top:22px;border-top:2px solid var(--ink)}
 #mine ul{list-style:none;padding:0}
 #mine button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;min-height:64px;background:none;border:0;border-bottom:1px solid rgb(23 21 15/.35);text-align:left;font-size:14px;line-height:1.45;cursor:pointer;padding:0}
@@ -191,7 +205,7 @@ a.line{display:inline-flex;align-items:center;text-decoration:none}
 .photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .photo:focus-within{outline:3px solid var(--blue);outline-offset:3px}
 /* 사진첩 벽: 사진 한 장이 일력 한 장. 가까운 날부터 왼쪽 위에 건다. */
-#album-open{margin-top:14px}
+#use-photo{width:100%;margin-top:14px}
 #album .btn{width:100%;margin-top:18px}
 .wall-of{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
 .leaf{display:block;width:100%;padding:0 0 8px;border:0;border-top:9px solid var(--ink);background:#f3f1e9;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
@@ -255,12 +269,9 @@ footer p+p{margin-top:8px}
 .top{display:grid;grid-template-columns:1fr 400px;gap:0 64px;max-width:1000px;align-items:start;grid-template-rows:auto 1fr}
 .top .right{grid-column:2;grid-row:1/span 2}
 header,footer{max-width:1000px}
-h1,.with-snap h1{font-size:48px}
-.with-snap{grid-template-columns:1fr 112px;column-gap:28px}
-.with-snap h1{grid-column:1/-1}
-.with-snap .one{grid-column:1;grid-row:2}
-.snap{grid-row:2;width:112px;max-width:none;margin:16px 0 0;padding:7px 7px 0;font-size:17px}
-.snap b{padding:7px 0 9px;line-height:20px}
+h1{font-size:48px}
+.strip{max-width:420px;margin-top:22px;gap:12px}
+.strip svg{height:78px}
 .sheet-day{font-size:250px}
 .day .sheet-day{font-size:150px}
 .block{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:64px;align-items:start;max-width:1000px;padding-bottom:56px}

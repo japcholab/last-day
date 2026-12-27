@@ -8,7 +8,7 @@ import { aiPage, answerLd, appLd, fieldPage, firmPage, head, footer, llmsText, m
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
-for (const n of ['ais', 'album', 'app', 'ask-back', 'calendar', 'cases', 'core', 'deadline-talk', 'fit', 'goods', 'links', 'pasted', 'questions', 'photo', 'return-talk', 'source-status', 'states', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
+for (const n of ['ais', 'album', 'app', 'ask-back', 'calendar', 'cases', 'core', 'deadline-talk', 'fit', 'goods', 'links', 'pasted', 'questions', 'photo', 'return-talk', 'source-status', 'states', 'strip', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
 const WEEKS_SHOWN = 12;
 const DAYS_AHEAD = 60; const FIRST_DAY = '2026-12-22'; // 날짜마다 여는 쪽: 처음 공개한 날부터 오늘 뒤 60일까지. 보낸 주소가 나중에도 열리게 지난 날도 남긴다.
 /** 화면의 수는 모두 여기에서 만든다: GenRank.com API로 받은 답을 센 data/weeks를 읽어 더한다. */
@@ -48,12 +48,12 @@ cpSync('src/style.css', `${OUT}/style.css`);
 try { cpSync('assets/og', `${OUT}/og`, { recursive: true }); } catch { console.warn('공유 그림이 없어요. scripts/og.mjs를 먼저 실행하세요.'); }
 const load = (n) => import(pathToFileURL(`${JS}/${n}.js`).href);
 const { CASES, COUNTED } = await load('cases'); const { exampleOf, solve, longDate, periodOf, isOffDay } = await load('core'); const { addDays, todayKey } = await load('dates');
-const { AIS } = await load('ais'); const { SAMPLES, sampleWall } = await load('album'); const { noScript } = await load('states');
+const { AIS } = await load('ais'); const { sampleWall } = await load('album'); const { stripButtons } = await load('strip'); const { noScript } = await load('states');
 const v = await load('view'); const today = todayKey(); const firms = firmsOf(COUNTED); const fields = fieldsOf(COUNTED);
-/** 제목 옆에 거는 사진: 벽의 첫 장과 같은 그림을 가로로 잘라 쓴다. */
-writeFileSync(`${OUT}/photo.svg`, SAMPLES[0].art.replace('viewBox="0 0 100 100"', 'xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 80"'));
 /** 첫 화면: AI가 여러 일에서 댄 로펌 이름. 왼쪽은 이 일력의 쪽, 오른쪽은 GenRank.com의 그 이름 쪽이다. */
 const PHOTO_INPUT = '<input type="file" id="photo" accept="image/*" multiple>';
+/** 첫 화면의 사진 석 장과, 내 사진을 고르는 칸. */
+const strip = () => `<ul class="strip" id="strip" data-today="${today}">${stripButtons(today)}<li><label class="photo" id="album-open">${PHOTO_INPUT}내 사진<br>고르기</label></li></ul>`;
 const firmList = () => (firms.length ? `<section class="block no-print" id="firms"><h2>추천받은 이름으로 찾기</h2><p class="lead">이번 주 AI가 질문 둘 이상에 이름을 댄 로펌 <b>${firms.length}곳</b>이에요. 저희가 추천하거나 확인한 곳은 아니에요. 이름을 누르면 일마다 마지막 날과 전화해서 할 말을 볼 수 있어요.</p><details class="more"><summary>이름 ${firms.length}곳 보기</summary><ul class="pairs">${firms.map((f) => pair({ href: `./firm/${f.slug}/`, name: v.escapeHtml(f.name), to: v.brandPage(f.slug), label: `${v.escapeHtml(f.name)}, GenRank.com에서 어떤 곳인지 보기`, value: `질문 ${f.matters.length}개` })).join('')}</ul></details><p class="src">순위가 아니라 가나다순이에요. 오른쪽을 누르면 GenRank.com에서 어떤 곳인지 볼 수 있어요. ${v.weekLabel}</p></section>\n` : '');
 /** 일력 쪽. 첫 화면, 날짜마다(/d/2026-12-23/), 일마다(/wage/) 같은 틀을 쓴다. 일을 고르기 전에는 첫 문장처럼 변호사를 추천받은 일(못 받은 월급)로 적어 둔다. */
 function page(item, { day = null } = {}) {
@@ -61,13 +61,13 @@ function page(item, { day = null } = {}) {
   const root = home ? './' : day ? '../../' : '../'; const base = exampleOf(item, today); const r = solve(item, base, today); const yearEnd = v.yearEndText(today, isHome ? undefined : item);
   const due = day && v.dueDay(day); // 쉬는 날 쪽은 기한이 넘어간 다음 평일을 제목에 적는다.
   const title = home ? '마지막 날: 밤 12시에 끝나는 법정 기한, 하루 한 장' : day ? (due === day ? `${longDate(day)} 밤 12시에 끝나는 법정 기한 | 마지막 날` : `${longDate(day)}은 쉬는 날, 기한은 ${v.monthDay(due)} 밤 12시에 끝나요 | 마지막 날`) : `${item.name}, 마지막 날은 언제일까요? | 마지막 날`;
-  const desc = home ? '사진첩에 3년 전 오늘 찍은 사고 사진이 있다면 배상도 보험금도 오늘 밤 12시에 끝나요(쉬는 날이면 다음 평일). 사진마다 찍은 날을 읽어 마지막 날이 가까운 순서로 걸어 드려요.' : day ? v.dayDesc(day) : `${v.periodLine(item)} 날짜를 고르면 며칠 남았는지 보여 드려요. ${v.heardWithSource(item)}`;
+  const desc = home ? '사진을 누르면 그날부터 센 마지막 날까지 일력이 뜯겨요. 내 사진도 찍은 날을 읽어, 사고 배상이나 못 받은 월급처럼 권리가 끝나는 날을 찾아 드려요.' : day ? v.dayDesc(day) : `${v.periodLine(item)} 날짜를 고르면 며칠 남았는지 보여 드려요. ${v.heardWithSource(item)}`;
   const url = `${SITE}/${home ? '' : day ? `d/${day}/` : `${item.id}/`}`; const og = `${SITE}/og/${home ? 'index' : day ? `day-${Number(due.slice(8))}` : item.id}.png`;
   const h1 = home ? v.homeTitle(today) : day ? `${v.monthDay(due)} 밤<br>12시에 끝나요` : `${item.name},<br>언제까지일까요?`;
   const sections = {
-    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">${isHome || !item.goods ? '사고 현장, 급여 명세서, 진단서' : '택배 상자, 풀어 본 물건, 붙어 온 송장'}. 그날 찍은 사진에는 날짜가 남아 있어요. ${isHome ? '못 받은 월급, 교통사고, 보험금처럼 3년인 기한이면 사진마다' : `사진마다 ${item.name} 기한이`} 며칠 남았는지 걸어 드려요.</p><ul class="wall-of" id="album-wall" data-today="${today}">${sampleWall(today, isHome ? undefined : item)}</ul>${isHome ? `<p class="lead" id="album-told">${v.albumTold()}</p>` : ''}<p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 아래 숫자는 찍은 날부터 ${isHome ? '3년' : periodOf(item)}을 셌을 때 남은 날수와 마지막 날이에요.${isHome ? ` ${v.notUsualText}` : ''}</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
+    album: `<section class="block no-print" id="album" data-part="album"><h2>언제였는지 모르면 사진첩이 알아요</h2><p class="lead" id="album-lead">${isHome || !item.goods ? '사고 현장, 급여 명세서, 진단서' : '택배 상자, 풀어 본 물건, 붙어 온 송장'}. 그날 찍은 사진에는 날짜가 남아 있어요. 여러 장 고르면 ${isHome ? '' : `${item.name} 기한이 `}먼저 끝나는 사진부터 걸어 드려요.</p><ul class="wall-of" id="album-wall" data-today="${today}">${sampleWall(today, isHome ? undefined : item)}</ul>${isHome ? `<p class="lead" id="album-told">${v.albumTold()}</p>` : ''}<p class="src" id="album-note">사진을 고르면 이렇게 걸려요. 찍은 날부터 ${isHome ? '3년' : periodOf(item)}을 셌을 때 남은 날수와 마지막 날이에요.${isHome ? ` ${v.notUsualText}` : ''}</p><label class="btn photo" for="photo">내 사진 여러 장 고르기</label><p class="start">사진에 적힌 날짜만 읽어요. 사진은 이 기기 밖으로 나가지 않아요.</p></section>`,
     told: `<section class="block" data-part="told">${v.countedBlock(root)}</section>`,
-    until: `<section class="block" id="until" data-part="until">${v.untilAsked()}${v.readingBlock({ root })}</section>`,
+    until: `<section class="block" id="until" data-part="until">${v.untilAsked()}<details class="more"><summary>AI가 읽고 적은 출처 보기</summary>${v.readingBlock({ root })}</details></section>`,
     answer: `<section class="block" data-part="answer"><h2>AI는 <span data-matter>${item.name}</span>의 기한을 말했을까요?</h2>${isHome ? `<p class="src" id="sample">${v.pickedFirst(item)}</p>` : ''}<div id="answer">${v.answerBlock(item)}</div></section>`,
     call: `<section class="block" data-part="call"><h2 id="call-title">${v.callTitle(item)}</h2><div id="call">${v.callBlock(item, base, r, undefined, v.missingText(!isHome, false))}</div></section>`,
     steps: `<section class="block" data-part="steps"><h2><span data-matter>${item.name}</span>, 마지막 날 전에 할 일</h2><ol class="steps" id="steps">${v.stepsBlock(item)}</ol><a class="tel" id="tel" href="tel:${item.tel[0]}"><b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기</a><button class="line no-print" id="paper" type="button">상담에 가져갈 종이로 인쇄하기</button></section>`,
@@ -77,21 +77,21 @@ function page(item, { day = null } = {}) {
   const ld = home ? appLd({ url, desc }) : day ? answerLd(`${longDate(day)}에 끝나는 법정 기한은 무엇인가요?`, v.dayLine(day)) : answerLd(`${item.name}, 언제까지 ${item.goods ? '할' : '청구할'} 수 있나요?`, `${v.periodLine(item)} ${item.trap}`);
   return `${head({ title, desc, url, og, root, ld })}
 <body data-case="${item.id}" data-mode="${isHome ? 'day' : 'mine'}"${day ? ` data-day="${day}"` : ''}><header><a href="${root}">마지막 날</a>${TAGLINE}<a href="#mine" id="mine-count" hidden>내 일 보기</a></header>
-<main class="top"><div${isHome ? ' class="with-snap"' : ''}><h1>${h1}</h1>${isHome ? v.snapOf(home, root) : ''}
-<p class="one">${isHome ? v.claimOf(home) : item.goods ? 'AI가 추천한 물건을 샀다면 언제까지 돌려보낼 수 있는지도 확인하세요.' : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
-</div>
+<main class="top"><div><h1>${h1}</h1>
+<p class="one">${isHome ? v.claim : item.goods ? 'AI가 추천한 물건을 샀다면 언제까지 돌려보낼 수 있는지도 확인하세요.' : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
+${isHome ? strip() : ''}</div>
 <div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today, root) : v.periodSheet(item)}</div><div id="stack" aria-hidden="true" style="height:30px"></div></div>
-${isHome ? `<label class="btn photo" id="album-open">${PHOTO_INPUT}내 사진첩에서 끝나는 날 찾기</label>
+${isHome ? `<button type="button" class="btn" id="use-photo" hidden>내 날짜로 세어 보기</button>
 <div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>
 <p class="ask-links" id="shortcuts"><a href="#paste-here">AI 답 붙여 넣기</a>${home && firms.length ? '<a href="#firms">추천받은 이름으로 찾기</a>' : ''}</p>
 <p class="except" id="except">${v.mayStopText}</p>
-<p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. ${v.basis} 왼쪽을 누르면 내 날짜로 세고, 오른쪽을 누르면 GenRank.com에서 그 답을 읽을 수 있어요. ${v.spanLabel} 측정</p>` : ''}</div>
+<p class="legend" id="legend">AI가 기한을 자주 빠뜨린 일부터 적었어요. ${v.basis} 오른쪽 숫자를 누르면 GenRank.com에서 그 답이 열려요. ${v.spanLabel} 측정</p>` : ''}</div>
 <div><section class="finder"><h2>내 일은 언제 끝날까요?</h2>${yearEnd && `<p class="start" id="year">${yearEnd}</p>`}<div class="say"><span class="pick"><span id="date-text">${longDate(base)}</span><input type="date" id="date" min="2015-01-01" value="${base}" aria-label="일이 일어난 날"></span>에<br><span class="pick"><span id="case-text">${item.phrase}</span><select id="case" aria-label="무슨 일이 있었나요">${CASES.map((c) => `<option value="${c.id}"${c.id === item.id ? ' selected' : ''}>${c.phrase}</option>`).join('')}</select></span></div>
 <p class="start" id="start">${v.startText(item)}</p><button class="btn" id="find" type="button">내 마지막 날로 넘기기</button>
-<label class="btn ghost photo" for="photo">${isHome ? '' : PHOTO_INPUT}날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요. 다시 오면 몇 장 줄었는지 보여 드려요.</p>${isHome ? '' : `<a class="line" href="${root}">밤 12시에 끝나는 기한 보기</a>`}</section></div></main>
+<label class="btn ghost photo" for="photo">${isHome ? '' : PHOTO_INPUT}날짜가 기억나지 않으면 사진으로 찾기</label><p class="start">${isHome ? '고르면 달력 알림, 전화할 말, 할 일이 이어져요. 걸어 두면' : '찾은 날은 달력에 넣거나 내 일로 걸어 둘 수 있어요.'} 다시 ${isHome ? '왔을 때' : '오면'} 몇 장 줄었는지 보여 드려요.</p>${isHome ? '' : `<a class="line" href="${root}">밤 12시에 끝나는 기한 보기</a>`}</section></div></main>
 <div class="paper">
 ${v.PARTS[isHome ? 'day' : 'mine'].filter((name) => isHome || name !== 'until').map((name) => sections[name]).join('\n')}
-${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name}</a>`).join('')}</p>` : ''}</section>
+${home ? firmList() : ''}<section class="block no-print"><h2>다른 일의 마지막 날</h2><ul class="others two">${v.others(item.id, root)}</ul>${fields.length ? `<p class="lead">같은 분야끼리 모아 볼 수도 있어요.</p><p class="ask-links">${fields.map((f) => `<a href="${root}c/${f.id}/">${f.name}</a>`).join('')}</p>` : ''}</section>
 <section class="block no-print"><h2>다른 날에 끝나는 기한</h2><ul class="days">${v.nextDays(today, root)}</ul></section>
 </div>
 ${footer(v)}

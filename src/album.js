@@ -35,7 +35,7 @@ export const albumWall = ({ alive, past }, item = THREE_YEARS) => [...alive, ...
 const labelOf = (item) => (item === THREE_YEARS ? item.name : `${item.name} ${periodOf(item)}`);
 export const albumPick = (cases, item = THREE_YEARS) => `<p class="say dial" id="album-pick">무슨 일이었나요?<br><span class="pick"><span>${labelOf(item)}</span><select id="album-case" aria-label="사진을 찍은 날 무슨 일이 있었나요">${[THREE_YEARS, ...cases].map((c) => `<option value="${c.id || ''}"${c === item ? ' selected' : ''}>${labelOf(c)}</option>`).join('')}</select></span></p>`;
 
-// 사진을 고르기 전에 보여 주는 예시 그림. 직접 그렸다. 첫 장은 첫 문장의 '3년 전 오늘 찍은 사고 사진'이라 오늘 밤 끝난다.
+// 사진을 고르기 전에 보여 주는 예시 그림. 직접 그렸다. 첫 장은 3년 전 오늘 찍은 사고 사진이라 오늘 밤 끝난다.
 const art = (body, back) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${back}"/>${body}</svg>`;
 const INK = '#17150f'; const PAPER = '#fdfdfb'; const RED = '#c4161c'; const BLUE = '#17469e';
 export const SAMPLES = [
@@ -53,7 +53,7 @@ export const PARCEL_SAMPLES = [
   { ago: -14, label: '붙어 온 송장', art: art(`<g transform="rotate(4 50 50)"><path d="M14 18h72v64H14z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="M14 34h72" stroke="${INK}" stroke-width="2"/><path d="M20 26h26" stroke="${INK}" stroke-width="4"/><path d="M20 42h38M20 50h30" stroke="${INK}" stroke-width="3"/><path d="M22 60v16M27 60v16M30 60v16M36 60v16M39 60v16M45 60v16M50 60v16M53 60v16M59 60v16M64 60v16M67 60v16M73 60v16M78 60v16" stroke="${INK}" stroke-width="2"/></g>`, '#c9a878') },
 ];
 /** 그날 끝나려면 언제 찍은 사진이어야 하는지. */
-const takenOn = (last, item) => { if (item.days) return addDays(last, -item.days); const [y, m, d] = parts(last); const t = shiftMonth(y, m, -item.months); return dayKey(t.year, t.month, Math.min(d, daysInMonth(t.year, t.month))); };
+export const takenOn = (last, item) => { if (item.days) return addDays(last, -item.days); const [y, m, d] = parts(last); const t = shiftMonth(y, m, -item.months); return dayKey(t.year, t.month, Math.min(d, daysInMonth(t.year, t.month))); };
 /** 사진을 고르기 전의 벽. 첫 화면은 3년으로 센 여섯 장, 일마다 여는 쪽은 그 일의 기한으로 센 세 장(곧 끝나는 두 장과 지난 한 장)이고, 가장 많이 찾는 월급의 명세서를 먼저 건다. */
 export function sampleWall(today, item) {
   const [crash, payslip] = SAMPLES; const three = [{ ...payslip, ago: crash.ago }, { ...crash, ago: payslip.ago }, SAMPLES.at(-1)];

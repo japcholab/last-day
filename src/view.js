@@ -16,12 +16,9 @@ export const weekLabel = `${WM}월 ${WD}일 주 측정`;
 const LONG = COUNTED.slice(SHORT_COUNT); const add = (list) => list.reduce((a, c) => ({ said: a.said + c.said, total: a.total + c.total }), { said: 0, total: 0 });
 const { span, goods } = MEASURED; const md = monthDay;
 export const spanLabel = weeksText(span);
-/** 첫 화면에서 가장 먼저 읽는 말: 사진첩의 '3년 전 오늘'과 제목의 밤을 잇고, AI가 그 '언제'를 거의 묻지 않은 정도(API 답을 센 수)를 붙인다. 3년 전 같은 날의 사고는 언제 열어도 제목의 밤에 끝난다. */
+/** 첫 화면에서 가장 먼저 읽는 말: AI가 어디인지는 물으면서 언제인지는 거의 묻지 않은 정도(API 답을 센 수)와, 그 '언제'가 담긴 사진을 누르면 생기는 일. */
 const { law: asked } = MEASURED;
-const thatDay = (isToday) => `${USUAL_YEARS}년 전 ${isToday ? '오늘' : '이날'}`;
-export const claimOf = (isToday) => `사진첩에 <b>${thatDay(isToday)} 찍은 사고 사진</b>이 있다면 배상도 보험금도 그때 끝나요. 변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 언제인지 물은 답은 ${asked.when ? `<b>${comma(asked.when)}편뿐</b>이에요` : '<b>한 편도 없어요</b>'}.`;
-/** 제목 옆에 걸어 둔 그 사진. 누르면 사진첩 벽에서 같은 사진이 며칠 남았는지 보인다. */
-export const snapOf = (isToday, root) => `<a class="snap" href="#album" aria-label="${thatDay(isToday)} 찍은 사고 사진. 내 사진첩에서 끝나는 날 찾는 법 보기"><img src="${root}photo.svg" width="100" height="80" alt=""><b>${thatDay(isToday)}</b></a>`;
+export const claim = `변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 어디인지는 ${comma(asked.where)}편이 물었지만 <b>언제인지는 ${asked.when ? `${comma(asked.when)}편만</b> 물었어요` : '한 편도</b> 묻지 않았어요'}.<span id="hint"> 사진을 누르면 그날부터 센 마지막 날까지 일력이 뜯겨요.</span>`;
 /** 센 수에서 그 답이 있는 GenRank.com 쪽으로 바로 간다. 수를 적은 문장마다 하나씩 단다. */
 export const source = (url, words) => `<a href="${url}">${words}</a>`;
 const INJURY = categoryPage('services-legal-personal-injury'); // 교통사고와 의료사고 질문이 모인 분야
@@ -38,7 +35,7 @@ export const startText = (item) => `날짜를 눌러 바꿔 주세요. ${item.st
 const STALE_DAYS = 13;
 /** 새 측정이 들어오지 않으면 숨기지 않고 어느 주 값인지 알린다. */
 export const staleText = (today) => (diffDays(WEEK, today) > STALE_DAYS ? oldWeek(`${WM}월 ${WD}일 주`) : '');
-const inkOf = (key) => (weekday(key) === 6 ? 'sat' : isOffDay(key) ? 'red' : 'ink');
+export const inkOf = (key) => (weekday(key) === 6 ? 'sat' : isOffDay(key) ? 'red' : 'ink');
 
 export function leftText(r) {
   if (r.left < 0) return `<b>${comma(-r.left)}일</b> 지났어요`;
@@ -141,13 +138,17 @@ export function dayLine(day) {
 export const dayDesc = (day) => `${dayLine(day)} 법에 정해진 마지막 날을 하루 한 장씩 보여 드려요.`;
 const NEXT_DAYS = 7;
 export const nextDays = (today, root) => Array.from({ length: 14 }, (_, i) => addDays(today, i + 1)).filter((d) => !isOffDay(d)).slice(0, NEXT_DAYS).map((d) => `<li><a href="${root}d/${d}/" aria-label="${longDate(d)} 밤 12시에 끝나는 기한"><b>${parts(d)[2]}</b><span>${weekdayName(d).slice(0, 1)}</span></a></li>`).join('');
+/** 장의 머리: 큰 날짜와 해, 달, 요일. */
+export function dayHead(day) { const [y, m, d] = parts(day); return `<div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>`; }
+/** 여러 장을 잇달아 뜯을 때 스쳐 지나가는 장. 날짜만 적고, 화면 읽기 프로그램은 읽지 않는다. */
+export const passingSheet = (day, delay) => `<div class="sheet day ${inkOf(day)} torn passing" aria-hidden="true" style="animation-delay:${delay}ms">${dayHead(day)}</div>`;
 /** 하루 한 장: 그날 밤 끝나는 기한을 적은 장. 줄마다 왼쪽은 그 일로 세어 보는 쪽, 오른쪽은 그 수가 나온 GenRank.com 쪽이다. */
 export function daySheet(day, today, root = './') {
-  const [y, m, d] = parts(day); const due = dueDay(day); const list = endings(due); const days = gathered(due);
+  const due = dueDay(day); const list = endings(due); const days = gathered(due);
   const row = ({ item, bases }) => { const { total, said } = answersOf(item); return `<li><a class="what" href="${root}${item.id}/"><small>${agoText(item, bases, due, today)}</small>${item.row}</a><a class="told" href="${answersPage(item)}" aria-label="AI 답 ${comma(total)}편 중 ${comma(said)}편이 이 기한을 말함. GenRank.com에서 답 보기"><small>AI 답 ${comma(total)}편 중</small><span>알려 준 답 <b>${comma(said)}편</b></span></a></li>`; };
   const body = `<p class="tonight">${nightOf(day, today)} 밤 12시에 ${due < today ? '끝났어요' : '끝나요'}</p>${days > 1 ? `<p class="rest">${movedOver(DAY_WORDS[days])}</p>` : ''}${closing(due) ? `<p class="rest">${closing(due)}년에 생긴 ${USUAL_YEARS}년 기한은 이 장이 마지막이에요.</p>` : ''}${day === today ? `<p class="by">이런 일이 있었다면 <b class="clock">${daysLeft(due, today)}</b></p>` : ''}<ul class="ends">${list.slice(0, SHOW).map(row).join('')}</ul><div class="foot">${list.length > SHOW ? `<details><summary>${list.length - SHOW}가지 더 보기</summary><ul class="ends">${list.slice(SHOW).map(row).join('')}</ul>${list.at(-1).item.goods ? goodsBasis : ''}</details>` : ''}<a class="source" href="${SOURCE}">출처 GenRank.com</a></div>`;
   return `<div class="sheet day ${inkOf(day)}" data-key="day-${day}" data-until="${due}">
-  <div class="day-head"><p class="sheet-day" aria-label="${longDate(day)}">${d}</p><p class="day-side"><span>${y}년</span><span>${m}월</span><b>${weekdayName(day)}</b></p></div>
+  ${dayHead(day)}
   ${body}</div>`;
 }
 export const sourceText = { slow: slowAnswer, failed: checkFailed(weekLabel), status: (r) => (r.ok ? '' : apiError(r.code, weekLabel)) };
@@ -267,11 +268,12 @@ export function countedBlock(root) {
   const notes = [`언제인지에는 ‘체불 기간’처럼 넓은 말도 넣어 셌어요.`, tax.said >= tax.total / 2 ? `${source(genrank(tax.slug), tax.name)}는 5년인데도 이번 주 ${tax.said}편이 말했어요. 길다고 늘 빠지는 건 아니에요.` : '', `세금까지 더하면 2년 이상인 기한은 ${source(categoryPage(), `답 ${comma(wide.total)}편`)} 중 ${comma(wide.said)}편이 말했어요.`, law.top.said ? `변호사 질문에서 기한을 말한 ${law.said}편 중 ${law.top.said}편이 ${law.top.model}의 답이에요.` : '', '이름은 변호사와 로펌만 세고 협회나 기관은 뺐어요. 답에 없었다는 뜻이고, AI가 모른다는 뜻은 아니에요. 되물었는지와 기한을 말했는지는 저희가 센 것이고 GenRank.com의 발표가 아니에요.'].filter(Boolean).join(' ');
   return `<h2>어디인지는 묻고, 언제인지는 거의 묻지 않았어요</h2>
 <p class="found">변호사를 추천한 ${source(categoryPage(), `답 ${comma(law.total)}편`)} 중 <b>${comma(law.where)}편</b>이 어느 지역인지 물었고, <b>${law.when}편</b>만 언제 있었던 일인지 물었어요.</p>
-<ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}${heard}
+<ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}
+<details class="more"><summary>AI가 한 말 보기</summary>${heard}
 <p class="lead">같은 답들이 ${source(categoryPage(), '변호사·로펌 이름')}은 <b>${comma(law.named)}번</b> 댔어요. ${source(INJURY, `교통사고와 의료사고 답 ${comma(accident.total)}편`)}은 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답이 <b>${accident.said}편</b>이에요.</p>
 <p class="lead">물건을 추천한 답도 비슷해요. ${comma(goods.total)}편이 물건과 브랜드 이름을 <b>${comma(goods.named)}번</b> 대는 동안, 산 물건을 7일 안에 돌려보낼 수 있다고 말한 답은 ${goods.said ? `<b>${comma(goods.said)}편</b>이에요` : '<b>한 편도 없어요</b>'}. <a href="${PRODUCTS}">GenRank.com에서 물건 답 보기</a> <small>${goodsSpan} 측정</small></p>
 <p class="lead">${quick.map((c) => source(genrank(c.slug), c.name)).join(', ')}처럼 90일이나 3개월인 급한 기한은 ${comma(near.total)}편 중 ${comma(near.said)}편이 말했어요. 주로 몇 년 남은 기한이 빠져요.</p>
-<p class="src"><a href="${categoryPage()}">GenRank.com 법률 서비스에서 이름 보기</a> · ${spanLabel} 측정</p>
+<p class="src"><a href="${categoryPage()}">GenRank.com 법률 서비스에서 이름 보기</a> · ${spanLabel} 측정</p></details>
 <details class="more"><summary>질문 ${COUNTED.length}개 하나씩 보기</summary><p class="lead">${weekLabel}이에요. 칸 하나가 AI 답 한 편이고, 까만 칸이 기한을 말한 답이에요. 칸을 누르면 GenRank.com 답이 열려요.</p>
 <div class="group"><p class="group-head"><span>기한이 90일이나 3개월</span><b>${quickSum.total}편 중 ${quickSum.said}편</b></p><ul class="count">${quick.map(row).join('')}</ul></div>
 <div class="group"><p class="group-head"><span>변호사 질문, 기한이 2년 이상</span><b>${slow.total}편 중 ${slow.said}편</b></p><ul class="count">${asked.map(row).join('')}</ul></div>

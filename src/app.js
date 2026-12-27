@@ -1,4 +1,4 @@
-import { albumPick, albumSummary, albumWall, MAX_PHOTOS, readAlbum, sampleWall, sortAlbum } from './album.js';
+import { albumPick, albumSummary, albumWall, MAX_PHOTOS, readAlbum, sampleWall, sortAlbum, THREE_YEARS } from './album.js';
 import { alarmsOf, calendarOf } from './calendar.js';
 import { CASES, namesFor } from './cases.js';
 import { byPeriod, exampleOf, longDate, solve } from './core.js';
@@ -6,13 +6,14 @@ import { addDays, isDayKey, todayKey } from './dates.js';
 import { readPasted, slipOf } from './pasted.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
 import { cannotCopy, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
-import { enableSwipe } from './tear.js';
-import { albumTold, answerBlock, callBlock, callText, callTitle, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, periodSheet, PICK_FIRM, resultBlock, sayLines, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
+import { ownSheet, photoSheet, stripButtons, stripPhotos } from './strip.js';
+import { enableSwipe, pagesBetween } from './tear.js';
+import { albumTold, answerBlock, callBlock, callText, callTitle, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, passingSheet, periodSheet, PICK_FIRM, resultBlock, sayLines, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement.dataset.root;
 const KEY = 'last-day:mine';
-const TEAR_MS = 460;
+const TEAR_MS = 460; const NEXT_TEAR_MS = 70; // 한 장이 뜯기는 시간, 여러 장일 때 다음 장이 따라 뜯기는 간격
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let today = todayKey();
 let item = CASES.find((c) => c.id === document.body.dataset.case) || CASES[0];
@@ -26,6 +27,8 @@ let firm = firmBy(new URLSearchParams(location.search).get('firm')); // 추천�
 let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine': 내 일의 마지막 날
 let day = document.body.dataset.day || today;
 const isHome = mode === 'day' && !document.body.dataset.day; // 첫 화면. 제목이 오늘에 맞춰 바뀐다.
+let peek = null; // 사진이 가리키는 장을 보고 있으면 { item, day }. 내 사진이면 무슨 일인지 몰라 item이 없다.
+let isBorrowed = false; // 걸어 둔 사진에서 온 일이라, 아직 내가 고른 일이 아니다.
 
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => CASES.some((c) => c.id === x.id) && isDayKey(x.base)); } catch { return []; } },
@@ -40,16 +43,22 @@ function say(text) { const t = toast; t.textContent = text; t.classList.add('sho
 
 function draw(tear) {
   const r = solve(item, base, today); const mine = mode === 'mine';
-  const ready = mine && isReady(); const next = ready ? { key: r.last, html: sheet(item, r) } : mine ? { key: `period-${item.id}`, html: periodSheet(item) } : { key: `day-${day}`, html: daySheet(day, today, root) };
+  const ready = mine && isReady(); const next = ready ? { key: r.last, html: sheet(item, r), last: r.last } : mine ? { key: `period-${item.id}`, html: periodSheet(item) } : peek ? { key: `photo-${peek.item?.id || 'own'}-${peek.day}`, html: peek.item ? photoSheet(peek, today) : ownSheet(peek.day, today), last: solve(peek.item || THREE_YEARS, peek.day, today).last } : { key: `day-${day}`, html: daySheet(day, today, root) };
   const h1 = $('h1'); if (isHome && h1.innerHTML !== homeTitle(today)) h1.innerHTML = homeTitle(today);
   const pad = $('#pad');
   const old = pad.querySelector('.sheet:not(.torn)');
   if (old && old.dataset.key !== next.key && tear && !still) {
-    old.classList.add('torn'); setTimeout(() => old.remove(), TEAR_MS);
-    pad.insertAdjacentHTML('afterbegin', next.html);
+    pad.querySelectorAll('.torn').forEach((x) => x.remove()); const pages = next.last ? pagesBetween(today, next.last) : [];
+    old.classList.add('torn'); pad.insertAdjacentHTML('afterbegin', next.html);
+    old.insertAdjacentHTML('beforebegin', pages.map((d, i) => passingSheet(d, (i + 1) * NEXT_TEAR_MS)).reverse().join('')); // 뒤에 놓인 장이 위에 보이므로, 먼저 뜯길 날을 뒤에 둔다.
+    const gone = [old, ...pad.querySelectorAll('.passing')]; setTimeout(() => gone.forEach((x) => x.remove()), TEAR_MS + pages.length * NEXT_TEAR_MS);
   } else if (old) old.outerHTML = next.html;
   document.body.classList.toggle('past', ready && r.left < 0); drawResult(ready, r);
-  if (document.body.dataset.mode === 'day') { arrange(PARTS[mode]); for (const id of ['flip', 'legend', 'except', 'send', 'album-open', 'shortcuts']) $(`#${id}`).hidden = mine; $('#to-today').hidden = mine ? false : day === today; }
+  if (document.body.dataset.mode === 'day') {
+    arrange(PARTS[isPicked ? 'mine' : 'day']); for (const id of ['flip', 'except', 'shortcuts', 'strip', 'hint']) $(`#${id}`).hidden = mine; for (const id of ['legend', 'send']) $(`#${id}`).hidden = mine || Boolean(peek);
+    for (const name of AFTER_PICK) $(`[data-part="${name}"]`).hidden = !isPicked; $('#use-photo').hidden = !isBorrowed || !peek; $('#to-today').hidden = !mine && !peek && day === today;
+    document.querySelectorAll('[data-shot]').forEach((x) => x.setAttribute('aria-pressed', String(!mine && isBorrowed && x.dataset.shot === peek?.item.id)));
+  }
   drawClock(); $('#stack').style.height = `${ready ? thickness(r.left) : 30}px`;
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
@@ -64,6 +73,8 @@ function draw(tear) {
   $('#tel').href = `tel:${item.tel[0]}`;
   $('#tel').innerHTML = `<b>${item.tel[0]}</b> ${item.tel[1]}에 전화하기`;
 }
+/** 무슨 일인지 고르기 전에는 남의 이야기로 읽히는 구역이라, 고른 뒤에 펼친다. 자바스크립트가 없으면 모두 보인다. */
+const AFTER_PICK = ['answer', 'call', 'steps', 'law'];
 /** 첫 화면에서 내 일을 고르면 전화할 말과 할 일을 결과 가까이 올리고, 오늘 장으로 돌아가면 되돌린다. */
 function arrange(order) {
   const shown = [...document.querySelectorAll('[data-part]')]; if (shown.every((part, i) => part.dataset.part === order[i])) return;
@@ -90,9 +101,9 @@ function touchSeen() { const l = store.read(); if (l.length) store.write(l.map((
 
 const goTo = (part) => part.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 /** 날짜와 일을 모두 골랐으면 내 마지막 날로 넘긴다. 하나라도 남았으면 고르는 자리에 머문다. */
-function settle() { if (isReady()) { mode = 'mine'; toast.classList.remove('show'); } draw(true); if (isReady()) goTo($('.wall')); }
+function settle() { peek = null; isBorrowed = false; if (isReady()) { mode = 'mine'; toast.classList.remove('show'); } draw(true); if (isReady()) goTo($('.wall')); }
 $('#find').addEventListener('click', () => { isPicked = true; isExample = false; settle(); }); // 적힌 문장이 맞다고 누른 것이다.
-const tear = () => { day = addDays(day, 1); draw(true); };
+const tear = () => { const { last } = peek ? solve(peek.item || THREE_YEARS, peek.day, today) : {}; day = addDays(last > day ? last : day, 1); peek = null; draw(true); };
 $('#tear')?.addEventListener('click', tear);
 enableSwipe($('#pad'), () => mode === 'day', tear);
 
@@ -105,8 +116,8 @@ function drawClock() {
 }
 setInterval(() => {
   const now = todayKey(); if (now === today) { drawClock(); return; }
-  const onToday = mode === 'day' && day === today; today = now; $('#date').max = today; if (onToday) day = today;
-  draw(true); drawMine(); hangSamples(); if (onToday) say('밤 12시가 지나 한 장이 뜯겼어요.');
+  const onToday = mode === 'day' && day === today; today = now; peek = null; giveBack(); $('#date').max = today; if (onToday) day = today;
+  draw(true); drawMine(); hangSamples(); hangStrip(); if (onToday) say('밤 12시가 지나 한 장이 뜯겼어요.');
 }, CLOCK_MS);
 
 /** 그날 일이 있던 사람에게 그날 장을 보낸다. 날짜마다 주소가 따로 있다. */
@@ -119,12 +130,28 @@ $('#send')?.addEventListener('click', async () => {
 
 /** 날짜가 기억나지 않으면 그날 찍은 사진이 알려 준다. 한 장이면 바로 세고, 여러 장이면 끝나는 순서로 벽에 건다. */
 const usePhotoDay = (day, from, matter) => {
-  if (matter) { item = matter; isPicked = true; $('#case').value = item.id; }
-  base = day; isExample = false; $('#date').value = base; settle(); if (!isReady()) goTo($('.finder'));
+  giveBack(); if (matter) { item = matter; isPicked = true; $('#case').value = item.id; }
+  base = day; isExample = false; $('#date').value = base; settle(); if (!isReady()) { mode = 'day'; peek = { day: base }; draw(true); goTo($('.wall')); }
   say(`${from === 'name' ? '파일 이름에 적힌 날은' : '사진을 찍은 날은'} ${longDate(base)}이에요.${isReady() ? '' : ' 무슨 일이었는지 골라 주세요.'}`);
 };
+/** 걸어 둔 사진을 누르면 그 일을 골라 보인다. 같은 사진을 또 누르면 오늘로 돌아간다. 내 날짜를 먼저 골라 두었으면 그 날짜로 센다. */
+function lookAt(id) {
+  if (isBorrowed && peek?.item.id === id) { backToToday(); return; }
+  const shot = stripPhotos(today).find((x) => x.item.id === id); const hasMyDay = !isExample && !isPicked; item = shot.item; isPicked = true; $('#case').value = item.id;
+  if (hasMyDay) { settle(); return; }
+  base = shot.day; isExample = true; isBorrowed = true; $('#date').value = base; mode = 'day'; peek = { item, day: base }; draw(true);
+  if ($('#pad').getBoundingClientRect().bottom > innerHeight) goTo($('#strip')); // 화면이 짧으면 AI가 말했는지까지 보이게 올린다.
+}
+/** 걸어 둔 사진에서 온 일을 내가 고른 것으로 남기지 않는다. */
+function giveBack() { if (!isBorrowed) return; isBorrowed = false; isPicked = false; [item] = CASES; base = exampleOf(item, today); $('#case').value = item.id; $('#date').value = base; }
+function backToToday() { mode = 'day'; day = today; peek = null; giveBack(); draw(true); }
+$('#strip')?.addEventListener('click', (e) => { const b = e.target.closest('[data-shot]'); if (b) lookAt(b.dataset.shot); });
+$('#use-photo')?.addEventListener('click', () => goTo($('.finder')));
+$('#pad').addEventListener('change', (e) => { if (e.target.id !== 'photo-case' || !e.target.value) return; item = CASES.find((c) => c.id === e.target.value); isPicked = true; $('#case').value = item.id; settle(); });
+function hangStrip() { const strip = $('#strip'); if (!strip || strip.dataset.today === today) return; strip.querySelectorAll('li:has([data-shot])').forEach((x) => x.remove()); strip.insertAdjacentHTML('afterbegin', stripButtons(today)); strip.dataset.today = today; }
+hangStrip();
 let shots = []; let shotItem; // 벽에 건 사진과, 그 사진들이 무슨 일인지. 고르기 전에는 3년으로 센다.
-/** 쪽을 만든 날이 지났으면 고르기 전의 벽도 오늘에 맞춰 다시 건다. 첫 장이 첫 문장의 '3년 전 오늘' 사진이라 하루만 어긋나도 말이 맞지 않는다. */
+/** 쪽을 만든 날이 지났으면 고르기 전의 벽도 오늘에 맞춰 다시 건다. 첫 장이 3년 전 오늘 찍은 사진이라 하루만 어긋나도 제목의 밤과 맞지 않는다. */
 const samplesFor = document.body.dataset.mode === 'mine' ? item : undefined;
 function hangSamples() { const wall = $('#album-wall'); if (shots.length || wall.dataset.today === today) return; wall.innerHTML = sampleWall(today, samplesFor); wall.dataset.today = today; }
 hangSamples();
@@ -138,11 +165,11 @@ $('#photo').addEventListener('change', async (e) => {
   const photos = await readAlbum(files);
   if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else usePhotoDay(p.day, p.from); return; }
   shots.forEach((p) => URL.revokeObjectURL(p.src)); shots = photos.map((p) => (p.day ? { ...p, src: URL.createObjectURL(p.file) } : p));
-  shotItem = isPicked ? item : undefined; hang(); goTo($('#album'));
+  shotItem = isPicked && !isBorrowed ? item : undefined; hang(); goTo($('#album'));
 });
 $('#album').addEventListener('change', (e) => { if (e.target.id !== 'album-case') return; shotItem = CASES.find((c) => c.id === e.target.value); hang(); $('#album-case').focus({ preventScroll: true }); });
 $('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from, shotItem); });
-$('#to-today')?.addEventListener('click', () => { mode = 'day'; day = today; draw(true); });
+$('#to-today')?.addEventListener('click', backToToday);
 
 $('#date').addEventListener('change', (e) => {
   if (!isDayKey(e.target.value)) return;
@@ -189,7 +216,7 @@ $('#paste-out').addEventListener('click', async (e) => {
   if (e.target.id === 'copy') { try { await navigator.clipboard.writeText(slip.line); e.target.textContent = '복사했어요'; } catch { say(cannotCopy); } return; }
   const named = e.target.dataset.firm; if (!named && e.target.id !== 'count-mine') return;
   if (slip.item !== item) { isExample ||= isPicked; item = slip.item; if (isExample) base = exampleOf(item, today); $('#case').value = item.id; $('#date').value = base; }
-  isPicked = true; firm = named ? firmBy(named) : firm; if (isReady()) mode = 'mine'; draw(true); goTo(!isReady() ? $('.finder') : named ? $('#call') : $('.wall'));
+  isPicked = true; isBorrowed = false; peek = null; firm = named ? firmBy(named) : firm; if (isReady()) mode = 'mine'; draw(true); goTo(!isReady() ? $('.finder') : named ? $('#call') : $('.wall'));
   if (!isReady()) say(firm ? `${firm.name}에 전화할 말을 준비했어요. 날짜를 골라 주세요.` : '날짜를 골라 주세요.');
 });
 window.addEventListener('offline', () => say(offline));

@@ -1,4 +1,11 @@
-// 일력을 손가락으로 옆으로 밀어 뜯는다. 위아래로 넘기는 손짓은 그대로 둔다.
+// 일력을 손가락으로 옆으로 밀어 뜯거나, 사진이 가리키는 날까지 여러 장을 잇달아 뜯는다. 위아래로 넘기는 손짓은 그대로 둔다.
+import { addDays, diffDays } from './dates.js';
+const MOST_PAGES = 7;
+/** 두 날 사이에서 넘겨 보일 날짜. 1,095장이라도 고르게 골라 일곱 장만 넘긴다. */
+export function pagesBetween(from, to) {
+  const all = diffDays(from, to); const count = Math.min(all - 1, MOST_PAGES);
+  return Array.from({ length: Math.max(0, count) }, (_, i) => addDays(from, Math.round(((i + 1) * all) / (count + 1))));
+}
 const TEAR_PX = 90; const START_PX = 12; const TILT = 0.05;
 export function enableSwipe(pad, canTear, onTear) {
   let from = null; let sheet = null; let moved = 0;
