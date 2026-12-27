@@ -28,7 +28,7 @@ let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine'
 let day = document.body.dataset.day || today;
 const isHome = mode === 'day' && !document.body.dataset.day; // 첫 화면. 제목이 오늘에 맞춰 바뀐다.
 let peek = null; // 사진이 가리키는 장을 보고 있으면 { item, day }. 내 사진이면 무슨 일인지 몰라 item이 없다.
-let isBorrowed = false; // 걸어 둔 사진에서 온 일이라, 아직 내가 고른 일이 아니다.
+let isBorrowed = false; let kept = null; // 걸어 둔 사진에서 온 일이라, 아직 내가 고른 일이 아니다. kept: 사진을 누르기 전에 적혀 있던 일과 날짜.
 
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => CASES.some((c) => c.id === x.id) && isDayKey(x.base)); } catch { return []; } },
@@ -137,13 +137,13 @@ const usePhotoDay = (day, from, matter) => {
 /** 걸어 둔 사진을 누르면 그 일을 골라 보인다. 같은 사진을 또 누르면 오늘로 돌아간다. 내 날짜를 먼저 골라 두었으면 그 날짜로 센다. */
 function lookAt(id) {
   if (isBorrowed && peek?.item.id === id) { backToToday(); return; }
-  const shot = stripPhotos(today).find((x) => x.item.id === id); const hasMyDay = !isExample && !isPicked; item = shot.item; isPicked = true; $('#case').value = item.id;
+  const before = { item, base, isExample, isPicked }; const shot = stripPhotos(today).find((x) => x.item.id === id); const hasMyDay = !isExample && !isPicked; item = shot.item; isPicked = true; $('#case').value = item.id;
   if (hasMyDay) { settle(); return; }
-  base = shot.day; isExample = true; isBorrowed = true; $('#date').value = base; mode = 'day'; peek = { item, day: base }; draw(true);
+  if (!isBorrowed) kept = before; base = shot.day; isExample = true; isBorrowed = true; $('#date').value = base; mode = 'day'; peek = { item, day: base }; draw(true);
   if ($('#pad').getBoundingClientRect().bottom > innerHeight) goTo($('#strip')); // 화면이 짧으면 AI가 말했는지까지 보이게 올린다.
 }
-/** 걸어 둔 사진에서 온 일을 내가 고른 것으로 남기지 않는다. */
-function giveBack() { if (!isBorrowed) return; isBorrowed = false; isPicked = false; [item] = CASES; base = exampleOf(item, today); $('#case').value = item.id; $('#date').value = base; }
+/** 걸어 둔 사진에서 온 일을 내가 고른 것으로 남기지 않고, 누르기 전에 적혀 있던 대로 되돌린다. */
+function giveBack() { if (!isBorrowed) return; isBorrowed = false; ({ item, base, isExample, isPicked } = kept); if (isExample) base = exampleOf(item, today); $('#case').value = item.id; $('#date').value = base; }
 function backToToday() { mode = 'day'; day = today; peek = null; giveBack(); draw(true); }
 $('#strip')?.addEventListener('click', (e) => { const b = e.target.closest('[data-shot]'); if (b) lookAt(b.dataset.shot); });
 $('#use-photo')?.addEventListener('click', () => goTo($('.finder')));
