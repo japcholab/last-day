@@ -1,6 +1,6 @@
 // 사건마다 공유 그림(1200x630)을 그린다. 실행: PLAYWRIGHT_FROM=<playwright가 설치된 폴더/> node scripts/og.mjs [그림 이름의 앞부분, 예: firm] (먼저 build와 serve)
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
-import { AIS } from '../dist/js/ais.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js'; import { periodOf } from '../dist/js/core.js'; import { only as onlyOf, six, spanLabel, weekLabel } from '../dist/js/view.js'; import { comma } from '../dist/js/core.js'; import { goodsSpan } from '../dist/js/goods.js'; import { fieldsOf, firmsOf, ogName, spread } from './firms.mjs';
+import { AIS } from '../dist/js/ais.js'; import { SAMPLES } from '../dist/js/album.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { MEASURED } from '../dist/js/measured.js'; import { periodOf } from '../dist/js/core.js'; import { only as onlyOf, six, spanLabel, weekLabel } from '../dist/js/view.js'; import { comma } from '../dist/js/core.js'; import { goodsSpan } from '../dist/js/goods.js'; import { fieldsOf, firmsOf, ogName, spread } from './firms.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 mkdirSync('assets/og', { recursive: true }); const b = await chromium.launch();
 const AT_ONCE = 6; const jobs = []; // 그림을 모아 두었다가 창 여섯 개에서 나눠 그린다.
@@ -13,8 +13,8 @@ const { goods, law } = MEASURED; const askLine = `변호사를 추천한 AI 답 
 const goodsLine = `물건을 추천한 AI 답 ${comma(goods.total)}편 중<br><b>${goods.said ? `반품 기한 7일을 말한 답은 ${comma(goods.said)}편이에요` : '반품 기한 7일을 말한 답은 없어요'}</b>`; const goodsWeeks = `${goodsSpan} 측정`;
 /** 첫 쪽의 그림: 첫 화면의 첫 문장과, 일력에 건 그 사진. */
 paint('index', `<div style="width:1200px;height:630px;background:#e9b52e;display:grid;grid-template-columns:1fr 410px;gap:52px;padding:64px 72px;align-items:center">
-<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:82px;margin:22px 0 26px">밤 12시에 끝나는<br>법정 기한</h1><div style="font-size:31px;line-height:1.5">사진첩에 <b>3년 전 오늘 찍은 사고 사진</b>이<br>있다면 배상도 보험금도 그때 끝나요</div><p style="font-size:20px;line-height:1.6;margin-top:26px">변호사를 추천한 AI 답 ${comma(law.total)}편 중 언제인지 물은 답은 ${law.when ? `${comma(law.when)}편` : '한 편도 없어요'}<br>GenRank.com, ${allWeeks}</p></div>
-<div><div class="bind"></div><div class="sheet ink" style="padding:22px 22px 20px"><img src="./photo.svg" alt="" style="display:block;width:100%"><p class="sheet-week" style="font-size:54px;letter-spacing:-.045em;text-indent:0;margin-top:16px">3년 전 오늘</p></div><div id="stack" style="height:32px"></div></div></div>`);
+<div><p style="font-size:30px;font-weight:700">마지막 날</p><h1 style="font-size:82px;margin:22px 0 26px">밤 12시에 끝나는<br>법정 기한</h1><div style="font-size:31px;line-height:1.5">사고 난 날 찍은 사진을 누르면<br><b>권리가 끝나는 날까지</b> 일력이 뜯겨요</div><p style="font-size:20px;line-height:1.6;margin-top:26px">변호사를 추천한 AI 답 ${comma(law.total)}편 중<br>어디인지는 ${comma(law.where)}편, 언제인지는 ${law.when ? `${comma(law.when)}편만 물었어요` : '한 편도 묻지 않았어요'}<br>GenRank.com, ${allWeeks}</p></div>
+<div><div class="bind"></div><div class="sheet ink" style="padding:22px 22px 20px">${SAMPLES[0].art.replace('viewBox="0 0 100 100"', 'viewBox="0 14 100 80" style="display:block;width:100%"')}<p class="sheet-week" style="font-size:44px;letter-spacing:-.045em;text-indent:0;margin-top:16px">찍은 날부터 3년</p></div><div id="stack" style="height:32px"></div></div></div>`);
 for (const c of CASES) {
   const byGoods = Boolean(c.goods); const line = byGoods ? goodsLine : `AI ${c.total}곳에 변호사를 추천받았더니<br><b>기한은 ${said(c)}</b>`; const foot = byGoods ? goodsWeeks : weekLabel;
   const big = periodOf(c);

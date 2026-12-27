@@ -4,7 +4,7 @@ const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.ur
 const URL_HOME = 'http://localhost:4173/'; mkdirSync('docs', { recursive: true }); const b = await chromium.launch();
 const json = (o) => (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(o) });
 const wait = (ms) => new Promise((d) => setTimeout(d, ms));
-const WEEKDAY_NOON = new Date('2026-12-24T12:00:00+09:00'); // 언제 찍어도 같은 장이 나오게 평일 낮으로 정해 둔다.
+const WEEKDAY_NOON = new Date('2026-12-28T12:00:00+09:00'); // 언제 찍어도 같은 장이 나오게 평일 낮으로 정해 둔다.
 const open = async (options = {}) => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Seoul', ...options })).newPage(); await p.clock.setFixedTime(WEEKDAY_NOON); return p; };
 async function shot(status, prepare, target) {
   const p = await open(); await p.route('**/data/status.json', status); await p.goto(URL_HOME, { waitUntil: 'domcontentloaded' }); await p.evaluate(() => document.fonts.ready); await prepare(p);
@@ -24,7 +24,7 @@ const shots = await Promise.all([
   toastShot((p) => p.setInputFiles('#photo', { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('no date') })),
   toastShot((p) => p.evaluate(() => dispatchEvent(new Event('offline')))),
 ]);
-const GAP = 20; const CAPTION = 52;
+const GAP = 20; const CAPTION = 52; const TORN_MS = 1300; // 여러 장이 다 뜯길 때까지
 /** 화면 여러 장을 이름과 함께 한 장의 그림으로 잇는다. */
 const sheetOf = async (file, width, height, columns, items) => {
   const page = await b.newPage({ viewport: { width: (width + GAP) * columns, height: (height + CAPTION) * Math.ceil(items.length / columns) + 10 } });
@@ -39,10 +39,10 @@ const counted = async () => { const p = await phone(FIRM); await p.click('#matte
 const dated = async (path, day) => { const p = await phone(path); await p.fill('#date', day); await p.waitForTimeout(900); return p; };
 const views = await Promise.all([
   ['첫 화면', async () => { const p = await phone(); await p.screenshot({ path: 'docs/first.png' }); return p.screenshot(); }],
+  ['사진을 누른 뒤', async () => { const p = await phone(); await p.click('[data-shot=traffic]'); await p.waitForTimeout(TORN_MS); return p.screenshot(); }],
   ['사진첩 벽 (고르기 전)', async () => scrolled(await phone(), '#album h2', 0)],
   ['내 마지막 날', async () => scrolled(await dated('wage/', '2024-01-10'), '.wall', 0)],
   ['로펌에 전화할 말', async () => scrolled(await counted(), 'section:has(#call) h2', 26)],
-  ['추천받은 이름으로 찾기', async () => (await phone(FIRM)).screenshot()],
   ['쇼핑몰에 보낼 글', async () => scrolled(await dated('parcel/', '2026-12-22'), '#call-title', 26)],
 ].map(async ([name, take]) => [name, (await take()).toString('base64')]));
 await sheetOf('phone', 390, 844, 3, views);
