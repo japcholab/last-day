@@ -25,9 +25,10 @@ describe('화면은 GenRank.com API 답으로 만든다', () => {
   });
   it('사진을 누른 장도 답을 따라 바뀐다: AI가 기한을 말했다고 바꾸면 여섯 칸과 문장이, 물건 답을 바꾸면 택배 장의 수가 바뀐다', async () => {
     const marks = (sheet) => [...sheet.matchAll(/<b(?: class="told-it")?>([^<]+)<\/b><\/a><\/li>/g)].map(([, mark]) => mark); const goodsSaid = (n) => (w) => { for (const k of w.kinds) for (const a of Object.values(k.answers)) Object.assign(a, { said: n, talk: n }); };
-    const wageSaid = (said) => (q) => answers(q, [WAGE]).forEach((a) => Object.assign(a, { status: 'ok', said, quote: said ? '바꿔 넣은 답: 3년 안에 청구하세요.' : undefined })); const [none, all] = await Promise.all([buildWith(wageSaid(false), goodsSaid(0)), buildWith(wageSaid(true), goodsSaid(1))]);
-    expect([marks(none.photos.wage), marks(all.photos.wage)]).toEqual([Array(6).fill('없음'), Array(6).fill('말함')]); expect(none.photos.wage.includes('이 기한은 <b>한 곳도</b> 말하지 않았어요.')).toBe(true); expect(all.photos.wage.includes('이 기한도 모두 말했어요.')).toBe(true);
-    expect(marks(none.photos.parcel)).toEqual(Array(6).fill('없음')); expect(marks(all.photos.parcel).every((mark) => /^\d+편$/.test(mark))).toBe(true); expect(all.photos.traffic).toBe(none.photos.traffic);
+    const wageSaid = (said) => (q) => { q[WAGE].firms = 12; answers(q, [WAGE]).forEach((a) => Object.assign(a, { status: 'ok', said, quote: said ? '바꿔 넣은 답: 3년 안에 청구하세요.' : undefined })); }; const [none, all] = await Promise.all([buildWith(wageSaid(false), goodsSaid(0)), buildWith(wageSaid(true), goodsSaid(1))]);
+    const each = (mark, sheet) => { const list = marks(sheet); expect(list.length > 0 && list.every((x) => mark.test(x))).toBe(true); }; // 어느 주에 답이 없는 AI가 있으면 칸이 여섯보다 적다.
+    each(/^없음$/, none.photos.wage); each(/^말함$/, all.photos.wage); expect(none.photos.wage.includes('이 기한은 <b>한 곳도</b> 말하지 않았어요.')).toBe(true); expect(all.photos.wage.includes('이 기한도 모두 말했어요.')).toBe(true);
+    each(/^없음$/, none.photos.parcel); each(/^[\d,]+편$/, all.photos.parcel); expect(all.photos.traffic).toBe(none.photos.traffic);
   });
   it('물건 답이 모두 7일을 말했다고 바꾸면, 오늘 장의 택배 줄과 첫 화면의 수, 택배 쪽의 인용이 바뀐다', async () => {
     const parcelRow = (sheet) => sheet.match(/href="\.\/parcel\/">.*?<\/li>/s)[0].match(/알려 준 답 <b>([\d,]+)편/)[1]; const setGoods = (said, quotes) => (w) => { for (const k of w.kinds) for (const a of Object.values(k.answers)) Object.assign(a, { said: said(a), talk: a.total }); w.quotes = quotes; };
