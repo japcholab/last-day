@@ -24,15 +24,17 @@ export const stripButtons = (today) => stripPhotos(today).map(({ item, label, ar
 
 const night = (r) => (r.left < 0 ? '이미 끝났어요' : r.left ? '이날 밤 12시에 끝나요' : '오늘 밤 12시에 끝나요');
 const torn = (r) => (r.left > 0 ? `<p class="rest">오늘부터 <b>${comma(r.left)}장</b>을 뜯었어요.${r.off && isOffDay(r.last) ? ` 쉬는 날이라 법은 ${shortDate(nextWorkingDay(r.last))}까지 봐 줘요.` : ''}</p>` : '');
-/** 답이 있는 GenRank.com 쪽과 그 답을 언제 쟀는지. */
-const foot = (url, when) => `<a class="source" href="${url}">출처 GenRank.com, ${when}</a>`;
+/** 답이 있는 GenRank.com 쪽과 그 답을 언제 쟀는지. 달과 날은 줄이 갈리지 않게 붙인다. */
+const foot = (url, when) => `<a class="source" href="${url}">출처 GenRank.com, ${when.replace(/월 (?=\d)/g, '월\u00a0')}</a>`;
 const page = (key, r, body) => `<div class="sheet day ${inkOf(r.last)}" data-key="photo-${key}">
   ${dayHead(r.last)}
   <p class="tonight">${night(r)}</p>${torn(r)}${body}</div>`;
+const NO_ANSWER = '빈 답'; // 답이 비었던 것은 기한을 빠뜨린 것이 아니라서 빨갛게 적지 않는다.
 /** AI마다 이 기한을 말했는지. 누르면 GenRank.com에서 그 답이 열린다. */
-const marks = (list, url) => `<ul class="marks">${list.map(([model, said, mark]) => `<li><a href="${url}" aria-label="${escapeHtml(model)}, 이 기한 ${mark}. GenRank.com에서 답 보기"><small>${escapeHtml(model)}</small><b${said ? ' class="told-it"' : ''}>${mark}</b></a></li>`).join('')}</ul>`;
+const marks = (list, url) => `<ul class="marks">${list.map(([model, said, mark]) => `<li><a href="${url}" aria-label="${escapeHtml(model)}, 이 기한 ${mark}. GenRank.com에서 답 보기"><small>${escapeHtml(model)}</small><b${said ? ' class="told-it"' : mark === NO_ANSWER ? ' class="no-answer"' : ''}>${mark}</b></a></li>`).join('')}</ul>`;
 /** 이름은 몇 곳을 댔고, 기한은 몇 곳이 말했는지. */
 function namedButSaid({ slug, firms, said, total }) {
+  if (!total) return `이 일로 변호사를 추천해 달라고 물은 이번 주 ${source(genrank(slug), 'AI 답')}이 모두 비어 있었어요.`;
   const ais = source(genrank(slug), `AI ${total}곳`); if (!firms) return `이 일로 변호사를 추천해 달라고 한 ${ais} 중 이 기한을 말한 곳은 ${said ? `<b>${said}곳</b>이에요` : '<b>없어요</b>'}.`;
   const named = `이 일로 ${ais}이 변호사와 로펌 <b>${firms}곳</b>을 추천했`;
   if (!said) return `${named}지만, 이 기한은 <b>한 곳도</b> 말하지 않았어요.`;
@@ -43,7 +45,7 @@ function namedButSaid({ slug, firms, said, total }) {
 export function photoSheet({ item, day }, today) {
   const r = solve(item, day, today); const why = `<p class="why"><b>${longDate(day)}</b>에 찍은 사진이라면, ${periodOf(item)}째인 이날이 ${item.right}이에요.</p>`;
   const told = item.goods ? `<p class="told-by">${heardLine(item).replace(/AI 답 [\d,]+편/, (words) => source(PRODUCTS, words))}.</p>${marks(AIS.flatMap(({ model }) => MEASURED.goods.ais.filter((a) => a.model === model)).map((a) => [a.model, a.said, a.said ? `${comma(a.said)}편` : '없음']), PRODUCTS)}${foot(PRODUCTS, `${goodsSpan} 측정`)}`
-    : `<p class="told-by">${namedButSaid(item)}</p>${marks(item.answers.map((a) => [a.model, a.said, a.status !== 'ok' ? '빈 답' : a.said ? '말함' : '없음']), genrank(item.slug))}${foot(genrank(item.slug), weekLabel)}`;
+    : `<p class="told-by">${namedButSaid(item)}</p>${marks(item.answers.map((a) => [a.model, a.said, a.status !== 'ok' ? NO_ANSWER : a.said ? '말함' : '없음']), genrank(item.slug))}${foot(genrank(item.slug), weekLabel)}`;
   return page(`${item.id}-${day}`, r, why + told);
 }
 /** 내 사진 한 장을 골랐을 때의 장. 사진만으로는 무슨 일인지 모르므로 3년으로 세고, 여기에서 바로 고르게 한다. */
