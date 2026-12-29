@@ -11,17 +11,17 @@
 | 위에서부터 | 시작 높이 | 크기(가로×세로) | 글꼴 | 글자 크기 |
 |---|---|---|---|---|
 | 제목 | 60px | 342×79px | Noto Serif KR 900 | 31px |
-| 한 줄 설명 | 147px | 342×109px | IBM Plex Sans KR 400 | 16px |
-| 누르면 일력이 뜯기는 사진 석 장 | 268px | 342×89px | IBM Plex Sans KR 400 | 16px |
-| 내 사진 고르기 | 268px | 80×89px | IBM Plex Sans KR 700 | 15px |
-| 일력을 묶은 검은 띠 | 387px | 342×26px | - | - |
-| 오늘 날짜 | 433px | 144×117px | Abril Fatface 400 | 137px |
-| 요일 | 500px | 74×36px | Noto Serif KR 900 | 25px |
-| 오늘 밤 12시에 끝나요 | 575px | 302×31px | Noto Serif KR 900 | 23px |
-| 남은 시간 | 608px | 100×22px | IBM Plex Sans KR 700 | 15px |
-| 끝나는 일 첫 줄 | 631px | 302×57px | IBM Plex Sans KR 400 | 16px |
-| 기한을 알려 준 AI 답의 수 | 631px | 88×56px | IBM Plex Sans KR 400 | 14px |
-| 남은 장의 두께 | 850px | 336×30px | - | - |
+| 한 줄 설명 | 147px | 342×82px | IBM Plex Sans KR 400 | 16px |
+| 누르면 일력이 뜯기는 사진 석 장 | 241px | 342×89px | IBM Plex Sans KR 400 | 16px |
+| 내 사진 고르기 | 241px | 80×89px | IBM Plex Sans KR 700 | 15px |
+| 일력을 묶은 검은 띠 | 360px | 342×26px | - | - |
+| 오늘 날짜 | 406px | 144×117px | Abril Fatface 400 | 137px |
+| 요일 | 473px | 74×36px | Noto Serif KR 900 | 25px |
+| 오늘 밤 12시에 끝나요 | 548px | 302×31px | Noto Serif KR 900 | 23px |
+| 남은 시간 | 580px | 100×22px | IBM Plex Sans KR 700 | 15px |
+| 끝나는 일 첫 줄 | 604px | 302×57px | IBM Plex Sans KR 400 | 16px |
+| 기한을 알려 준 AI 답의 수 | 604px | 88×56px | IBM Plex Sans KR 400 | 14px |
+| 남은 장의 두께 | 823px | 336×30px | - | - |
 
 ## 여섯 폭에서 잰 값
 
