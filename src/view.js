@@ -16,9 +16,9 @@ export const weekLabel = `${WM}월 ${WD}일 주 측정`;
 const LONG = COUNTED.slice(SHORT_COUNT); const add = (list) => list.reduce((a, c) => ({ said: a.said + c.said, total: a.total + c.total }), { said: 0, total: 0 });
 const { span, goods } = MEASURED; const md = monthDay;
 export const spanLabel = weeksText(span);
-/** 첫 화면에서 가장 먼저 읽는 말: AI가 어디인지는 물으면서 언제인지는 거의 묻지 않은 정도(API 답을 센 수)와, 그 '언제'가 담긴 사진을 누르면 생기는 일. */
-const { law: asked } = MEASURED;
-export const claim = `변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 어디인지는 ${comma(asked.where)}편이 물었지만 <b>언제인지는 ${asked.when ? `${comma(asked.when)}편만</b> 물었어요` : '한 편도</b> 묻지 않았어요'}.<span id="hint"> 사진을 누르면 그날부터 센 마지막 날까지 일력이 뜯겨요.</span>`;
+/** 첫 화면에서 가장 먼저 읽는 말: 누구나 아는 일의 기한, AI가 언제인지 거의 묻지 않은 정도(API 답을 센 수), 사진을 누르면 생기는 일. 어디와 언제를 견준 수는 아래 countedBlock에 있다. */
+const { law: asked } = MEASURED; const CRASH = CASES.find((c) => c.id === 'traffic');
+export const claim = `${CRASH.name}은 보통 ${periodOf(CRASH)} 안에 청구해야 해요. 변호사를 추천한 <a href="${categoryPage()}" aria-label="AI 답 ${comma(asked.total)}편, 출처 GenRank.com">AI 답 ${comma(asked.total)}편</a> 중 언제냐고 물은 답은 <b>${asked.when ? `${comma(asked.when)}편뿐이에요.</b>` : '한 편도 없어요.</b>'}<span id="hint"> 사진을 누르면 마지막 날까지 일력이 뜯겨요.</span>`;
 /** 센 수에서 그 답이 있는 GenRank.com 쪽으로 바로 간다. 수를 적은 문장마다 하나씩 단다. */
 export const source = (url, words) => `<a href="${url}">${words}</a>`;
 const INJURY = categoryPage('services-legal-personal-injury'); // 교통사고와 의료사고 질문이 모인 분야
