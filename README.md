@@ -13,32 +13,19 @@
 - **내 사진**: 한 장을 고르면 찍은 날부터 세고, 여러 장이면 먼저 끝나는 사진부터 벽에 겁니다. 사진 300장을 1초 안에 읽고([잰 값](docs/album.md)) 기기 밖으로 보내지 않습니다.
 - **다음 행동**: 달력 알림(90일·30일·7일 전), 추천받은 로펌에 전화해서 할 말, 할 일 체크, 상담용 인쇄로 이어집니다.
 - **다시 오는 때**: 밤 12시마다 장이 바뀝니다. "내 일에 걸어 두기"를 하면 지난번보다 몇 장 줄었는지 보입니다.
-
-## 실행
-
-Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이도 열립니다.
-
-```sh
-git clone https://github.com/japcholab/last-day && cd last-day
-npm run build && npm run serve  # http://localhost:4173
-npm test  # 269개
-npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
-```
+- **쪽마다 다른 제목·설명·공유 그림**: 질문·브랜드·카테고리마다 주소가 따로 열립니다([만드는 코드](scripts/pages.mjs)).
+- **늦을 때·빈 답·API 오류**: 화면에 그 말을 적습니다([화면](docs/states.png), [코드](src/source-status.js)).
+- **휴대폰**: 폭 여섯 가지에서 잰 72칸을 모두 통과했습니다([잰 값](docs/phone.md)).
+- **새 주 답**: 하루 두 번 확인해 없는 주만 받습니다([예약 작업](.github/workflows/daily.yml)).
 
 ## 찾은 것: '어디'는 263편, '언제'는 21편
 
-법정 기한이 2년 이상인 변호사 질문 11개의 9주 답(2026년 11월 1일~12월 27일 주)입니다.
-
-| 592편 가운데 | 답의 수 |
-|---|---|
-| **어느 지역인지** 되물은 답 | 263편 |
-| **언제 있었던 일인지** 되물은 답 | **21편** |
-| 몇 년 안에 움직여야 하는지 말한 답 | 62편 |
+법정 기한이 2년 이상인 변호사 질문 11개의 9주 답(2026년 11월 1일~12월 27일 주) 592편에서 셌습니다. 몇 년 안에 움직여야 하는지 말한 답은 62편입니다.
 
 - 네이버 AI탭은 12월 6일 주부터 11편 모두에서 '어디'를 묻습니다(11월 1일 주 0편). '언제'는 9주 내내 0편입니다. AI가 먼저 '언제'를 묻는 날 이 일력은 끝나고, 그날이 왔는지 매주 셉니다.
 - 교통사고·의료사고 답 214편은 변호사·로펌 이름을 862번 댔지만 3년을 말한 답은 **6편**입니다.
 - 물건을 추천한 답 13,789편(12월 13일~27일 주) 중 반품 기한 7일을 말한 답은 **1편**입니다.
-- 센 것은 이 서비스이며 GenRank.com의 발표가 아닙니다. 규칙은 [docs/details.md](docs/details.md)에 있습니다.
+- 센 것은 이 서비스이며 GenRank.com의 발표가 아닙니다. [센 규칙](docs/details.md)
 
 ## GenRank.com API를 쓰는 곳
 
@@ -59,7 +46,7 @@ npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
 <a href="https://www.genrank.com/ko-kr/q/legal-realestate-best-general"><small>AI 답 54편 중</small> 알려 준 답 <b>0편</b></a>
 ```
 
-- **새 주 갱신**: `.github/workflows/daily.yml`이 하루 두 번 `scripts/fetch-week.mjs --goods`를 돌려 변호사 답과 물건 답을 없는 주만 받아 저장합니다.
+- **새 주 갱신**: `daily.yml`이 하루 두 번 `scripts/fetch-week.mjs --goods`를 돌립니다.
 
 ```js
 for (const week of await completedWeeks(client, count)) {
@@ -90,11 +77,15 @@ try {
 | 빈 답 | 이번 주 답이 비어 있었어요 |
 | 쉬는 날 | 쉬는 날 몫까지 나흘 치가 한꺼번에 끝나요. |
 
-못 받으면 어느 주의 값인지 이어 적습니다. 시험은 `tests/source-status.test.js`, 화면은 [docs/states.png](docs/states.png)입니다.
+못 받으면 어느 주의 값인지 적습니다. 시험은 `tests/source-status.test.js`입니다.
 
 ## 따로 열리는 주소
 
-`scripts/build.mjs`가 완성된 HTML로 만들고 쪽마다 다른 제목, 설명, 공유 그림(og:image)을 답니다. `sitemap.xml`에 100개가 넘습니다.
+`scripts/pages.mjs`가 쪽마다 그 내용의 제목, 설명, 공유 그림을 답니다. `sitemap.xml`에 100개가 넘습니다.
+
+```js
+`<title>${title}</title><meta name="description" content="${desc}"><meta property="og:image" content="${og}">`
+```
 
 | 주소 | 제목의 예 |
 |---|---|
@@ -103,21 +94,28 @@ try {
 | [/c/{카테고리}/](https://japcholab.github.io/last-day/c/labor/) 4개 | 노동 사건의 마지막 날, 90일부터 3년까지 |
 | [/wage/](https://japcholab.github.io/last-day/wage/) 등 일 13개 | 못 받은 월급, 마지막 날은 언제일까요? |
 
-AI 6곳은 `/ai/{AI}/`, 날짜마다는 `/d/{날짜}/`입니다.
-
 ## 휴대폰 화면
 
-노란 벽에 걸린 종이 일력입니다. 못과 절취선까지 CSS로 그렸습니다(`src/style.css`에서 줄여 옮김).
+`src/style.css`에서 줄여 옮겼습니다.
 
 ```css
 :root{--wall:#e9b52e;--paper:#fdfdfb;--ink:#17150f;--red:#c4161c;--blue:#17469e}
 body{background:var(--wall);font:400 16px/1.7 "IBM Plex Sans KR"}
 h1,h2,h3{font-family:"Noto Serif KR";font-weight:900;letter-spacing:-.045em;line-height:1.28}
 main{max-width:480px;padding:0 24px}
-.ends a{min-height:56px}
-@media (min-width:900px){.top{grid-template-columns:1fr 400px;gap:0 64px}}
 ```
 
-폭 320~430px 여섯 가지, 화면 12가지를 잰 72칸([docs/phone.md](docs/phone.md)) 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상입니다.
+폭 320~430px 여섯 가지, 화면 12가지 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상입니다.
+
+## 실행
+
+Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이도 열립니다.
+
+```sh
+git clone https://github.com/japcholab/last-day && cd last-day
+npm run build && npm run serve  # http://localhost:4173
+npm test  # 269개
+npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
+```
 
 날짜는 민법 제157조·제160조·제161조로 셉니다. 법률 자문이 아니며 132로 안내합니다. 잡초랩이 기획하고 Claude Code로 코드와 문구를 썼습니다.
