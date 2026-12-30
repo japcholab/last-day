@@ -50,8 +50,14 @@ describe('AI마다 센 값', () => {
 });
 describe('화면에 적는 상태', () => {
   it('느림, 실패, 한도 초과, 새 오류마다 다른 말을 한다', () => { const week = '12월 20일 주'; const all = [sourceText.slow, sourceText.failed, sourceText.status({ ok: false, code: 'QUOTA_EXCEEDED' }), sourceText.status({ ok: false, code: 'UNAVAILABLE' }), sourceText.status({ ok: false, code: 'NEW' })]; expect(new Set(all).size).toBe(5); expect(sourceText.status({ ok: true })).toBe(''); expect(states.oldWeek(week).includes(week)).toBe(true); });
-  it('README와 상세 문서의 표에 적은 말이 화면의 말과 같다', () => {
+  it('README와 상세 문서의 표에 적은 말이 화면의 말과 같고, README에 옮긴 화면 코드가 style.css와 같다', () => {
     const head = (text) => text.split(' 화면의 답은')[0]; const both = [states.apiError('UNAVAILABLE', ''), states.apiError('QUOTA_EXCEEDED', ''), states.slowAnswer, states.checkFailed(''), states.emptyAnswer, states.movedOver('나흘')];
     for (const [file, texts] of [['README.md', both], ['docs/details.md', [...both, states.photoWithoutDay, states.offline]]]) for (const text of texts) expect([file, head(text), readFileSync(file, 'utf8').includes(head(text))]).toEqual([file, head(text), true]);
+    // README에 옮긴 화면 코드도 모두 style.css에 있고, 폭마다 바뀌는 규칙이 함께 있다. README를 줄이다 그 규칙이 빠진 적이 있다.
+    const css = readFileSync('src/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); const shown = readFileSync('README.md', 'utf8').match(/```css\r?\n([\s\S]*?)```/)[1]; const names = (selector) => selector.split(',').map((s) => s.trim());
+    const within = (media) => { if (!media) return css; const at = css.indexOf(media); const rest = at < 0 ? '' : css.slice(at + media.length); return rest.slice(0, rest.search(/\}\s*\}/) + 1); };
+    const has = (media, selector, line) => [...within(media).matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(([, s, body]) => names(selector).every((n) => names(s).includes(n)) && body.split(';').some((d) => d === line || d.startsWith(`${line},`))); // 예비 글꼴은 README에서 줄여 적는다.
+    for (const [, media, selector, body] of shown.matchAll(/^(@media [^{]+\{)?([^{}]+)\{([^{}]+)\}/gm)) for (const line of body.split(';')) expect([media, selector, line, has(media, selector, line)]).toEqual([media, selector, line, true]);
+    for (const width of ['max-width', 'min-width']) expect([width, shown.includes(`@media (${width}:`)]).toEqual([width, true]);
   });
 });

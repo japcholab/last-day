@@ -4,18 +4,18 @@
 
 **써 보기: https://japcholab.github.io/last-day/** · [시연 영상](https://youtu.be/INzq2Jy4zts)
 
-![첫 화면, 사진을 누른 뒤, 사진첩 벽, 내 마지막 날, 로펌에 전화할 말, 쇼핑몰에 보낼 글](docs/phone.png)
+![휴대폰 화면: 첫 화면, 사진을 누른 뒤, 사진첩 벽, 내 마지막 날, 전화할 말, 보낼 글](docs/phone.png)
 
 > **변호사를 추천한 AI 답 592편 중 어느 지역인지는 263편이 물었지만, 언제 있었던 일인지는 21편만 물었습니다.** 기한은 일이 있던 날부터 셉니다.
 
 - **쓰는 사람과 때**: AI에게 변호사를 추천받은 직후의 사람. 맡길 곳은 들었지만 언제까지인지는 못 들었을 때 엽니다.
 - **한 번 누르기**: 찌그러진 범퍼 사진을 누르면 일력 28장이 뜯겨 1월 25일에 멈추고, 그 장에 AI 6곳이 이 기한을 말했는지가 한 칸씩 적힙니다(12월 28일 기준, `src/strip.js`).
-- **내 사진**: 한 장을 고르면 찍은 날부터 세고, 여러 장이면 먼저 끝나는 사진부터 벽에 겁니다. 사진 300장을 1초 안에 읽고([잰 값](docs/album.md)) 기기 밖으로 보내지 않습니다.
+- **내 사진**: 한 장을 고르면 찍은 날부터 세고, 여러 장이면 먼저 끝나는 사진부터 벽에 겁니다. 노트북에서 300장을 0.3초에 걸고([잰 값](docs/album.md)) 기기 밖으로 보내지 않습니다.
 - **다음 행동**: 달력 알림(90일·30일·7일 전), 추천받은 로펌에 전화해서 할 말, 할 일 체크, 상담용 인쇄로 이어집니다.
 - **다시 오는 때**: 밤 12시마다 장이 바뀝니다. "내 일에 걸어 두기"를 하면 지난번보다 몇 장 줄었는지 보입니다.
 - **쪽마다 다른 제목·설명·공유 그림**: 질문·브랜드·카테고리마다 주소가 따로 열립니다([만드는 코드](scripts/pages.mjs)).
-- **늦을 때·빈 답·API 오류**: 화면에 그 말을 적습니다([화면](docs/states.png), [코드](src/source-status.js)).
-- **휴대폰**: 폭 여섯 가지에서 잰 72칸을 모두 통과했습니다([잰 값](docs/phone.md)).
+- **늦을 때·빈 답·API 오류**: 화면에 그 말을 적습니다(늦음·오류 [화면](docs/states.png)·[코드](src/source-status.js), 빈 답 [코드](src/view.js)).
+- **휴대폰**: 폭 320~430px에서 넘침 0px, 글자 13px·누르는 자리 44px 이상입니다([잰 값](docs/phone.md)).
 - **새 주 답**: 하루 두 번 확인해 없는 주만 받습니다([예약 작업](.github/workflows/daily.yml)).
 
 ## 찾은 것: '어디'는 263편, '언제'는 21편
@@ -96,16 +96,16 @@ try {
 
 ## 휴대폰 화면
 
-`src/style.css`에서 줄여 옮겼습니다.
+폭에 따라 크기와 칸 수가 바뀝니다(`src/style.css`에서 줄여 옮김).
 
 ```css
-:root{--wall:#e9b52e;--paper:#fdfdfb;--ink:#17150f;--red:#c4161c;--blue:#17469e}
+:root{--wall:#e9b52e;--paper:#fdfdfb}
 body{background:var(--wall);font:400 16px/1.7 "IBM Plex Sans KR"}
-h1,h2,h3{font-family:"Noto Serif KR";font-weight:900;letter-spacing:-.045em;line-height:1.28}
-main{max-width:480px;padding:0 24px}
+h1,h2,h3{font-family:"Noto Serif KR"}
+h1{font-size:clamp(26px,8vw,31px)}
+@media (max-width:359px){.marks{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.top{grid-template-columns:1fr 400px}}
 ```
-
-폭 320~430px 여섯 가지, 화면 12가지 모두 넘침 0px, 글자 13px 이상, 누르는 자리 44px 이상, 대비 5.3:1 이상입니다.
 
 ## 실행
 
@@ -115,7 +115,7 @@ Node 24. 설치할 패키지는 없고, 저장해 둔 답이 있어 키 없이�
 git clone https://github.com/japcholab/last-day && cd last-day
 npm run build && npm run serve  # http://localhost:4173
 npm test  # 269개
-npm run key && npm run connect  # 키를 .env에 넣고 새 주의 답 받기
+npm run key && npm run connect  # 키를 넣고 새 주의 답 받기
 ```
 
 날짜는 민법 제157조·제160조·제161조로 셉니다. 법률 자문이 아니며 132로 안내합니다. 잡초랩이 기획하고 Claude Code로 코드와 문구를 썼습니다.
