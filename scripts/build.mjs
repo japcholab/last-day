@@ -8,7 +8,7 @@ import { aiPage, answerLd, appLd, fieldPage, firmPage, head, footer, llmsText, m
 const OUT = resolve(process.env.OUT_DIR || 'dist'); const JS = `${OUT}/js`; const SITE = process.env.SITE_URL || 'http://localhost:4173';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(JS, { recursive: true });
 for (const n of ['dates', 'holidays']) writeFileSync(`${JS}/${n}.js`, stripTypeScriptTypes(readFileSync(`src/${n}.ts`, 'utf8')).replace(/from '\.\/dates'/g, "from './dates.js'"));
-for (const n of ['ais', 'album', 'app', 'ask-back', 'calendar', 'cases', 'core', 'deadline-talk', 'fit', 'goods', 'links', 'pasted', 'questions', 'photo', 'return-talk', 'source-status', 'states', 'strip', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
+for (const n of ['ais', 'album', 'app', 'ask-back', 'calendar', 'cases', 'core', 'deadline-talk', 'fit', 'goods', 'links', 'pasted', 'questions', 'photo', 'return-talk', 'source-status', 'stamp', 'states', 'strip', 'tear', 'view']) cpSync(`src/${n}.js`, `${JS}/${n}.js`);
 const WEEKS_SHOWN = 12;
 const DAYS_AHEAD = 60; const FIRST_DAY = '2026-12-22'; // 날짜마다 여는 쪽: 처음 공개한 날부터 오늘 뒤 60일까지. 보낸 주소가 나중에도 열리게 지난 날도 남긴다.
 /** 화면의 수는 모두 여기에서 만든다: GenRank.com API로 받은 답을 센 data/weeks를 읽어 더한다. */
@@ -78,8 +78,9 @@ function page(item, { day = null } = {}) {
   return `${head({ title, desc, url, og, root, ld })}
 <body data-case="${item.id}" data-mode="${isHome ? 'day' : 'mine'}"${day ? ` data-day="${day}"` : ''}><header><a href="${root}">마지막 날</a>${TAGLINE}<a href="#mine" id="mine-count" hidden>내 일 보기</a></header>
 <main class="top"><div><h1>${h1}</h1>
-<p class="one">${isHome ? v.claim : item.goods ? 'AI가 추천한 물건을 샀다면 언제까지 돌려보낼 수 있는지도 확인하세요.' : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
-${isHome ? strip() : ''}</div>
+<p class="one">${isHome ? v.opening : item.goods ? 'AI가 추천한 물건을 샀다면 언제까지 돌려보낼 수 있는지도 확인하세요.' : '변호사를 추천받았다면 언제까지인지도 확인하세요.'}</p>
+${isHome ? `${strip()}
+<p class="tally" id="claim">${v.claim}</p>` : ''}</div>
 <div class="right"><div class="wall"><span class="nail" aria-hidden="true"></span><div class="bind" aria-hidden="true"></div><div id="pad" aria-live="polite">${isHome ? v.daySheet(at, today, root) : v.periodSheet(item)}</div><div id="stack" aria-hidden="true" style="height:30px"></div></div>
 ${isHome ? `<button type="button" class="btn" id="use-photo" hidden>내 날짜로 세어 보기</button>
 <div class="flips"><div id="flip"><button type="button" class="line" id="tear">한 장 뜯어 다음 날로</button></div><button type="button" class="line" id="send">이 장 보내기</button><button type="button" class="line" id="to-today" hidden>오늘로 돌아가기</button></div>

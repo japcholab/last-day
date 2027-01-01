@@ -5,7 +5,8 @@ import { byPeriod, exampleOf, longDate, solve } from './core.js';
 import { addDays, isDayKey, todayKey } from './dates.js';
 import { readPasted, slipOf } from './pasted.js';
 import { GIVE_UP_MS, watchSource } from './source-status.js';
-import { cannotCopy, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
+import { cardBlock, drawCard, saveCard } from './stamp.js';
+import { cannotCopy, cannotDraw, cannotSave, futureDay, notPicked, offline, photoWithoutDay, shortPaste } from './states.js';
 import { ownSheet, photoSheet, stripButtons, stripPhotos } from './strip.js';
 import { enableSwipe, pagesBetween } from './tear.js';
 import { albumTold, answerBlock, callBlock, callText, callTitle, clockText, dayLine, daySheet, homeTitle, lawBlock, missingText, notUsualText, PARTS, passingSheet, periodSheet, PICK_FIRM, resultBlock, sayLines, sheet, sourceText, staleText, startText, stepsBlock, thickness, yearEndText } from './view.js';
@@ -28,6 +29,7 @@ let mode = document.body.dataset.mode; // 'day': 그날 끝나는 기한, 'mine'
 let day = document.body.dataset.day || today;
 const isHome = mode === 'day' && !document.body.dataset.day; // 첫 화면. 제목이 오늘에 맞춰 바뀐다.
 let peek = null; // 사진이 가리키는 장을 보고 있으면 { item, day }. 내 사진이면 무슨 일인지 몰라 item이 없다.
+let photo = null; // 고른 사진 한 장 { file, day }. 마지막 날을 찍어 보여 준다. 새로 고치면 사라진다.
 let isBorrowed = false; let kept = null; // 걸어 둔 사진에서 온 일이라, 아직 내가 고른 일이 아니다. kept: 사진을 누르기 전에 적혀 있던 일과 날짜.
 
 const store = {
@@ -59,7 +61,7 @@ function draw(tear) {
     for (const name of AFTER_PICK) $(`[data-part="${name}"]`).hidden = !isPicked; $('#use-photo').hidden = !isBorrowed || !peek; $('#to-today').hidden = !mine && !peek && day === today;
     document.querySelectorAll('[data-shot]').forEach((x) => x.setAttribute('aria-pressed', String(!mine && isBorrowed && x.dataset.shot === peek?.item.id)));
   }
-  drawClock(); $('#stack').style.height = `${ready ? thickness(r.left) : 30}px`;
+  hangCard(); drawClock(); $('#stack').style.height = `${ready ? thickness(r.left) : 30}px`;
   $('#date-text').textContent = longDate(base);
   $('#case-text').textContent = item.phrase;
   $('#start').textContent = isExample ? startText(item) : isPicked ? item.start : '다른 일이었다면 눌러 바꾸고, 맞으면 아래를 눌러 주세요.';
@@ -99,6 +101,16 @@ function drawMine() {
 }
 function touchSeen() { const l = store.read(); if (l.length) store.write(l.map((x) => ({ ...x, seen: solve(CASES.find((c) => c.id === x.id), x.base, today).left }))); }
 
+/** 고른 사진에 찍은 날과 마지막 날을 찍는다. 날짜를 바꾸거나 오늘 장으로 돌아가면 치운다. */
+let drawn = ''; // 지금 그려 둔 사진과 일. 같은 그림을 다시 그리지 않는다.
+async function hangCard() {
+  const isMine = photo && photo.day === base && (mode === 'mine' || (peek && !isBorrowed)); if (!isMine) { $('#card')?.remove(); drawn = ''; return; }
+  const matter = mode === 'mine' ? item : THREE_YEARS; const key = `${photo.id}-${matter.id || ''}-${today}`; if (drawn === key) return; drawn = key;
+  const r = solve(matter, base, today); const canvas = document.createElement('canvas'); const ok = await drawCard(canvas, photo.file, { item: matter, r, day: base }); if (drawn !== key) return; // 그리는 사이 다른 날짜를 골랐다.
+  $('#card')?.remove(); if (!ok) { say(cannotDraw); return; }
+  $('.wall').insertAdjacentHTML('afterend', cardBlock); $('#card canvas').replaceWith(canvas); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `${longDate(base)}에 찍은 내 사진에 마지막 날 ${longDate(r.last)}을 찍었어요.`);
+  $('#save-card').addEventListener('click', async () => { if ((await saveCard(canvas, `마지막날-${r.last}`)) === 'saved') say('마지막 날이 찍힌 사진을 저장했어요.'); });
+}
 const goTo = (part) => part.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 /** 날짜와 일을 모두 골랐으면 내 마지막 날로 넘긴다. 하나라도 남았으면 고르는 자리에 머문다. */
 function settle() { peek = null; isBorrowed = false; if (isReady()) { mode = 'mine'; toast.classList.remove('show'); } draw(true); if (isReady()) goTo($('.wall')); }
@@ -159,16 +171,17 @@ function hang() {
   const album = sortAlbum(shots, today, shotItem); $('#album-pick')?.remove(); $('#album-lead').innerHTML = albumSummary(album, shotItem); $('#album-lead').insertAdjacentHTML('afterend', albumPick(CASES, shotItem));
   $('#album-wall').innerHTML = albumWall(album, shotItem); const told = $('#album-told'); if (told) told.innerHTML = albumTold(shotItem); $('#album-note').textContent = shotItem ? `찍은 날부터 ${byPeriod(shotItem)} 셌어요.` : `찍은 날부터 3년으로 셌어요. ${notUsualText}`;
 }
+let taken = 0; const takePhoto = (p) => { taken += 1; photo = p?.file ? { id: taken, file: p.file, day: p.day } : null; };
 $('#photo').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   if (files.length > 1) $('#album-lead').textContent = `사진 ${Math.min(files.length, MAX_PHOTOS)}장의 날짜를 읽고 있어요.`;
   const photos = await readAlbum(files);
-  if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else usePhotoDay(p.day, p.from); return; }
+  if (files.length === 1) { const [p] = photos; if (!p.day) say(photoWithoutDay); else if (p.day > today) say(futureDay); else { takePhoto(p); usePhotoDay(p.day, p.from); } return; }
   shots.forEach((p) => URL.revokeObjectURL(p.src)); shots = photos.map((p) => (p.day ? { ...p, src: URL.createObjectURL(p.file) } : p));
   shotItem = isPicked && !isBorrowed ? item : undefined; hang(); goTo($('#album'));
 });
 $('#album').addEventListener('change', (e) => { if (e.target.id !== 'album-case') return; shotItem = CASES.find((c) => c.id === e.target.value); hang(); $('#album-case').focus({ preventScroll: true }); });
-$('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (leaf) usePhotoDay(leaf.dataset.day, leaf.dataset.from, shotItem); });
+$('#album-wall').addEventListener('click', (e) => { const leaf = e.target.closest('[data-day]'); if (!leaf) return; const src = leaf.querySelector('img')?.src; takePhoto(src && shots.find((p) => p.src === src)); usePhotoDay(leaf.dataset.day, leaf.dataset.from, shotItem); });
 $('#to-today')?.addEventListener('click', backToToday);
 
 $('#date').addEventListener('change', (e) => {

@@ -1,6 +1,6 @@
 /*
  * 마지막 날의 모양
- * - 벽: 노란 벽지 한 색(--wall). 종이: 흰 일력 한 장(--paper). 글자: 먹(--ink). 쉬는 날과 마감, 빠진 기한만 빨강(--red), 토요일만 파랑(--blue).
+ * - 벽: 노란 벽지 한 색(--wall). 종이: 흰 일력 한 장(--paper). 글자: 먹(--ink). 쉬는 날과 마감, 빠진 기한만 빨강(--red), 토요일만 파랑(--blue), 사진에 찍힌 찍은 날만 주황.
  * - 글꼴: 날짜 숫자 Abril Fatface, 제목 Noto Serif KR 900, 본문 IBM Plex Sans KR.
  * - 순서: 오늘 날짜 > 밤 12시에 끝나는 일 > 내 일 고르기 > AI가 한 말 > 법 조문. 글 한 줄은 휴대폰에서 480px, 넓은 화면에서 640px를 넘지 않는다.
  * - 쓰지 않는 것: 색이 번지는 그라데이션, 그림자, 둥근 카드, 아이콘, 이모지, 숫자 상자.
@@ -29,6 +29,18 @@ h3{font-size:20px;margin-top:40px}
 .strip button,.strip label{display:block;width:100%;height:100%;padding:5px 5px 0;border:0;background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;line-height:17px;letter-spacing:-.055em;text-align:center;cursor:pointer;transition:transform 140ms var(--ease)}
 .strip svg{display:block;width:100%;height:56px}
 .strip b{display:block;padding:5px 0 6px;white-space:nowrap}
+/* 필름 사진의 날짜: 누르기 전에는 찍은 날(주황), 누르면 마지막 날(빨간 딱지). src/stamp.js가 선분으로 그린다. */
+.strip button{position:relative}
+.strip .stamp{position:absolute;right:6px;bottom:31px;width:auto;height:12px;fill:none;stroke:#ffb066;stroke-width:2.4;stroke-linecap:round;background:var(--ink);transition:transform 180ms var(--ease)}
+.strip .last{background:var(--red);stroke:#fff;height:13px;transform:scale(0);transform-origin:100% 100%}
+.strip [aria-pressed=true] .last{transform:none}
+.strip [aria-pressed=true] .taken{transform:scale(0)}
+.tally{margin-top:12px;font-size:14.5px;line-height:1.55;color:#3b3420;text-wrap:balance}
+.tally b{color:var(--ink)}
+/* 내 사진에 마지막 날을 찍은 한 장 */
+.card{margin-top:22px}
+.card canvas{display:block;width:100%;height:auto;transform:rotate(-1.2deg)}
+.card .btn{width:100%;margin-top:18px}
 .strip label{display:grid;place-content:center;min-height:89px;padding:0;background:var(--ink);color:#fff;font-size:15px;line-height:20px}
 .strip button:active{transform:scale(.96)}
 .strip [aria-pressed=true]{outline:3px solid var(--ink);transform:translateY(-3px) rotate(-2deg)}
@@ -43,7 +55,7 @@ h3{font-size:20px;margin-top:40px}
 .marks .told-it{color:var(--ink)}.marks .no-answer{color:var(--soft)}
 .why~.source{padding:8px 0;line-height:1.5;text-align:right;text-wrap:balance}
 .sheet .dial{margin:12px 0 4px;color:var(--ink);line-height:1.5}
-@media (max-width:359px){.marks{grid-template-columns:1fr 1fr}.strip{gap:6px}.strip button,.strip label{letter-spacing:-.08em}}
+@media (max-width:359px){.marks{grid-template-columns:1fr 1fr}.strip{gap:6px}.strip button,.strip label{letter-spacing:-.08em}.strip .stamp{height:10px}.one{font-size:14.5px}}
 /* 입력칸 대신 문장 속 밑줄을 눌러 날짜와 일을 고른다. */
 .say{margin-top:22px;font-size:21px;font-weight:700;line-height:1.75;letter-spacing:-.03em}
 .pick{position:relative;display:inline-block;padding:4px 20px 4px 0;line-height:1.7;border-bottom:2px solid var(--ink);cursor:pointer}
@@ -272,6 +284,7 @@ header,footer{max-width:1000px}
 h1{font-size:48px}
 .strip{max-width:420px;margin-top:22px;gap:12px}
 .strip svg{height:78px}
+.strip .stamp{height:16px}
 .sheet-day{font-size:250px}
 .day .sheet-day{font-size:150px}
 .block{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:64px;align-items:start;max-width:1000px;padding-bottom:56px}

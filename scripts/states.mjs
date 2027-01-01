@@ -1,5 +1,5 @@
 // README에 넣을 화면 캡처 세 장: 첫 화면(first), 휴대폰 화면 여섯(phone), 오류·빈 결과 여섯(states). 오류는 실제 화면에 정해 둔 응답을 넣어 찍는다. 실행 방법은 og.mjs와 같다.
-import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs'; import { samplePhoto } from './sample-photo.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url)('playwright');
 const URL_HOME = 'http://localhost:4173/'; mkdirSync('docs', { recursive: true }); const b = await chromium.launch();
 const json = (o) => (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(o) });
@@ -40,10 +40,10 @@ const dated = async (path, day) => { const p = await phone(path); await p.fill('
 const views = await Promise.all([
   ['첫 화면', async () => { const p = await phone(); await p.screenshot({ path: 'docs/first.png' }); return p.screenshot(); }],
   ['사진을 누른 뒤', async () => { const p = await phone(); await p.click('[data-shot=traffic]'); await p.waitForTimeout(TORN_MS); return p.screenshot(); }],
+  ['마지막 날이 찍힌 내 사진', async () => { const p = await phone(); await p.setInputFiles('#photo', await samplePhoto(b)); await p.waitForSelector('#card'); await p.waitForTimeout(TORN_MS); await p.selectOption('#photo-case', 'traffic'); await p.waitForTimeout(TORN_MS); return scrolled(p, '#card', 250); }],
   ['사진첩 벽 (고르기 전)', async () => scrolled(await phone(), '#album h2', 0)],
   ['내 마지막 날', async () => scrolled(await dated('wage/', '2024-01-10'), '.wall', 0)],
   ['로펌에 전화할 말', async () => scrolled(await counted(), 'section:has(#call) h2', 26)],
-  ['쇼핑몰에 보낼 글', async () => scrolled(await dated('parcel/', '2026-12-22'), '#call-title', 26)],
 ].map(async ([name, take]) => [name, (await take()).toString('base64')]));
 await sheetOf('phone', 390, 844, 3, views);
 await sheetOf('states', 390, 270, 3, ['하루 한도를 다 썼을 때', '확인이 늦어질 때', '확인에 실패했을 때', '받은 답에 기한이 없을 때', '사진에 날짜가 없을 때', '인터넷이 끊겼을 때'].map((t, i) => [t, shots[i]]));

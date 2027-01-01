@@ -8,6 +8,7 @@ import { addDays } from './dates.js';
 import { goodsSpan } from './goods.js';
 import { categoryPage, escapeHtml, genrank, PRODUCTS } from './links.js';
 import { MEASURED } from './measured.js';
+import { stampSvg } from './stamp.js';
 import { albumTold, dayHead, heardLine, inkOf, source, spanLabel, weekLabel } from './view.js';
 
 const [CRASH, PAYSLIP] = SAMPLES; const [PARCEL] = PARCEL_SAMPLES;
@@ -20,7 +21,7 @@ export const stripPhotos = (today) => SHOTS.map(({ id, ahead, label, art }) => {
   const fits = (day) => { const { last, left } = solve(item, day, today); return left > 0 && !isOffDay(last); };
   return { item, label, art, day: tries.find(fits) ?? tries[0] };
 });
-export const stripButtons = (today) => stripPhotos(today).map(({ item, label, art, day }) => { const r = solve(item, day, today); return `<li><button type="button" data-shot="${item.id}" aria-pressed="false" aria-label="${longDate(day)}에 찍은 사진, ${label}. 누르면 일력 ${comma(r.left)}장이 뜯겨 ${longDate(r.last)}에 멈춰요">${art}<b>${label}</b></button></li>`; }).join('');
+export const stripButtons = (today) => stripPhotos(today).map(({ item, label, art, day }) => { const r = solve(item, day, today); return `<li><button type="button" data-shot="${item.id}" aria-pressed="false" aria-label="${longDate(day)}에 찍은 사진, ${label}. 누르면 일력 ${comma(r.left)}장이 뜯겨 ${longDate(r.last)}에 멈춰요">${art}${stampSvg(day, 'taken')}${stampSvg(r.last, 'last')}<b>${label}</b></button></li>`; }).join('');
 
 const night = (r) => (r.left < 0 ? '이미 끝났어요' : r.left ? '이날 밤 12시에 끝나요' : '오늘 밤 12시에 끝나요');
 const torn = (r) => (r.left > 0 ? `<p class="rest">오늘부터 <b>${comma(r.left)}장</b>을 뜯었어요.${r.off && isOffDay(r.last) ? ` 쉬는 날이라 법은 ${shortDate(nextWorkingDay(r.last))}까지 봐 줘요.` : ''}</p>` : '');

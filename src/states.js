@@ -23,4 +23,5 @@ export const shortPaste = 'AI에게 받은 답을 통째로 붙여 넣어 주세
 export const unknownPaste = '이 답만 보고는 무슨 일인지 알 수 없었어요. 골라 주시면 이어서 볼게요.';
 export const notPicked = '날짜와 일을 고르면 한 일까지 저장해 드려요.';
 export const photoWithoutDay = '이 사진에는 찍은 날이 남아 있지 않아요. 날짜를 눌러 직접 골라 주세요.';
+export const cannotDraw = '이 브라우저가 열지 못하는 사진이라 날짜만 읽었어요.';
 export const noScript = '날짜를 바꾸려면 자바스크립트를 켜 주세요. 법에 정해진 기한과 AI가 한 말은 그대로 볼 수 있어요.';

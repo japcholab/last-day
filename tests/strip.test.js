@@ -18,7 +18,7 @@ describe('첫 화면의 사진 석 장', () => {
     for (const c of CASES) expect(readFileSync(`dist/${c.id}/index.html`, 'utf8').includes('id="strip"')).toBe(false);
   });
   it('사진은 제목과 일력 사이에 있다', () => { const at = ['<h1>', 'class="one"', 'id="strip"', 'id="pad"', 'id="tear"'].map((x) => home.indexOf(x)); expect(at.every((x, i) => x > 0 && (!i || x > at[i - 1]))).toBe(true); });
-  it('첫 문장은 누구나 아는 일의 기한으로 시작하고, AI가 언제인지 물은 수를 거쳐, 사진을 누르면 무슨 일이 생기는지로 끝난다', () => { const { law } = MEASURED; expect(plain(claim)).toBe(`교통사고 배상은 보통 3년 안에 청구해야 해요. 변호사를 추천한 AI 답 ${law.total}편 중 언제냐고 물은 답은 ${law.when}편뿐이에요. 사진을 누르면 일력이 뜯겨요.`); expect(unlinked(wrap(`<p>${claim}</p>`))).toEqual([]); });
+  it('사진 바로 뒤의 문장은 변호사를 추천한 AI 답 가운데 언제인지 물은 답의 수이고, 누르면 그 답이 열린다', () => { const { law } = MEASURED; expect(plain(claim)).toBe(`변호사를 추천한 AI 답 ${law.total}편 중 언제 있었던 일인지 물은 답은 ${law.when}편뿐이에요.`); expect(unlinked(wrap(`<p>${claim}</p>`))).toEqual([]); });
 });
 describe('사진이 가리키는 장', () => {
   it('찍은 날부터 센 마지막 날에 멈추고, 몇 장을 뜯었는지와 무엇이 끝나는지 적는다', () => {
