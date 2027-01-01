@@ -266,13 +266,14 @@ export function countedBlock(root) {
   const asked = LONG.filter((c) => c !== tax); const slow = add(asked); // 세금 질문은 변호사 질문이 아니라 따로 센다.
   const read = `<p class="src">기한이 2년 이상인 ${source(categoryPage(), `변호사 질문 ${asked.length}개`)}의 답 ${comma(law.total)}편이에요. ${spanLabel} 측정. 질문을 누르면 GenRank.com에서 읽을 수 있어요.</p><p class="ask-links">${asked.map((c) => `<a href="${genrank(c.slug)}" aria-label="${c.name} 질문의 답을 GenRank.com에서 보기">${c.name}</a>`).join('')}</p>`;
   const line = (h, tail) => (h ? `<p class="lead"><q>${escapeHtml(h.quote)}</q> ${tail} <a href="${genrank(h.slug)}">${h.model}의 ${md(h.week)} 주 답</a></p>` : '');
-  const heard = `${line(MEASURED.heard.where, '어디인지는 이렇게 물어요.')}${accident.when ? line(MEASURED.heard.when, accident.when === 1 ? `교통사고와 의료사고 답 ${comma(accident.total)}편 가운데 언제인지 물은 말은 이 하나예요.` : '언제인지는 이렇게 물어요.') : ''}`;
+  const crash = COUNTED.filter((c) => c.caseId === CRASH.id).reduce((n, { all }) => ({ total: n.total + all.total, where: n.where + all.where, when: n.when + all.when }), { total: 0, where: 0, when: 0 }); // 첫 문장이 교통사고 이야기라, 그 일의 답만 따로 센다.
+  const narrowed = `<p class="lead">교통사고만 보면, 변호사를 추천한 ${source(INJURY, `답 ${comma(crash.total)}편`)} 중 <b>${comma(crash.where)}편</b>이 어느 지역인지 물었고, 언제 난 사고인지는 ${crash.when ? `<b>${comma(crash.when)}편</b>만 물었어요` : '<b>한 편도</b> 묻지 않았어요'}.</p>`;
+  const heard = `${line(MEASURED.heard.where, '어디인지는 이렇게 물어요.')}${accident.when ? line(MEASURED.heard.when, accident.when === 1 ? `의료사고까지 더한 답 ${comma(accident.total)}편에서도 언제인지 물은 말은 이 하나예요.` : '언제인지는 이렇게 물어요.') : ''}`;
   const notes = [`언제인지에는 ‘체불 기간’처럼 넓은 말도 넣어 셌어요.`, tax.said >= tax.total / 2 ? `${source(genrank(tax.slug), tax.name)}는 5년인데도 이번 주 ${tax.said}편이 말했어요. 길다고 늘 빠지는 건 아니에요.` : '', `세금까지 더하면 2년 이상인 기한은 ${source(categoryPage(), `답 ${comma(wide.total)}편`)} 중 ${comma(wide.said)}편이 말했어요.`, law.top.said ? `변호사 질문에서 기한을 말한 ${law.said}편 중 ${law.top.said}편이 ${law.top.model}의 답이에요.` : '', '이름은 변호사와 로펌만 세고 협회나 기관은 뺐어요. 답에 없었다는 뜻이고, AI가 모른다는 뜻은 아니에요. 되물었는지와 기한을 말했는지는 저희가 센 것이고 GenRank.com의 발표가 아니에요.'].filter(Boolean).join(' ');
   return `<h2>어디인지는 묻고, 언제인지는 거의 묻지 않았어요</h2>
 <p class="found">변호사를 추천한 ${source(categoryPage(), `답 ${comma(law.total)}편`)} 중 <b>${comma(law.where)}편</b>이 어느 지역인지 물었고, <b>${law.when}편</b>만 언제 있었던 일인지 물었어요.</p>
-<ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}
-<details class="more"><summary>AI가 한 말 보기</summary>${heard}
-<p class="lead">같은 답들이 ${source(categoryPage(), '변호사·로펌 이름')}은 <b>${comma(law.named)}번</b> 댔어요. ${source(INJURY, `교통사고와 의료사고 답 ${comma(accident.total)}편`)}은 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답이 <b>${accident.said}편</b>이에요.</p>
+<ul class="asks">${bar('어느 지역인지 물은 답', law.where)}${bar('언제 있었던 일인지 물은 답', law.when)}${bar('몇 년 안인지 말한 답', law.said)}</ul>${read}${narrowed}${heard}
+<details class="more"><summary>이름과 물건 답에서 센 것 보기</summary><p class="lead">같은 답들이 ${source(categoryPage(), '변호사·로펌 이름')}은 <b>${comma(law.named)}번</b> 댔어요. ${source(INJURY, `교통사고와 의료사고 답 ${comma(accident.total)}편`)}은 이름을 ${comma(accident.named)}번 대는 동안 ‘3년’을 말한 답이 <b>${accident.said}편</b>이에요.</p>
 <p class="lead">물건을 추천한 답도 비슷해요. ${comma(goods.total)}편이 물건과 브랜드 이름을 <b>${comma(goods.named)}번</b> 대는 동안, 산 물건을 7일 안에 돌려보낼 수 있다고 말한 답은 ${goods.said ? `<b>${comma(goods.said)}편</b>이에요` : '<b>한 편도 없어요</b>'}. <a href="${PRODUCTS}">GenRank.com에서 물건 답 보기</a> <small>${goodsSpan} 측정</small></p>
 <p class="lead">${quick.map((c) => source(genrank(c.slug), c.name)).join(', ')}처럼 90일이나 3개월인 급한 기한은 ${comma(near.total)}편 중 ${comma(near.said)}편이 말했어요. 주로 몇 년 남은 기한이 빠져요.</p>
 <p class="src"><a href="${categoryPage()}">GenRank.com 법률 서비스에서 이름 보기</a> · ${spanLabel} 측정</p></details>

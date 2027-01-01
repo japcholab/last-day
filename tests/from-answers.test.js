@@ -43,7 +43,7 @@ describe('화면은 GenRank.com API 답으로 만든다', () => {
   it('되물은 답과 이름을 바꾸면, 첫 문장과 어디와 언제를 센 문장, 전화할 말 앞의 수가 바뀐다', async () => {
     const quiet = await buildWith((q) => { answers(q, LAWYER_SLUGS).forEach((a) => { a.where = false; a.when = a.model === 'GPT'; }); q[WAGE].firms = 77; q[WAGE].names = [{ name: '바꿔 넣은 로펌', slug: '바꿔-넣은-로펌', by: 3 }]; });
     expect(/<p class="tally" id="claim">.*언제 있었던 일인지 물은 답은 <b>\d+편뿐이에요\.<\/b>/.test(quiet.home)).toBe(true);
-    expect(/<b>0편<\/b>이 어느 지역인지 물었고, <b>\d+편<\/b>만 언제 있었던 일인지 물었어요/.test(quiet.home)).toBe(true); expect(quiet.wage.includes('변호사와 로펌 <b>77곳</b>의 이름을 댔어요')).toBe(true);
+    expect(/<b>0편<\/b>이 어느 지역인지 물었고, <b>\d+편<\/b>만 언제 있었던 일인지 물었어요/.test(quiet.home)).toBe(true); expect(/교통사고만 보면, .*<b>0편<\/b>이 어느 지역인지 물었고, 언제 난 사고인지는 <b>\d+편<\/b>만 물었어요/.test(quiet.home)).toBe(true); expect(quiet.wage.includes('변호사와 로펌 <b>77곳</b>의 이름을 댔어요')).toBe(true);
     expect(quiet.wage.match(/<select id="firm".*?<\/select>/s)[0].match(/<option/g).length).toBe(2); expect(quiet.wage.includes('<option value="바꿔-넣은-로펌">바꿔 넣은 로펌</option>')).toBe(true); expect(quiet.question.includes(`<a href="https://www.genrank.com/ko-kr/e/${encodeURIComponent('바꿔-넣은-로펌')}">바꿔 넣은 로펌</a><span>AI 3곳</span>`)).toBe(true);
   });
 });

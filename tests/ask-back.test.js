@@ -1,5 +1,5 @@
 import { describe, expect, it } from './expect.js';
-import { findAskBack } from '../dist/js/ask-back.js'; import { categoryPage, countedBlock, daySheet, endings, genrank, heardLine, sheet, startedAsking, untilAsked } from '../dist/js/view.js'; import { CASES } from '../dist/js/cases.js'; import { monthDay, solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js';
+import { findAskBack } from '../dist/js/ask-back.js'; import { categoryPage, countedBlock, daySheet, endings, genrank, heardLine, sheet, startedAsking, untilAsked } from '../dist/js/view.js'; import { CASES, COUNTED } from '../dist/js/cases.js'; import { monthDay, solve } from '../dist/js/core.js'; import { MEASURED } from '../dist/js/measured.js'; import { panelOf, savedWeeks, tally } from '../scripts/count.mjs';
 const LAST_WEEK = `${Number(MEASURED.week.slice(5, 7))}월 ${Number(MEASURED.week.slice(8))}일 주`; // 새 주의 답을 받아도 시험이 그대로 통과하게 잰 주에서 만든다.
 const has = (text) => { const f = findAskBack(text); return [Boolean(f.where), Boolean(f.when)]; };
 describe('AI가 되물은 것 세기', () => {
@@ -30,6 +30,13 @@ describe('AI가 되물은 것 세기', () => {
 });
 describe('되물은 말 인용', () => {
   it('화면에 옮긴 문장은 센 규칙에도 걸리고 어느 AI의 어느 주 답인지 링크로 이어진다', () => { const { where, when } = MEASURED.heard; expect(Boolean(findAskBack(where.quote).where)).toBe(true); expect(MEASURED.ais.some((a) => a.model === when.model)).toBe(true); const html = countedBlock(''); for (const h of [where, when]) { expect(html.includes(h.quote)).toBe(true); expect(html.includes(`<a href="${genrank(h.slug)}">${h.model}의`)).toBe(true); } });
+  it('교통사고 답만 따로 센 문장은 저장해 둔 답의 합과 같고, AI가 실제로 한 말과 함께 접지 않고 보인다', () => {
+    const weeks = savedWeeks(); const panel = panelOf(weeks[0]); const slugs = COUNTED.filter((c) => c.caseId === 'traffic').map((c) => c.slug); expect(slugs.length).toBe(3);
+    const sum = weeks.flatMap((w) => slugs.map((s) => tally(w.questions[s], panel))).reduce((all, t) => ({ total: all.total + t.total, where: all.where + t.where, when: all.when + t.when }), { total: 0, where: 0, when: 0 });
+    const open = countedBlock('').split('<details')[0]; // 펼치지 않아도 보이는 부분
+    expect(open.replace(/<[^>]+>/g, '').includes(`교통사고만 보면, 변호사를 추천한 답 ${sum.total}편 중 ${sum.where}편이 어느 지역인지 물었고, 언제 난 사고인지는 ${sum.when ? `${sum.when}편만 물었어요` : '한 편도 묻지 않았어요'}.`)).toBe(true);
+    for (const h of [MEASURED.heard.where, MEASURED.accident.when && MEASURED.heard.when].filter(Boolean)) expect([h.quote, open.includes(h.quote)]).toEqual([h.quote, true]);
+  });
 });
 describe('AI가 묻기 시작한 주', () => {
   const ai = (model, ...where) => ({ model, weeks: where.map((n, i) => ({ week: `2026-11-0${i + 1}`, where: n, when: 0, total: 11 })) });
